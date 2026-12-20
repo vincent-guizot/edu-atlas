@@ -17,8 +17,7 @@ Katalog runtime: GET /api/v1/pages. Frontend belum dihubungkan ke endpoint terse
 - Menu sidebar: **17 Menu** (12 menu dasar + 5 modul analitik & kebijakan baru). Tabel dipakai bersama, tidak dibuat satu tabel per kartu.
 - Peta geografis dipakai untuk menu Interactive Maps dan Advanced Maps.
   Overview masih memiliki visual peta di kode lama; penghapusan/pemindahannya belum dilakukan.
-- Host Docker lokal: `127.0.0.1:1000`. Antarcontainer: `db:5432`.
-  Instalasi PostgreSQL langsung dapat memakai `127.0.0.1:5432`; sesuaikan `.env`.
+- Host PostgreSQL 17 lokal: `localhost:1000` (Docker mapping `1000:5432`; antar-container: `db:5432`). Sesuaikan `.env` jika berbeda.
 
 | Schema | Tabel | Jumlah |
 |---|---|---:|

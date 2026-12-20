@@ -8,7 +8,7 @@
 **Contract Standard:** Contract Kit (`Lighthouse 1.4.0`)  
 **Tagline:** Explore Education Through Data.  
 **Domain:** Indonesia Education Statistics & Analytics  
-**Swagger API Spec:** `http://localhost:4000/api/docs` & [`docs/openapi.json`](docs/openapi.json)
+**Swagger API Spec:** `http://localhost:4000/api/docs`, `http://localhost:4000/api/docs.json`, & [`docs/openapi.json`](docs/openapi.json)
 
 EduAtlas adalah platform visualisasi data dan kecerdasan analitik pendidikan di Indonesia yang menyajikan snapshot data statistik sekolah, siswa, guru, universitas, mahasiswa, disparitas 3T, anggaran pendidikan, dan proyeksi kebijakan secara interaktif.
 
@@ -134,7 +134,7 @@ Semua akun default di-seed secara idempoten melalui `yarn db:seed` dengan passwo
 
 ### A. Prasyarat
 * Node.js v20+ atau v24+
-* PostgreSQL 17 lokal (atau **Neon PostgreSQL 17** via `DATABASE_URL` & `DIRECT_URL`)
+* PostgreSQL 17 lokal di **`localhost:1000`** (Docker mapping `1000:5432`, antar-container `db:5432`) atau **Neon PostgreSQL 17** via `DATABASE_URL` & `DIRECT_URL`
 * Yarn v1.22+
 
 ### B. Konfigurasi Environment
@@ -143,7 +143,7 @@ Salin berkas contoh environment sebelum menjalankan secara lokal:
 cp applications/api/.env.example applications/api/.env
 cp applications/ui/.env.example applications/ui/.env
 ```
-> Untuk **Neon PostgreSQL 17**, cukup isi `DATABASE_URL` dan `DIRECT_URL` (`*.neon.tech?sslmode=require`). SSL akan aktif otomatis dan `db:create` otomatis dilewati.
+> Default lokal menggunakan `postgresql://postgres:admin@localhost:1000/eduatlas_db` (port **`1000`**). Untuk **Neon PostgreSQL 17**, cukup isi `DATABASE_URL` dan `DIRECT_URL` (`*.neon.tech?sslmode=require`). SSL akan aktif otomatis dan `db:create` otomatis dilewati.
 
 ### C. Setup Database & Migrasi
 ```bash

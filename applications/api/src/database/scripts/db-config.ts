@@ -34,8 +34,8 @@ export interface ParsedDbConfig {
 
 export function resolveDbConfig(overrideDatabase?: string): ParsedDbConfig {
   const rawUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
-  let host = process.env.DB_HOST || '127.0.0.1';
-  let port = parseInt(process.env.DB_PORT || '5432', 10);
+  let host = process.env.DB_HOST || 'localhost';
+  let port = parseInt(process.env.DB_PORT || '1000', 10);
   let username = process.env.DB_USER || 'postgres';
   let password = process.env.DB_PASS || 'admin';
   let database = process.env.DB_NAME || 'eduatlas_db';

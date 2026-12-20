@@ -51,7 +51,7 @@ export const SYSTEM_STATUS_SNAPSHOT: ServiceHealthStatus[] = [
   },
   {
     service: 'PostgreSQL Relational Database',
-    endpoint: 'postgresql://localhost:5432/eduatlas_db',
+    endpoint: 'postgresql://localhost:1000/eduatlas_db',
     status: 'Online',
     latencyMs: 12,
     lastChecked: '20 Okt 2026, 10:24 WIB',
