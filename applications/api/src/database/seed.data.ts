@@ -469,7 +469,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0008",
     "name": "Sma Kristen Petra Banjarmasin",
-    "npsn": "20100050",
+    "npsn": "30000001",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-kalsel",
@@ -533,7 +533,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0012",
     "name": "Smp Negeri 2 Banda Aceh",
-    "npsn": "20100035",
+    "npsn": "30000002",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-aceh",
@@ -549,7 +549,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0013",
     "name": "Sma Negeri 8 Banjarmasin",
-    "npsn": "20100038",
+    "npsn": "30000003",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-kalsel",
@@ -581,7 +581,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0015",
     "name": "Smk Negeri 6 Ambon",
-    "npsn": "20100031",
+    "npsn": "30000004",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-maluku",
@@ -677,7 +677,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0021",
     "name": "Sma Kolese Kanisius Bandar Lampung",
-    "npsn": "20100038",
+    "npsn": "30000005",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-lampung",
@@ -901,7 +901,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0035",
     "name": "Sma Kolese Kanisius Mataram",
-    "npsn": "20100118",
+    "npsn": "30000006",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-ntb",
@@ -933,7 +933,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0037",
     "name": "Smp Negeri 12 Padang",
-    "npsn": "20100104",
+    "npsn": "30000007",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -965,7 +965,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0039",
     "name": "Sd Negeri 01 Manado",
-    "npsn": "20100088",
+    "npsn": "30000008",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-sulut",
@@ -997,7 +997,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0041",
     "name": "Sma Negeri 3 Palembang",
-    "npsn": "20100077",
+    "npsn": "30000009",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumsel",
@@ -1093,7 +1093,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0047",
     "name": "Smk Negeri 1 Manado",
-    "npsn": "20100070",
+    "npsn": "30000010",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-sulut",
@@ -1109,7 +1109,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0048",
     "name": "Sma Negeri 5 Ambon",
-    "npsn": "20100088",
+    "npsn": "30000011",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-maluku",
@@ -1125,7 +1125,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0049",
     "name": "Sd Negeri 02 Pagi Banda Aceh",
-    "npsn": "20100111",
+    "npsn": "30000012",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-aceh",
@@ -1157,7 +1157,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0051",
     "name": "Smp Negeri 1 Jayapura",
-    "npsn": "20100108",
+    "npsn": "30000013",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -1205,7 +1205,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0054",
     "name": "Smk Negeri 2 Bandung",
-    "npsn": "20100078",
+    "npsn": "30000014",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-jabar",
@@ -1221,7 +1221,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0055",
     "name": "Smk Negeri 6 Jakarta",
-    "npsn": "20100101",
+    "npsn": "30000015",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-dki-jakarta",
@@ -1285,7 +1285,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0059",
     "name": "Smk Negeri 1 Jayapura",
-    "npsn": "20100078",
+    "npsn": "30000016",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -1301,7 +1301,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0060",
     "name": "Sma Labschool Kupang",
-    "npsn": "20100078",
+    "npsn": "30000017",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-ntt",
@@ -1317,7 +1317,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0061",
     "name": "Smk Negeri 1 Padang",
-    "npsn": "20100077",
+    "npsn": "30000018",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -1381,7 +1381,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0065",
     "name": "Smp Negeri 1 Surabaya",
-    "npsn": "20100106",
+    "npsn": "30000019",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-jatim",
@@ -1429,7 +1429,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0068",
     "name": "Smp Negeri 12 Samarinda",
-    "npsn": "20100111",
+    "npsn": "30000020",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-kaltim",
@@ -1493,7 +1493,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0072",
     "name": "Sma Negeri 8 Kupang",
-    "npsn": "20100082",
+    "npsn": "30000021",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-ntt",
@@ -1621,7 +1621,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0080",
     "name": "Smp Negeri 1 Padang",
-    "npsn": "20100126",
+    "npsn": "30000022",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -1637,7 +1637,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0081",
     "name": "Smp Negeri 1 Pontianak",
-    "npsn": "20100127",
+    "npsn": "30000023",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-kalbar",
@@ -1653,7 +1653,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0082",
     "name": "Sma Negeri 3 Banjarmasin",
-    "npsn": "20100137",
+    "npsn": "30000024",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-kalsel",
@@ -1669,7 +1669,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0083",
     "name": "Sd Negeri 02 Pagi Jayapura",
-    "npsn": "20100121",
+    "npsn": "30000025",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -1685,7 +1685,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0084",
     "name": "Sma Negeri 2 Pekanbaru",
-    "npsn": "20100110",
+    "npsn": "30000026",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-riau",
@@ -1749,7 +1749,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0088",
     "name": "Smk Negeri 6 Makassar",
-    "npsn": "20100124",
+    "npsn": "30000027",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-sulsel",
@@ -1765,7 +1765,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0089",
     "name": "Sma Negeri 1 Banda Aceh",
-    "npsn": "20100114",
+    "npsn": "30000028",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-aceh",
@@ -1781,7 +1781,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0090",
     "name": "Sma Kristen Petra Serang",
-    "npsn": "20100164",
+    "npsn": "30000029",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-banten",
@@ -1845,7 +1845,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0094",
     "name": "Sma Negeri 3 Padang",
-    "npsn": "20100113",
+    "npsn": "30000030",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -1909,7 +1909,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0098",
     "name": "Smk Negeri 2 Padang",
-    "npsn": "20100174",
+    "npsn": "30000031",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -1925,7 +1925,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0099",
     "name": "Sma Labschool Manado",
-    "npsn": "20100114",
+    "npsn": "30000032",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-sulut",
@@ -1957,7 +1957,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0101",
     "name": "Sma Negeri 1 Surabaya",
-    "npsn": "20100125",
+    "npsn": "30000033",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-jatim",
@@ -2069,7 +2069,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0108",
     "name": "Sma Kristen Petra Medan",
-    "npsn": "20100174",
+    "npsn": "30000034",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-sumut",
@@ -2181,7 +2181,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0115",
     "name": "Sd It Al-Hikmah Kupang",
-    "npsn": "20100153",
+    "npsn": "30000035",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-ntt",
@@ -2213,7 +2213,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0117",
     "name": "Sma Negeri 3 Pekanbaru",
-    "npsn": "20100162",
+    "npsn": "30000036",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-riau",
@@ -2277,7 +2277,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0121",
     "name": "Sma Negeri 1 Yogyakarta",
-    "npsn": "20100184",
+    "npsn": "30000037",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-diy",
@@ -2309,7 +2309,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0123",
     "name": "Sma Negeri 8 Makassar",
-    "npsn": "20100174",
+    "npsn": "30000038",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sulsel",
@@ -2325,7 +2325,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0124",
     "name": "Smk Penerbangan Kupang",
-    "npsn": "20100137",
+    "npsn": "30000039",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-ntt",
@@ -2357,7 +2357,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0126",
     "name": "Sd Percobaan Pontianak",
-    "npsn": "20100182",
+    "npsn": "30000040",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-kalbar",
@@ -2389,7 +2389,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0128",
     "name": "Sma Labschool Medan",
-    "npsn": "20100146",
+    "npsn": "30000041",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-sumut",
@@ -2405,7 +2405,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0129",
     "name": "Smp Negeri 4 Serang",
-    "npsn": "20100184",
+    "npsn": "30000042",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-banten",
@@ -2421,7 +2421,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0130",
     "name": "Smk Negeri 6 Ambon",
-    "npsn": "20100174",
+    "npsn": "30000043",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-maluku",
@@ -2453,7 +2453,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0132",
     "name": "Sd It Al-Hikmah Serang",
-    "npsn": "20100149",
+    "npsn": "30000044",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-banten",
@@ -2581,7 +2581,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0140",
     "name": "Sd Percobaan Palembang",
-    "npsn": "20100196",
+    "npsn": "30000045",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-sumsel",
@@ -2597,7 +2597,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0141",
     "name": "Sma Kristen Petra Bandar Lampung",
-    "npsn": "20100191",
+    "npsn": "30000046",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-lampung",
@@ -2613,7 +2613,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0142",
     "name": "Sma Kristen Petra Bandung",
-    "npsn": "20100178",
+    "npsn": "30000047",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-jabar",
@@ -2693,7 +2693,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0147",
     "name": "Sma Taruna Nusantara Makassar",
-    "npsn": "20100195",
+    "npsn": "30000048",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-sulsel",
@@ -2773,7 +2773,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0152",
     "name": "Sma Negeri 2 Palembang",
-    "npsn": "20100198",
+    "npsn": "30000049",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumsel",
@@ -2789,7 +2789,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0153",
     "name": "Sma Negeri 5 Semarang",
-    "npsn": "20100179",
+    "npsn": "30000050",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-jateng",
@@ -2805,7 +2805,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0154",
     "name": "Sma Negeri 1 Jayapura",
-    "npsn": "20100180",
+    "npsn": "30000051",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -2837,7 +2837,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0156",
     "name": "Smk Penerbangan Pontianak",
-    "npsn": "20100188",
+    "npsn": "30000052",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-kalbar",
@@ -2869,7 +2869,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0158",
     "name": "Sma Kolese Kanisius Jakarta",
-    "npsn": "20100189",
+    "npsn": "30000053",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-dki-jakarta",
@@ -2901,7 +2901,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0160",
     "name": "Smp Negeri 4 Yogyakarta",
-    "npsn": "20100189",
+    "npsn": "30000054",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-diy",
@@ -2933,7 +2933,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0162",
     "name": "Sd Percobaan Samarinda",
-    "npsn": "20100228",
+    "npsn": "30000055",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-kaltim",
@@ -2981,7 +2981,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0165",
     "name": "Smk Penerbangan Pontianak",
-    "npsn": "20100178",
+    "npsn": "30000056",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-kalbar",
@@ -2997,7 +2997,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0166",
     "name": "Sma Taruna Nusantara Banjarmasin",
-    "npsn": "20100192",
+    "npsn": "30000057",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-kalsel",
@@ -3013,7 +3013,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0167",
     "name": "Sd It Al-Hikmah Banjarmasin",
-    "npsn": "20100230",
+    "npsn": "30000058",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-kalsel",
@@ -3045,7 +3045,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0169",
     "name": "Sd Percobaan Medan",
-    "npsn": "20100195",
+    "npsn": "30000059",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-sumut",
@@ -3077,7 +3077,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0171",
     "name": "Sd Percobaan Jayapura",
-    "npsn": "20100228",
+    "npsn": "30000060",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-papua",
@@ -3093,7 +3093,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0172",
     "name": "Sd It Al-Hikmah Kupang",
-    "npsn": "20100188",
+    "npsn": "30000061",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-ntt",
@@ -3109,7 +3109,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0173",
     "name": "Smk Telkom Jakarta",
-    "npsn": "20100188",
+    "npsn": "30000062",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-dki-jakarta",
@@ -3205,7 +3205,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0179",
     "name": "Smp Negeri 12 Medan",
-    "npsn": "20100188",
+    "npsn": "30000063",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-sumut",
@@ -3301,7 +3301,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0185",
     "name": "Smk Negeri 1 Padang",
-    "npsn": "20100232",
+    "npsn": "30000064",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -3317,7 +3317,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0186",
     "name": "Sma Negeri 5 Serang",
-    "npsn": "20100201",
+    "npsn": "30000065",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-banten",
@@ -3397,7 +3397,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0191",
     "name": "Smk Penerbangan Semarang",
-    "npsn": "20100253",
+    "npsn": "30000066",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-jateng",
@@ -3605,7 +3605,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0204",
     "name": "Smk Penerbangan Pekanbaru",
-    "npsn": "20100243",
+    "npsn": "30000067",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-riau",
@@ -3653,7 +3653,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0207",
     "name": "Smk Penerbangan Bandung",
-    "npsn": "20100284",
+    "npsn": "30000068",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-jabar",
@@ -3669,7 +3669,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0208",
     "name": "Sd It Al-Hikmah Medan",
-    "npsn": "20100273",
+    "npsn": "30000069",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-sumut",
@@ -3701,7 +3701,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0210",
     "name": "Sd It Al-Hikmah Makassar",
-    "npsn": "20100263",
+    "npsn": "30000070",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-sulsel",
@@ -3749,7 +3749,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0213",
     "name": "Smp Negeri 1 Kupang",
-    "npsn": "20100284",
+    "npsn": "30000071",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-ntt",
@@ -3829,7 +3829,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0218",
     "name": "Sma Negeri 3 Palembang",
-    "npsn": "20100288",
+    "npsn": "30000072",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumsel",
@@ -3861,7 +3861,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0220",
     "name": "Sma Negeri 8 Padang",
-    "npsn": "20100241",
+    "npsn": "30000073",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -3893,7 +3893,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0222",
     "name": "Smp Negeri 4 Bandung",
-    "npsn": "20100294",
+    "npsn": "30000074",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-jabar",
@@ -3957,7 +3957,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0226",
     "name": "Sd Negeri 01 Mataram",
-    "npsn": "20100249",
+    "npsn": "30000075",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-ntb",
@@ -4053,7 +4053,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0232",
     "name": "Sma Kristen Petra Kupang",
-    "npsn": "20100288",
+    "npsn": "30000076",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-ntt",
@@ -4085,7 +4085,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0234",
     "name": "Sma Negeri 3 Palembang",
-    "npsn": "20100278",
+    "npsn": "30000077",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumsel",
@@ -4101,7 +4101,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0235",
     "name": "Sma Kristen Petra Denpasar",
-    "npsn": "20100253",
+    "npsn": "30000078",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-bali",
@@ -4117,7 +4117,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0236",
     "name": "Sma Negeri 3 Semarang",
-    "npsn": "20100274",
+    "npsn": "30000079",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-jateng",
@@ -4149,7 +4149,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0238",
     "name": "Smp Negeri 4 Bandung",
-    "npsn": "20100292",
+    "npsn": "30000080",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-jabar",
@@ -4213,7 +4213,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0242",
     "name": "Sd Negeri 02 Pagi Ambon",
-    "npsn": "20100288",
+    "npsn": "30000081",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-maluku",
@@ -4245,7 +4245,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0244",
     "name": "Sma Negeri 2 Banda Aceh",
-    "npsn": "20100288",
+    "npsn": "30000082",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-aceh",
@@ -4261,7 +4261,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0245",
     "name": "Sma Kristen Petra Medan",
-    "npsn": "20100282",
+    "npsn": "30000083",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-sumut",
@@ -4277,7 +4277,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0246",
     "name": "Sma Negeri 1 Serang",
-    "npsn": "20100330",
+    "npsn": "30000084",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-banten",
@@ -4357,7 +4357,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0251",
     "name": "Smk Negeri 1 Makassar",
-    "npsn": "20100264",
+    "npsn": "30000085",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-sulsel",
@@ -4373,7 +4373,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0252",
     "name": "Sma Labschool Ambon",
-    "npsn": "20100272",
+    "npsn": "30000086",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-maluku",
@@ -4405,7 +4405,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0254",
     "name": "Sma Negeri 2 Kupang",
-    "npsn": "20100272",
+    "npsn": "30000087",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-ntt",
@@ -4453,7 +4453,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0257",
     "name": "Sd Negeri 02 Pagi Ambon",
-    "npsn": "20100342",
+    "npsn": "30000088",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-maluku",
@@ -4469,7 +4469,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0258",
     "name": "Sma Negeri 3 Jayapura",
-    "npsn": "20100300",
+    "npsn": "30000089",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -4517,7 +4517,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0261",
     "name": "Sd Negeri 01 Palembang",
-    "npsn": "20100285",
+    "npsn": "30000090",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-sumsel",
@@ -4533,7 +4533,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0262",
     "name": "Smp Negeri 1 Manado",
-    "npsn": "20100304",
+    "npsn": "30000091",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-sulut",
@@ -4597,7 +4597,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0266",
     "name": "Smk Negeri 6 Jayapura",
-    "npsn": "20100287",
+    "npsn": "30000092",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -4629,7 +4629,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0268",
     "name": "Smk Negeri 2 Bandar Lampung",
-    "npsn": "20100301",
+    "npsn": "30000093",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-lampung",
@@ -4645,7 +4645,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0269",
     "name": "Smk Negeri 6 Jayapura",
-    "npsn": "20100281",
+    "npsn": "30000094",
     "educationLevel": "SMK",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -4661,7 +4661,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0270",
     "name": "Sma Negeri 1 Padang",
-    "npsn": "20100315",
+    "npsn": "30000095",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumbar",
@@ -4677,7 +4677,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0271",
     "name": "Sd Negeri 02 Pagi Jayapura",
-    "npsn": "20100281",
+    "npsn": "30000096",
     "educationLevel": "SD",
     "ownership": "Negeri",
     "regionId": "reg-papua",
@@ -4741,7 +4741,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0275",
     "name": "Smp Negeri 12 Yogyakarta",
-    "npsn": "20100317",
+    "npsn": "30000097",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-diy",
@@ -4757,7 +4757,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0276",
     "name": "Sd Percobaan Jayapura",
-    "npsn": "20100330",
+    "npsn": "30000098",
     "educationLevel": "SD",
     "ownership": "Swasta",
     "regionId": "reg-papua",
@@ -4869,7 +4869,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0283",
     "name": "Sma Labschool Surabaya",
-    "npsn": "20100347",
+    "npsn": "30000099",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-jatim",
@@ -4933,7 +4933,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0287",
     "name": "Smk Telkom Manado",
-    "npsn": "20100321",
+    "npsn": "30000100",
     "educationLevel": "SMK",
     "ownership": "Swasta",
     "regionId": "reg-sulut",
@@ -4949,7 +4949,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0288",
     "name": "Sma Labschool Banda Aceh",
-    "npsn": "20100298",
+    "npsn": "30000101",
     "educationLevel": "SMA",
     "ownership": "Swasta",
     "regionId": "reg-aceh",
@@ -4981,7 +4981,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0290",
     "name": "Sma Negeri 8 Medan",
-    "npsn": "20100300",
+    "npsn": "30000102",
     "educationLevel": "SMA",
     "ownership": "Negeri",
     "regionId": "reg-sumut",
@@ -4997,7 +4997,7 @@ export const SEED_SCHOOLS = [
   {
     "id": "sch-0291",
     "name": "Smp Negeri 4 Pekanbaru",
-    "npsn": "20100351",
+    "npsn": "30000103",
     "educationLevel": "SMP",
     "ownership": "Negeri",
     "regionId": "reg-riau",

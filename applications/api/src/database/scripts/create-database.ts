@@ -1,30 +1,32 @@
 import { Client } from 'pg';
-import { dbHost, dbPort, dbUser, dbPassword, targetDbName } from './db-config';
+import { getPgClientConfig, resolveDbConfig } from './db-config';
 
 export async function createDatabase() {
-  console.log(`[Database Setup] Connecting to PostgreSQL at ${dbHost}:${dbPort} as "${dbUser}"...`);
+  const cfg = resolveDbConfig();
 
-  const client = new Client({
-    host: dbHost,
-    port: dbPort,
-    user: dbUser,
-    password: dbPassword,
-    database: 'postgres',
-  });
+  if (cfg.skipDbCreate) {
+    const reason = cfg.isNeon ? 'Neon managed PostgreSQL detected' : 'SKIP_DB_CREATE=true';
+    console.log(`[Database Setup] Skipping CREATE DATABASE (${reason}). Using existing database "${cfg.database}".`);
+    return;
+  }
+
+  console.log(`[Database Setup] Connecting to PostgreSQL at ${cfg.host}:${cfg.port} as "${cfg.username}"...`);
+
+  const client = new Client(getPgClientConfig('postgres'));
 
   try {
     await client.connect();
-    console.log(`[Database Setup] Successfully connected to PostgreSQL maintenance server.`);
+    console.log('[Database Setup] Successfully connected to PostgreSQL maintenance server.');
 
     const checkRes = await client.query(
       'SELECT 1 FROM pg_database WHERE datname = $1',
-      [targetDbName]
+      [cfg.database],
     );
 
     if (checkRes.rowCount && checkRes.rowCount > 0) {
-      console.log(`[Database Setup] Database "${targetDbName}" already exists.`);
+      console.log(`[Database Setup] Database "${cfg.database}" already exists.`);
     } else {
-      const safeDbName = targetDbName.replace(/[^a-zA-Z0-9_]/g, '');
+      const safeDbName = cfg.database.replace(/[^a-zA-Z0-9_]/g, '');
       console.log(`[Database Setup] Database "${safeDbName}" not found. Creating database...`);
       await client.query(`CREATE DATABASE "${safeDbName}"`);
       console.log(`[Database Setup] Database "${safeDbName}" created successfully!`);

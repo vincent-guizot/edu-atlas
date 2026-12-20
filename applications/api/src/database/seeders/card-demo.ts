@@ -1,6 +1,7 @@
 import { Sequelize } from 'sequelize-typescript';
 import { seedOwnedData } from './owned-seed';
 import { seedDemoData } from './education-demo';
+import { seedDefaultUsers } from './users-seed';
 import { SEED_REGIONS, SEED_UNIVERSITIES } from '../seed.data';
 
 export async function seedCardDemoData(sequelize: Sequelize, undo = false) {
@@ -40,10 +41,12 @@ export async function seedCardDemoData(sequelize: Sequelize, undo = false) {
 export async function seedAllDemoData(sequelize: Sequelize, undo = false) {
   // Undo dependencies before their parent institution and snapshot records.
   if (undo) {
+    await seedDefaultUsers(sequelize, true);
     await seedCardDemoData(sequelize, true);
     await seedDemoData(sequelize, true);
   } else {
     await seedDemoData(sequelize);
     await seedCardDemoData(sequelize);
+    await seedDefaultUsers(sequelize);
   }
 }
