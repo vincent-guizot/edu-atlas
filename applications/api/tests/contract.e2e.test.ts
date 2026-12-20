@@ -1,11 +1,13 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { Client } from 'pg';
 import { Sequelize } from 'sequelize-typescript';
 import request = require('supertest');
 import { AppModule } from '../src/app.module';
 import { ResponseTransformInterceptor } from '../src/common/response.interceptor';
 import { GlobalHttpExceptionFilter } from '../src/common/filters/http-exception.filter';
+import { enrichOpenApiDocument } from '../src/common/swagger/openapi-enricher';
 import { applyMigrations, getSequelizeInstance } from '../src/database/scripts/migrate';
 import { getPgClientConfig } from '../src/database/scripts/db-config';
 import { seedAllDemoData } from '../src/database/seeders/card-demo';
@@ -246,5 +248,30 @@ runDbTests('EduAtlas Contract Kit E2E (6-key envelope, Auth, RBAC, Observability
       .expect(404);
     assertSixKeyEnvelope(notFound.body, false);
     expect(notFound.body.error.code).toBe('NOT_FOUND');
+  });
+
+  it('generates complete OpenAPI 3.0 request and 6-key response schemas for every endpoint', () => {
+    const config = new DocumentBuilder()
+      .setTitle('EduAtlas API')
+      .setVersion('1.2.0')
+      .addBearerAuth()
+      .build();
+    const doc = enrichOpenApiDocument(SwaggerModule.createDocument(app, config));
+
+    expect(Object.keys(doc.paths).length).toBeGreaterThanOrEqual(30);
+    expect(Object.keys(doc.components?.schemas || {}).length).toBeGreaterThanOrEqual(20);
+
+    const bodyOptional = new Set(['POST /api/v1/auth/logout']);
+    for (const [routePath, pathItem] of Object.entries(doc.paths)) {
+      for (const [method, op] of Object.entries(pathItem as Record<string, any>)) {
+        if (!op || typeof op !== 'object' || !op.responses) continue;
+        const key = `${method.toUpperCase()} ${routePath}`;
+        const successResp = op.responses['200'] || op.responses['201'];
+        expect(successResp?.content?.['application/json']?.schema).toBeDefined();
+        if (['post', 'put', 'patch'].includes(method) && !bodyOptional.has(key)) {
+          expect(op.requestBody?.content?.['application/json']?.schema).toBeDefined();
+        }
+      }
+    }
   });
 });

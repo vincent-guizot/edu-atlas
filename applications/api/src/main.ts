@@ -4,6 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { ResponseTransformInterceptor } from './common/response.interceptor';
 import { GlobalHttpExceptionFilter } from './common/filters/http-exception.filter';
+import { enrichOpenApiDocument } from './common/swagger/openapi-enricher';
 import { createDatabase } from './database/scripts/create-database';
 import { APP_META } from './constants';
 
@@ -61,8 +62,9 @@ async function bootstrap() {
     .addTag('Reports', 'Analytical summary narratives and exportable datasets')
     .build();
 
-  const document = SwaggerModule.createDocument(app, config);
+  const document = enrichOpenApiDocument(SwaggerModule.createDocument(app, config));
   SwaggerModule.setup('api/docs', app, document);
+  app.getHttpAdapter().get('/api/docs.json', (_req: any, res: any) => res.json(document));
 
   await app.listen(port);
   logger.log(`EduAtlas API running on: http://localhost:${port}/${apiPrefix.replace(/^\//, '')}`);

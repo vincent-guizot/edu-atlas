@@ -1,20 +1,2723 @@
 {
   "openapi": "3.0.0",
-  "info": {
-    "title": "EduAtlas API",
-    "description": "Education Intelligence and Data Visualization Platform API contracts. Provides curated snapshot data for Indonesian educational institutions (300 schools, 22 provinces, 27 universities), geography, performance indicators, academic calendar, domain cards, and analytics mart.",
-    "version": "1.2.0",
-    "contact": {
-      "name": "EduAtlas Engineering & Data Team"
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "summary": "API Health check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service health status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/HealthData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "summary": "Authenticate user with email and password",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated user and JWT access/refresh tokens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Login successful"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AuthSession"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "summary": "Rotate access and refresh tokens",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rotated JWT access and refresh tokens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Token refreshed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AuthSession"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "summary": "Revoke active refresh session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Active refresh session revoked (data: null)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Logged out successfully"
+                    },
+                    "data": {
+                      "nullable": true,
+                      "example": null
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          }
+        },
+        "tags": [
+          "Auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "summary": "Get authenticated user profile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticated user profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Current user fetched successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AuthUser"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          }
+        },
+        "tags": [
+          "Auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/version": {
+      "get": {
+        "operationId": "ObservabilityController_getVersion",
+        "summary": "Get API service version and runtime metadata",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service semantic version and runtime info",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Service version retrieved successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/VersionData"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Observability"
+        ]
+      }
+    },
+    "/api/v1/public": {
+      "get": {
+        "operationId": "ObservabilityController_getPublicInfo",
+        "summary": "Get public platform summary and capabilities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public platform capabilities and discoverable endpoints",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Public platform metadata retrieved successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PublicInfoData"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Observability"
+        ]
+      }
+    },
+    "/api/v1/monitoring": {
+      "get": {
+        "operationId": "ObservabilityController_getMonitoring",
+        "summary": "Get system monitoring metrics (ADMIN only)",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "System health, memory usage, and PostgreSQL table counts (ADMIN only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Monitoring metrics retrieved successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MonitoringMetrics"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          }
+        },
+        "tags": [
+          "Observability"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/activities": {
+      "get": {
+        "operationId": "ObservabilityController_getActivities",
+        "summary": "Get paginated system activity audit logs (ADMIN only)",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 20
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated system audit activity logs (ADMIN only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Activity logs retrieved successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ActivityLogItem"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "pagination": {
+                          "$ref": "#/components/schemas/PaginationMeta"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenError"
+          }
+        },
+        "tags": [
+          "Observability"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/education/snapshots": {
+      "get": {
+        "operationId": "SnapshotsController_findAll",
+        "summary": "Get all snapshot metadata",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of historical education snapshots",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Snapshot"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/api/v1/education/snapshots/latest": {
+      "get": {
+        "operationId": "SnapshotsController_getLatest",
+        "summary": "Get latest educational snapshot metadata",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Latest education snapshot metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Snapshot"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/api/v1/education/snapshots/{id}": {
+      "get": {
+        "operationId": "SnapshotsController_findById",
+        "summary": "Get snapshot metadata by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot metadata by ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Snapshot"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        },
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/api/v1/education/overview": {
+      "get": {
+        "operationId": "OverviewController_getOverview",
+        "summary": "Get national aggregated educational indicators",
+        "parameters": [
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026",
+              "type": "string"
+            }
+          },
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "National aggregated education KPIs, level distribution, enrollment trends, and top regions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/OverviewData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/api/v1/education/schools": {
+      "get": {
+        "operationId": "SchoolsController_findAll",
+        "summary": "Get list of schools with filtering and pagination",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "educationLevel",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "SD",
+                "SMP",
+                "SMA",
+                "SMK"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownership",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "Negeri",
+                "Swasta"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "accreditation",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of schools with filtering",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/School"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "snapshotId": {
+                          "type": "string",
+                          "example": "snp-2026-10-20"
+                        },
+                        "snapshotDate": {
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2026-10-20T00:00:00.000Z"
+                        },
+                        "period": {
+                          "type": "string",
+                          "example": "2026"
+                        },
+                        "source": {
+                          "type": "string",
+                          "example": "EduAtlas Demo Dataset"
+                        },
+                        "isDemoData": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "pagination": {
+                          "$ref": "#/components/schemas/PaginationMeta"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Schools"
+        ]
+      }
+    },
+    "/api/v1/education/schools/{id}": {
+      "get": {
+        "operationId": "SchoolsController_findById",
+        "summary": "Get school details by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Single school detail with associated region",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/School"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        },
+        "tags": [
+          "Schools"
+        ]
+      }
+    },
+    "/api/v1/education/universities": {
+      "get": {
+        "operationId": "UniversitiesController_findAll",
+        "summary": "Get list of universities with filtering and pagination",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "PTN",
+                "PTS",
+                "PTKIN",
+                "Politeknik"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "accreditation",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "Unggul",
+                "Baik Sekali",
+                "Baik"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of universities with filtering",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/University"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "snapshotId": {
+                          "type": "string",
+                          "example": "snp-2026-10-20"
+                        },
+                        "snapshotDate": {
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2026-10-20T00:00:00.000Z"
+                        },
+                        "period": {
+                          "type": "string",
+                          "example": "2026"
+                        },
+                        "source": {
+                          "type": "string",
+                          "example": "EduAtlas Demo Dataset"
+                        },
+                        "isDemoData": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "pagination": {
+                          "$ref": "#/components/schemas/PaginationMeta"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Universities"
+        ]
+      }
+    },
+    "/api/v1/education/universities/{id}": {
+      "get": {
+        "operationId": "UniversitiesController_findById",
+        "summary": "Get university details by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Single university detail with academic programs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/University"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        },
+        "tags": [
+          "Universities"
+        ]
+      }
+    },
+    "/api/v1/education/students": {
+      "get": {
+        "operationId": "StudentsController_getStudents",
+        "summary": "Get aggregated student statistics and distribution",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aggregated student enrollment statistics and distribution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/StudentStatistics"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Students"
+        ]
+      }
+    },
+    "/api/v1/education/teachers": {
+      "get": {
+        "operationId": "TeachersController_getTeachers",
+        "summary": "Get aggregated teacher statistics and ratios",
+        "parameters": [
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aggregated teacher statistics and student-to-teacher ratio (STR)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/TeacherStatistics"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Teachers"
+        ]
+      }
+    },
+    "/api/v1/education/regions": {
+      "get": {
+        "operationId": "GeographyController_findAll",
+        "summary": "Get list of Indonesian regions with aggregate stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of Indonesian provinces with aggregate education metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Region"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Geography"
+        ]
+      }
+    },
+    "/api/v1/education/regions/map": {
+      "get": {
+        "operationId": "GeographyController_getMapData",
+        "summary": "Get GeoJSON and institution markers for map visualization",
+        "parameters": [
+          {
+            "name": "island",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "institutionType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "all",
+                "school",
+                "university"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Geospatial map markers and regional coordinates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/GeographyMapData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Geography"
+        ]
+      }
+    },
+    "/api/v1/education/regions/{id}": {
+      "get": {
+        "operationId": "GeographyController_findById",
+        "summary": "Get region details and institutions by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Provincial profile and linked institutions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Region"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        },
+        "tags": [
+          "Geography"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/enrollment": {
+      "get": {
+        "operationId": "AnalyticsController_getEnrollment",
+        "summary": "Get enrollment trends across education levels",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Multi-year enrollment trends across education levels",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AnalyticsPayload"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/graduation": {
+      "get": {
+        "operationId": "AnalyticsController_getGraduation",
+        "summary": "Get national and per-level graduation rates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "National and per-level graduation metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AnalyticsPayload"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/performance": {
+      "get": {
+        "operationId": "AnalyticsController_getPerformance",
+        "summary": "Get radar benchmarks and regional performance scores",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Six-dimension radar benchmarks and regional scores",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AnalyticsPayload"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/distribution": {
+      "get": {
+        "operationId": "AnalyticsController_getDistribution",
+        "summary": "Get geographical and island distribution indicators",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Geographical and island distribution analytics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AnalyticsPayload"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/disparity-3t": {
+      "get": {
+        "operationId": "AnalyticsController_getDisparity3t",
+        "summary": "Get 3T disparity and SPM indicators",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "3T disparity clusters (K-Means K=3), 5-pillar SPM radar, and 514 regencies dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Disparity3TData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/budget-efficiency": {
+      "get": {
+        "operationId": "AnalyticsController_getBudgetEfficiency",
+        "summary": "Get provincial budget efficiency and per student spending",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Provincial APBD 20% budget allocations, BOS/DAK absorption, and IPM efficiency",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/BudgetEfficiencyData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/forecasting-baseline": {
+      "get": {
+        "operationId": "AnalyticsController_getForecastingBaseline",
+        "summary": "Get forecasting demography baseline and parameters",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Teacher retirement cohort baselines and 2026-2030 simulation parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ForecastingBaselineData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/analytics/policy-briefs": {
+      "get": {
+        "operationId": "AnalyticsController_getPolicyBriefs",
+        "summary": "Get standardized policy brief templates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Standardized Bappenas/Kemendikbud policy brief templates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PolicyBriefItem"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/education/calendar": {
+      "get": {
+        "operationId": "CalendarController_findAll",
+        "summary": "Get academic events and schedules",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "Akademik",
+                "Ujian",
+                "Libur",
+                "Pendaftaran",
+                "Milestone"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "Upcoming",
+                "Ongoing",
+                "Completed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetAudience",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "Semua",
+                "Sekolah",
+                "Universitas"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered academic calendar events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AcademicEvent"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Calendar"
+        ]
+      }
+    },
+    "/api/v1/education/calendar/upcoming": {
+      "get": {
+        "operationId": "CalendarController_getUpcoming",
+        "summary": "Get upcoming events for widgets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Upcoming academic milestones and events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AcademicEvent"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Calendar"
+        ]
+      }
+    },
+    "/api/v1/education/reports/summary": {
+      "get": {
+        "operationId": "ReportsController_getSummary",
+        "summary": "Get executive education summary report",
+        "parameters": [
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Executive education summary narrative and highlights",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ReportSummary"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/education/reports/export-data": {
+      "get": {
+        "operationId": "ReportsController_getExportData",
+        "summary": "Get structured export dataset (Excel/PDF compatible)",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "all",
+                "regions",
+                "schools",
+                "universities"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured tabular export datasets (regions, schools, universities)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ReportExportData"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/SnapshotMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/cards": {
+      "get": {
+        "operationId": "CardsController_getCards",
+        "summary": "Get five data cards from domain tables; demo datasets are explicitly flagged",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Five operational domain card aggregates from PostgreSQL tables",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CardSummary"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CardMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cards"
+        ]
+      }
+    },
+    "/api/v1/pages": {
+      "get": {
+        "operationId": "PageCardsController_catalog",
+        "summary": "QA catalog: sidebar pages, card IDs, source tables, filters and expected statuses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "QA catalog of all 12 base sidebar pages and their cards",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PageCatalogEntry"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageCardMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Page Cards"
+        ]
+      }
+    },
+    "/api/v1/pages/{page}/cards": {
+      "get": {
+        "operationId": "PageCardsController_pageCatalog",
+        "summary": "List cards for one sidebar page",
+        "parameters": [
+          {
+            "name": "page",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "overview",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Card catalog for a specific sidebar page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PageCatalogEntry"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageCardMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          }
+        },
+        "tags": [
+          "Page Cards"
+        ]
+      }
+    },
+    "/api/v1/pages/{page}/cards/{cardId}": {
+      "get": {
+        "operationId": "PageCardsController_getCard",
+        "summary": "Query exactly one card; accepted filters depend on the catalog entry",
+        "parameters": [
+          {
+            "name": "page",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "overview",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cardId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "total-schools",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-11-21"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Single isolated page card query result with provenance metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta",
+                    "error",
+                    "requestId"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Request processed successfully"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PageCardResult"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PageCardMeta"
+                    },
+                    "error": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": null
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestError"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
+          },
+          "501": {
+            "$ref": "#/components/responses/NotImplementedError"
+          }
+        },
+        "tags": [
+          "Page Cards"
+        ]
+      }
     }
   },
-  "servers": [
-    {
-      "url": "http://localhost:4000/api/v1",
-      "description": "Local Development Server"
-    }
-  ],
+  "info": {
+    "title": "EduAtlas API",
+    "description": "Education Intelligence and Data Visualization Platform API contracts. Provides curated snapshot data for Indonesian educational institutions (300 schools, 22 provinces, 27 universities), geography, performance indicators, academic calendar, domain cards, analytics mart, JWT auth, and admin observability.",
+    "version": "1.2.0",
+    "contact": {}
+  },
   "tags": [
+    {
+      "name": "Auth",
+      "description": "JWT authentication and session lifecycle"
+    },
+    {
+      "name": "Observability",
+      "description": "Service version, public metadata, admin monitoring & audit logs"
+    },
+    {
+      "name": "Health",
+      "description": "System health checks and database connectivity"
+    },
     {
       "name": "Snapshots",
       "description": "Historical education data snapshots & versioning"
@@ -45,7 +2748,7 @@
     },
     {
       "name": "Analytics",
-      "description": "Multi-year enrollment, graduation, and radar chart metrics"
+      "description": "Multi-year enrollment, graduation, disparity 3T, budget, forecasting & policy briefs"
     },
     {
       "name": "Calendar",
@@ -62,684 +2765,1233 @@
     {
       "name": "Reports",
       "description": "Analytical summary narratives and exportable datasets"
-    },
-    {
-      "name": "Health",
-      "description": "System health checks and database connectivity"
     }
   ],
-  "paths": {
-    "/health": {
-      "get": {
-        "tags": [
-          "Health"
-        ],
-        "summary": "System Health Check",
-        "responses": {
-          "200": {
-            "description": "System status and DB connectivity info",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/snapshots": {
-      "get": {
-        "tags": [
-          "Snapshots"
-        ],
-        "summary": "List all historical snapshots",
-        "responses": {
-          "200": {
-            "description": "Array of snapshot metadata",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/snapshots/latest": {
-      "get": {
-        "tags": [
-          "Snapshots"
-        ],
-        "summary": "Get latest active snapshot",
-        "responses": {
-          "200": {
-            "description": "Latest snapshot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/overview": {
-      "get": {
-        "tags": [
-          "Overview"
-        ],
-        "summary": "Get National Education Overview",
-        "parameters": [
-          {
-            "name": "period",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "2026"
-            }
-          },
-          {
-            "name": "regionId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "National summary KPIs and distributions",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/schools": {
-      "get": {
-        "tags": [
-          "Schools"
-        ],
-        "summary": "Query school catalog with filtering & pagination",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 20
-            }
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "regionId",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "educationLevel",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "SD",
-                "SMP",
-                "SMA",
-                "SMK"
-              ]
-            }
-          },
-          {
-            "name": "ownership",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Negeri",
-                "Swasta"
-              ]
-            }
-          },
-          {
-            "name": "accreditation",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "A",
-                "B",
-                "C"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Paginated school records",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/schools/{id}": {
-      "get": {
-        "tags": [
-          "Schools"
-        ],
-        "summary": "Get detailed school profile by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "School details",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/universities": {
-      "get": {
-        "tags": [
-          "Universities"
-        ],
-        "summary": "List higher education institutions",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 20
-            }
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "PTN",
-                "PTS"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of universities",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/regions": {
-      "get": {
-        "tags": [
-          "Geography"
-        ],
-        "summary": "Get all provinces with education metrics",
-        "responses": {
-          "200": {
-            "description": "Provinces list and scores",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/regions/map": {
-      "get": {
-        "tags": [
-          "Geography"
-        ],
-        "summary": "GeoJSON map features and markers",
-        "parameters": [
-          {
-            "name": "institutionType",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "all",
-                "schools",
-                "universities"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Map coordinates and GeoJSON features",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/enrollment": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "Multi-year enrollment trends across education levels",
-        "responses": {
-          "200": {
-            "description": "Enrollment trend metrics",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/graduation": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "National graduation and completion rates",
-        "responses": {
-          "200": {
-            "description": "Graduation rate statistics",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/performance": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "Radar quality benchmarks and regional composite performance",
-        "responses": {
-          "200": {
-            "description": "Performance radar scores",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/distribution": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "Geographical and island distribution indicators",
-        "responses": {
-          "200": {
-            "description": "Island distribution matrix",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/disparity-3t": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "3T Disparity indicators, SPM 5-Pillar radar, and 514 regencies summary",
-        "responses": {
-          "200": {
-            "description": "Disparity and affirmative action datasets",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/budget-efficiency": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "Provincial education budget efficiency, per student spending, and quadrant status",
-        "responses": {
-          "200": {
-            "description": "Budget allocation and efficiency analytics",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/forecasting-baseline": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "Forecasting baseline demography, teacher retirement cohorts, and 2026-2030 parameters",
-        "responses": {
-          "200": {
-            "description": "Forecasting baseline model",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/analytics/policy-briefs": {
-      "get": {
-        "tags": [
-          "Analytics"
-        ],
-        "summary": "List standardized executive policy brief templates with snapshot evidence",
-        "responses": {
-          "200": {
-            "description": "Policy brief collection",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/education/calendar": {
-      "get": {
-        "tags": [
-          "Calendar"
-        ],
-        "summary": "List academic calendar events",
-        "parameters": [
-          {
-            "name": "category",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Akademik",
-                "Ujian",
-                "Libur",
-                "Pendaftaran"
-              ]
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "Upcoming",
-                "Ongoing",
-                "Completed"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Calendar events list",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/cards": {
-      "get": {
-        "tags": [
-          "Cards"
-        ],
-        "summary": "Get aggregate domain cards for operational tables",
-        "responses": {
-          "200": {
-            "description": "Domain operational card metrics",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/pages": {
-      "get": {
-        "tags": [
-          "Page Cards"
-        ],
-        "summary": "List all 12 registered dashboard pages",
-        "responses": {
-          "200": {
-            "description": "Dashboard page catalog",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/pages/{page}/cards": {
-      "get": {
-        "tags": [
-          "Page Cards"
-        ],
-        "summary": "Get card metrics for a specific page",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Page cards collection",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/pages/{page}/cards/{cardId}": {
-      "get": {
-        "tags": [
-          "Page Cards"
-        ],
-        "summary": "Query an individual card metric",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "cardId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Single card detail with provenance",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StandardResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
+  "servers": [],
   "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
     "schemas": {
-      "StandardResponse": {
+      "LoginDto": {
         "type": "object",
         "properties": {
+          "email": {
+            "type": "string",
+            "example": "admin@mail.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "123"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "Valid JWT refresh token"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "PaginationMeta": {
+        "type": "object",
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages",
+          "hasNextPage",
+          "hasPrevPage"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "limit": {
+            "type": "integer",
+            "example": 20
+          },
+          "total": {
+            "type": "integer",
+            "example": 300
+          },
+          "totalPages": {
+            "type": "integer",
+            "example": 15
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "example": true
+          },
+          "hasPrevPage": {
+            "type": "boolean",
+            "example": false
+          }
+        }
+      },
+      "SnapshotMeta": {
+        "type": "object",
+        "properties": {
+          "snapshotId": {
+            "type": "string",
+            "example": "snp-2026-10-20"
+          },
+          "snapshotDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-10-20T00:00:00.000Z"
+          },
+          "period": {
+            "type": "string",
+            "example": "2026"
+          },
+          "source": {
+            "type": "string",
+            "example": "EduAtlas Demo Dataset"
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "CardMeta": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "example": "PostgreSQL domain tables"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "PageCardMeta": {
+        "type": "object",
+        "properties": {
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "directory.regions"
+            ]
+          },
+          "coverage": {
+            "type": "string",
+            "example": "regional-aggregates"
+          },
+          "filters": {
+            "type": "object"
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "nullable": true,
+            "example": true
+          },
+          "provenance": {
+            "type": "string",
+            "example": "demo-seed"
+          },
+          "rowCount": {
+            "type": "integer",
+            "example": 1
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ApiErrorBody": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "VALIDATION_ERROR",
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "CONFLICT",
+              "TOO_MANY_REQUESTS",
+              "NOT_IMPLEMENTED",
+              "INTERNAL_SERVER_ERROR"
+            ],
+            "example": "NOT_FOUND"
+          },
+          "details": {
+            "nullable": true
+          }
+        }
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "data",
+          "meta",
+          "error",
+          "requestId"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "message": {
+            "type": "string",
+            "example": "Requested resource not found"
+          },
           "data": {
-            "type": "object",
-            "description": "Payload response data"
+            "nullable": true,
+            "example": null
           },
           "meta": {
+            "nullable": true,
+            "example": null
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorBody"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
+          }
+        }
+      },
+      "HealthData": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          },
+          "uptime": {
+            "type": "number",
+            "example": 42.15
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "service": {
+            "type": "string",
+            "example": "EduAtlas Backend API"
+          },
+          "version": {
+            "type": "string",
+            "example": "1.2.0"
+          }
+        }
+      },
+      "VersionData": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "example": "EduAtlas API"
+          },
+          "version": {
+            "type": "string",
+            "example": "1.2.0"
+          },
+          "environment": {
+            "type": "string",
+            "example": "development"
+          },
+          "nodeVersion": {
+            "type": "string",
+            "example": "v24.18.1"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PublicInfoData": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "EduAtlas"
+          },
+          "tagline": {
+            "type": "string",
+            "example": "Explore Education Through Data."
+          },
+          "version": {
+            "type": "string",
+            "example": "1.2.0"
+          },
+          "authMode": {
+            "type": "string",
+            "example": "public-analytics-with-admin-observability"
+          },
+          "docsUrl": {
+            "type": "string",
+            "example": "/api/docs"
+          },
+          "endpoints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AuthUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "11111111-1111-4111-8111-111111111101"
+          },
+          "name": {
+            "type": "string",
+            "example": "Vincent Owner"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "vincent@owner.com"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "MEMBER"
+            ],
+            "example": "ADMIN"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          },
+          "lastLoginAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "AuthTokens": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "refreshToken": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        }
+      },
+      "AuthSession": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/AuthUser"
+          },
+          "tokens": {
+            "$ref": "#/components/schemas/AuthTokens"
+          }
+        }
+      },
+      "MonitoringMetrics": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "degraded"
+            ],
+            "example": "healthy"
+          },
+          "uptimeSeconds": {
+            "type": "integer",
+            "example": 320
+          },
+          "database": {
             "type": "object",
             "properties": {
-              "snapshotId": {
+              "status": {
                 "type": "string",
-                "example": "snp-2026-11-22"
+                "example": "up"
               },
-              "period": {
-                "type": "string",
-                "example": "2026"
-              },
-              "source": {
-                "type": "string",
-                "example": "EduAtlas Data Lake Pipeline"
-              },
-              "isDemoData": {
-                "type": "boolean",
-                "example": true
+              "counts": {
+                "type": "object",
+                "properties": {
+                  "users": {
+                    "type": "integer",
+                    "example": 5
+                  },
+                  "regions": {
+                    "type": "integer",
+                    "example": 22
+                  },
+                  "schools": {
+                    "type": "integer",
+                    "example": 300
+                  },
+                  "universities": {
+                    "type": "integer",
+                    "example": 27
+                  },
+                  "activityLogs": {
+                    "type": "integer",
+                    "example": 12
+                  }
+                }
               }
+            }
+          },
+          "memory": {
+            "type": "object",
+            "properties": {
+              "rssMb": {
+                "type": "integer",
+                "example": 96
+              },
+              "heapUsedMb": {
+                "type": "integer",
+                "example": 48
+              },
+              "heapTotalMb": {
+                "type": "integer",
+                "example": 64
+              }
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ActivityLogItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actorId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "actorEmail": {
+            "type": "string",
+            "format": "email",
+            "nullable": true,
+            "example": "tests@mail.com"
+          },
+          "action": {
+            "type": "string",
+            "example": "AUTH_LOGIN"
+          },
+          "resource": {
+            "type": "string",
+            "nullable": true,
+            "example": "auth"
+          },
+          "method": {
+            "type": "string",
+            "nullable": true,
+            "example": "POST"
+          },
+          "path": {
+            "type": "string",
+            "nullable": true,
+            "example": "/api/v1/auth/login"
+          },
+          "statusCode": {
+            "type": "integer",
+            "nullable": true,
+            "example": 200
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "metadata": {
+            "type": "object",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "snp-2026-10-20"
+          },
+          "snapshotDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "period": {
+            "type": "string",
+            "example": "2026"
+          },
+          "source": {
+            "type": "string",
+            "example": "EduAtlas Demo Dataset"
+          },
+          "version": {
+            "type": "string",
+            "example": "1.2.0"
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          },
+          "totalSchools": {
+            "type": "integer",
+            "example": 125482
+          },
+          "totalStudents": {
+            "type": "integer",
+            "example": 42560321
+          },
+          "totalTeachers": {
+            "type": "integer",
+            "example": 2843921
+          },
+          "totalUniversities": {
+            "type": "integer",
+            "example": 3216
+          }
+        }
+      },
+      "Region": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "reg-jawa-barat"
+          },
+          "name": {
+            "type": "string",
+            "example": "Jawa Barat"
+          },
+          "island": {
+            "type": "string",
+            "example": "Jawa"
+          },
+          "capital": {
+            "type": "string",
+            "example": "Bandung"
+          },
+          "latitude": {
+            "type": "number",
+            "example": -6.9175
+          },
+          "longitude": {
+            "type": "number",
+            "example": 107.6191
+          },
+          "totalSchools": {
+            "type": "integer",
+            "example": 18254
+          },
+          "totalStudents": {
+            "type": "integer",
+            "example": 8421235
+          },
+          "totalTeachers": {
+            "type": "integer",
+            "example": 452100
+          },
+          "totalUniversities": {
+            "type": "integer",
+            "example": 382
+          },
+          "avgPerformanceScore": {
+            "type": "number",
+            "example": 84.5
+          },
+          "accreditationA": {
+            "type": "integer",
+            "example": 7400
+          },
+          "accreditationB": {
+            "type": "integer",
+            "example": 8200
+          },
+          "accreditationC": {
+            "type": "integer",
+            "example": 2654
+          }
+        }
+      },
+      "School": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "sch-0001"
+          },
+          "name": {
+            "type": "string",
+            "example": "SMA Negeri 1 Bandung"
+          },
+          "npsn": {
+            "type": "string",
+            "example": "20219271"
+          },
+          "educationLevel": {
+            "type": "string",
+            "enum": [
+              "SD",
+              "SMP",
+              "SMA",
+              "SMK"
+            ],
+            "example": "SMA"
+          },
+          "ownership": {
+            "type": "string",
+            "enum": [
+              "Negeri",
+              "Swasta"
+            ],
+            "example": "Negeri"
+          },
+          "regionId": {
+            "type": "string",
+            "example": "reg-jawa-barat"
+          },
+          "regionName": {
+            "type": "string",
+            "example": "Jawa Barat"
+          },
+          "city": {
+            "type": "string",
+            "example": "Kota Bandung"
+          },
+          "latitude": {
+            "type": "number",
+            "example": -6.9122
+          },
+          "longitude": {
+            "type": "number",
+            "example": 107.6128
+          },
+          "studentCount": {
+            "type": "integer",
+            "example": 1120
+          },
+          "teacherCount": {
+            "type": "integer",
+            "example": 68
+          },
+          "accreditation": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "example": "A"
+          },
+          "facilitiesScore": {
+            "type": "number",
+            "example": 92.4
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "University": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "uni-itb"
+          },
+          "name": {
+            "type": "string",
+            "example": "Institut Teknologi Bandung"
+          },
+          "code": {
+            "type": "string",
+            "example": "ITB"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "PTN",
+              "PTS",
+              "PTKIN",
+              "Politeknik"
+            ],
+            "example": "PTN"
+          },
+          "regionId": {
+            "type": "string",
+            "example": "reg-jawa-barat"
+          },
+          "regionName": {
+            "type": "string",
+            "example": "Jawa Barat"
+          },
+          "city": {
+            "type": "string",
+            "example": "Kota Bandung"
+          },
+          "latitude": {
+            "type": "number",
+            "example": -6.8915
+          },
+          "longitude": {
+            "type": "number",
+            "example": 107.6107
+          },
+          "facultyCount": {
+            "type": "integer",
+            "example": 12
+          },
+          "programCount": {
+            "type": "integer",
+            "example": 130
+          },
+          "studentCount": {
+            "type": "integer",
+            "example": 26800
+          },
+          "lecturerCount": {
+            "type": "integer",
+            "example": 1420
+          },
+          "accreditation": {
+            "type": "string",
+            "example": "Unggul"
+          },
+          "nationalRank": {
+            "type": "integer",
+            "nullable": true,
+            "example": 2
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "OverviewData": {
+        "type": "object",
+        "properties": {
+          "kpi": {
+            "type": "object",
+            "properties": {
+              "totalSchools": {
+                "type": "integer",
+                "example": 125482
+              },
+              "totalStudents": {
+                "type": "integer",
+                "example": 42560321
+              },
+              "totalTeachers": {
+                "type": "integer",
+                "example": 2843921
+              },
+              "totalUniversities": {
+                "type": "integer",
+                "example": 3216
+              },
+              "studentTeacherRatio": {
+                "type": "number",
+                "example": 15
+              },
+              "avgNationalScore": {
+                "type": "number",
+                "example": 80.5
+              },
+              "nationalGraduationRate": {
+                "type": "number",
+                "example": 98.9
+              }
+            }
+          },
+          "levelDistribution": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "enrollmentTrends": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "topRegions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "snapshotInfo": {
+            "$ref": "#/components/schemas/SnapshotMeta"
+          }
+        }
+      },
+      "StudentStatistics": {
+        "type": "object",
+        "properties": {
+          "totalStudents": {
+            "type": "integer",
+            "example": 42560321
+          },
+          "byLevel": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "byRegion": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "TeacherStatistics": {
+        "type": "object",
+        "properties": {
+          "totalTeachers": {
+            "type": "integer",
+            "example": 2843921
+          },
+          "studentTeacherRatio": {
+            "type": "number",
+            "example": 15
+          },
+          "byRegion": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "GeographyMapData": {
+        "type": "object",
+        "properties": {
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            }
+          },
+          "markers": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "AnalyticsPayload": {
+        "type": "object",
+        "additionalProperties": true,
+        "example": {
+          "period": "2026",
+          "series": []
+        }
+      },
+      "Disparity3TData": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "totalRegencies": {
+                "type": "integer",
+                "example": 514
+              },
+              "total3TRegencies": {
+                "type": "integer",
+                "example": 132
+              },
+              "percentage3T": {
+                "type": "number",
+                "example": 25.7
+              }
+            }
+          },
+          "spm5Pillars": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "islandComparison": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "regencies": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "BudgetEfficiencyData": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nationalBudgetSummary": {
+            "type": "object"
+          },
+          "provinces": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "ForecastingBaselineData": {
+        "type": "object",
+        "properties": {
+          "baselineYear": {
+            "type": "integer",
+            "example": 2026
+          },
+          "projectionEndYear": {
+            "type": "integer",
+            "example": 2030
+          },
+          "nationalBaseline": {
+            "type": "object"
+          },
+          "islandBaselines": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "defaultParameters": {
+            "type": "object"
+          }
+        }
+      },
+      "PolicyBriefItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "pb-001"
+          },
+          "slug": {
+            "type": "string",
+            "example": "intervensi-guru-3t"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "targetAgencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "executiveSummary": {
+            "type": "string"
+          },
+          "keyEvidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "AcademicEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "evt-2026-utbk"
+          },
+          "title": {
+            "type": "string",
+            "example": "UTBK-SNBT Gelombang 1"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2026-04-28"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "2026-05-04"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Akademik",
+              "Ujian",
+              "Libur",
+              "Pendaftaran",
+              "Milestone"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Upcoming",
+              "Ongoing",
+              "Completed"
+            ]
+          },
+          "targetAudience": {
+            "type": "string",
+            "example": "Semua"
+          }
+        }
+      },
+      "ReportSummary": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Laporan Eksekutif Statistik Pendidikan Indonesia"
+          },
+          "snapshotId": {
+            "type": "string",
+            "example": "snp-2026-10-20"
+          },
+          "period": {
+            "type": "string",
+            "example": "2026"
+          },
+          "summary": {
+            "type": "object"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ReportExportData": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "type": "object"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "schools": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "universities": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "CardSummary": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "sources"
+          },
+          "title": {
+            "type": "string",
+            "example": "Sumber Data Aktif"
+          },
+          "value": {
+            "type": "integer",
+            "example": 2
+          },
+          "secondaryLabel": {
+            "type": "string"
+          },
+          "secondaryValue": {
+            "type": "integer",
+            "example": 2
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "PageCatalogEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "overview"
+          },
+          "title": {
+            "type": "string",
+            "example": "Overview Dashboard"
+          },
+          "sidebarPath": {
+            "type": "string",
+            "example": "/overview"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "PageCardResult": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "example": "overview"
+          },
+          "cardId": {
+            "type": "string",
+            "example": "total-schools"
+          },
+          "title": {
+            "type": "string",
+            "example": "Total Sekolah"
+          },
+          "kind": {
+            "type": "string",
+            "example": "metric"
+          },
+          "result": {
+            "description": "Metric object or array of rows/series"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequestError": {
+        "description": "VALIDATION_ERROR or BAD_REQUEST",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorEnvelope"
+            }
+          }
+        }
+      },
+      "UnauthorizedError": {
+        "description": "UNAUTHORIZED — Missing or invalid JWT Bearer token",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorEnvelope"
+            }
+          }
+        }
+      },
+      "ForbiddenError": {
+        "description": "FORBIDDEN — Requires ADMIN role",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorEnvelope"
+            }
+          }
+        }
+      },
+      "NotFoundError": {
+        "description": "NOT_FOUND — Requested resource not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorEnvelope"
+            }
+          }
+        }
+      },
+      "NotImplementedError": {
+        "description": "NOT_IMPLEMENTED — Card registered without a sufficient DB source yet",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorEnvelope"
             }
           }
         }
