@@ -32,7 +32,7 @@ async function bootstrap() {
     credentials: true,
   });
 
-  // Global Pipes, Interceptors & Exception Filter (Contract Kit 6-key envelope)
+  // Global Pipes, Interceptors & Exception Filter (Standard 6-key response envelope)
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   app.useGlobalInterceptors(new ResponseTransformInterceptor());
   app.useGlobalFilters(new GlobalHttpExceptionFilter());

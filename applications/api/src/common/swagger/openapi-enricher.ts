@@ -703,7 +703,7 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
       const dataSchema = spec?.data || { type: 'object' };
 
       operation.responses[status] = {
-        description: spec?.description || 'Successful 6-key Contract Kit response',
+        description: spec?.description || 'Successful 6-key response envelope',
         content: {
           'application/json': {
             schema: envelopeSchema(dataSchema, {

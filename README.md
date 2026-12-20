@@ -5,7 +5,6 @@
 # EduAtlas — Education Intelligence & Data Visualization Platform
 
 **Version:** 1.2.0  
-**Contract Standard:** Contract Kit (`Lighthouse 1.4.0`)  
 **Tagline:** Explore Education Through Data.  
 **Domain:** Indonesia Education Statistics & Analytics  
 **Swagger API Spec:** `http://localhost:4000/api/docs`, `http://localhost:4000/api/docs.json`, & [`docs/openapi.json`](docs/openapi.json)
@@ -30,7 +29,7 @@ EduAtlas/
 │   │   │   ├── modules/            # Auth (JWT + RBAC) & 11 Modul Analitik Pendidikan
 │   │   │   ├── app.module.ts
 │   │   │   └── main.ts
-│   │   ├── tests/                  # PostgreSQL Contract Kit E2E test suite
+│   │   ├── tests/                  # PostgreSQL API E2E test suite
 │   │   ├── .env.example            # Neon PG 17, JWT, & placeholder variabel AI
 │   │   ├── tsconfig.build.json     # Build NestJS bersih ke dist/main.js
 │   │   └── package.json
@@ -113,7 +112,7 @@ EduAtlas/
 
 ## 3. Kontrak Respons API, Auth, & Snapshot Resilience
 
-1. **Standard 6-Key Envelope:** Seluruh respons API menggunakan amplop standar Contract Kit `{ success, message, data, meta, error, requestId }` lengkap dengan header `X-Request-Id` dan `meta.pagination` (`page`, `limit`, `total`, `totalPages`, `hasNextPage`, `hasPrevPage`).
+1. **Standard 6-Key Envelope:** Seluruh respons API menggunakan format amplop standar `{ success, message, data, meta, error, requestId }` lengkap dengan header `X-Request-Id` dan `meta.pagination` (`page`, `limit`, `total`, `totalPages`, `hasNextPage`, `hasPrevPage`).
 2. **Akses Publik + Admin Observability:** Seluruh 17 dashboard analitik dan endpoint `/api/v1/education/*`, `/health`, `/version`, `/public` dapat diakses secara publik tanpa login. Endpoint operasional `/api/v1/monitoring` dan `/api/v1/activities` dilindungi JWT Bearer Auth khusus role `ADMIN` (`/api/v1/auth/login`, `/refresh`, `/logout`, `/me`).
 3. **Offline Constants Fallback:** Apabila server API tidak aktif (offline) atau `VITE_API_URL` kosong, frontend otomatis beralih ke konstanta snapshot di `applications/ui/src/constants/` agar seluruh visualisasi tetap interaktif tanpa error.
 
@@ -168,7 +167,7 @@ yarn build
 ### E. Menjalankan Seluruh Pengujian (Testing)
 ```bash
 yarn test              # Menjalankan Jest (API) + Vitest (UI)
-yarn test:api          # Unit + Contract Kit E2E API
+yarn test:api          # Unit + E2E API
 yarn test:ui           # Unit + Contract + Component UI
 
 # Menjalankan integrasi PostgreSQL penuh (termasuk migration & owned-seed test):

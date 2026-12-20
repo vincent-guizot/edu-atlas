@@ -2,7 +2,7 @@
 
 **Product Name:** EduAtlas  
 **Document:** System Architecture & Monorepo Structure  
-**Version:** 1.2.0 (Contract Kit `Lighthouse 1.4.0`)  
+**Version:** 1.2.0  
 **Status:** Implemented & Verified  
 
 ---
@@ -29,7 +29,7 @@ EduAtlas/
 │   │   │   ├── modules/            # Auth (JWT + RBAC) & 11 education domain modules
 │   │   │   ├── app.module.ts
 │   │   │   └── main.ts             # Bootstrap entrypoint (port 4000)
-│   │   ├── tests/                  # PostgreSQL Contract Kit E2E suite
+│   │   ├── tests/                  # PostgreSQL API E2E suite
 │   │   ├── tsconfig.build.json
 │   │   └── package.json
 │   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 SPA (Port 5173)

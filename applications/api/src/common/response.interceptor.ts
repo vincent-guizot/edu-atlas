@@ -23,7 +23,7 @@ export class ResponseTransformInterceptor<T>
 
     return next.handle().pipe(
       map((resData) => {
-        // Already formatted as a full 6-key Contract Kit envelope
+        // Already formatted as a full 6-key response envelope
         if (
           resData &&
           typeof resData === 'object' &&

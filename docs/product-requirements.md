@@ -5,7 +5,6 @@
 **Category:** Education Analytics & Data Visualization Platform  
 **Domain:** Indonesia National Education Intelligence  
 **Document Version:** 1.2.0  
-**Contract Standard:** Contract Kit (`Lighthouse 1.4.0`)  
 **Status:** Approved & Implemented  
 
 ---
@@ -31,7 +30,7 @@ Through interactive charts, geospatial maps, multi-dimensional grids, academic c
 * **Language:** TypeScript 5.7+
 * **Database & ORM:** PostgreSQL 17 (Local / Neon) with Sequelize 6 & `sequelize-typescript`
 * **Configuration & Validation:** `@nestjs/config` with `class-validator` & `class-transformer`
-* **Response Contract:** 6-key Contract Kit envelope (`success`, `message`, `data`, `meta`, `error`, `requestId`) with `X-Request-Id` correlation and `GlobalHttpExceptionFilter`
+* **Response Contract:** Standardized 6-key envelope (`success`, `message`, `data`, `meta`, `error`, `requestId`) with `X-Request-Id` correlation and `GlobalHttpExceptionFilter`
 * **Auth & Observability:** JWT (`jsonwebtoken` + `bcryptjs`) RBAC (`ADMIN`/`MEMBER`) for `/monitoring` & `/activities`; public `/health`, `/version`, `/public`
 * **API Documentation:** `@nestjs/swagger` with OpenAPI 3.0 specification and Bearer Auth support
 * **Health & Reliability:** `@nestjs/terminus` and `@nestjs/throttler`
@@ -68,7 +67,7 @@ EduAtlas/
 │   │   │   ├── observability/      # /version, /public, /monitoring (ADMIN), /activities (ADMIN)
 │   │   │   ├── modules/            # Auth + 11 education domain modules
 │   │   │   └── main.ts             # Application entrypoint (port 4000)
-│   │   ├── tests/                  # PostgreSQL Contract Kit E2E suite
+│   │   ├── tests/                  # PostgreSQL API E2E suite
 │   │   └── package.json
 │   └── ui/                         # @eduatlas/ui (React 18 + Vite 6, port 5173)
 │       ├── public/                 # Static assets, GeoJSON/regencies_514.json, icons

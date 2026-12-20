@@ -1,7 +1,7 @@
 # EduAtlas Documentation Portal
 
 **Welcome to the official EduAtlas technical documentation.**  
-EduAtlas is an education intelligence and data exploration platform tailored for Indonesian educational analytics, aligned with **Contract Kit (`Lighthouse 1.4.0`)**.
+EduAtlas is an education intelligence and data exploration platform tailored for Indonesian educational analytics.
 
 ---
 
@@ -21,7 +21,7 @@ The documentation in this directory provides a complete, authoritative reference
 | [**Product Requirements Document (PRD)**](product-requirements.md) | Full master specification, product vision, non-functional requirements, detailed breakdown of all 17 dashboard pages, and acceptance criteria. |
 | [**System Architecture & Engineering Guide**](architecture.md) | Monorepo topology (`applications/api` & `applications/ui`), Mermaid diagrams, NestJS backend design, React frontend structure, and export pipelines. |
 | [**Design System v1.0**](design-system.md) | Official visual identity standards: brand colors, typography (Plus Jakarta Sans & Inter), spacing scale, layout tokens, and reusable UI components. |
-| [**REST API Contracts Specification**](api-contracts.md) | Comprehensive API endpoints, 6-key Contract Kit envelope, Auth & Observability endpoints, pagination metadata, and Swagger UI reference. |
+| [**REST API Contracts Specification**](api-contracts.md) | Comprehensive API endpoints, standardized 6-key response envelope, Auth & Observability endpoints, pagination metadata, and Swagger UI reference. |
 | [**Database Schema & Entity Models**](database-schema.md) | PostgreSQL 17 / Neon relational database architecture (4 schemas, 16 tables), Sequelize TypeScript entity models, and Mermaid ER diagram. |
 
 ---
@@ -41,7 +41,7 @@ EduAtlas/
 │   │   │   ├── observability/      # /version, /public, /monitoring (ADMIN), /activities (ADMIN)
 │   │   │   ├── modules/            # Auth (JWT + RBAC) + 11 education analytics modules
 │   │   │   └── main.ts             # Bootstrap entrypoint
-│   │   ├── tests/                  # PostgreSQL Contract Kit E2E suite
+│   │   ├── tests/                  # PostgreSQL API E2E suite
 │   │   └── package.json
 │   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 SPA (Port 5173)
 │       ├── src/
@@ -130,4 +130,4 @@ EduAtlas/
 | **Frontend** | React 18, TypeScript 5.7, Vite 6, Tailwind CSS v4, Lucide React, TanStack Query v5, TanStack Table v8, React Router v6, Axios |
 | **Data Viz** | Recharts, Apache ECharts, Leaflet, MapLibre GL, FullCalendar, @xyflow/react |
 | **Exports** | ExcelJS (multi-sheet spreadsheets), jsPDF (executive print briefs) |
-| **Testing** | Jest + Supertest (API unit, PostgreSQL integration, Contract Kit E2E), Vitest + Testing Library (UI) |
+| **Testing** | Jest + Supertest (API unit, PostgreSQL integration, E2E), Vitest + Testing Library (UI) |

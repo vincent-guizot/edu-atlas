@@ -15,7 +15,7 @@ import { DEFAULT_SEED_PASSWORD, DEFAULT_SEED_USERS } from '../src/constants';
 
 const runDbTests = process.env.SKIP_DB_E2E !== 'true' ? describe : describe.skip;
 
-runDbTests('EduAtlas Contract Kit E2E (6-key envelope, Auth, RBAC, Observability)', () => {
+runDbTests('EduAtlas API E2E (6-key envelope, Auth, RBAC, Observability)', () => {
   const testDb = `eduatlas_e2e_${process.pid}_${Date.now()}`;
   const adminClient = new Client(getPgClientConfig('postgres'));
   let app: INestApplication;

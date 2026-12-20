@@ -20,7 +20,7 @@ describe('ResponseTransformInterceptor', () => {
     expect(interceptor).toBeDefined();
   });
 
-  it('should wrap standard response in 6-key Contract Kit envelope with snapshot meta', (done) => {
+  it('should wrap standard response in 6-key response envelope with snapshot meta', (done) => {
     const mockData = { status: 'ok', value: 42 };
     const mockHandler: CallHandler = {
       handle: () => of(mockData),

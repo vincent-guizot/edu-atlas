@@ -3,7 +3,7 @@
 **Base URL:** `http://localhost:4000/api/v1`  
 **Swagger UI:** `http://localhost:4000/api/docs`  
 **Swagger OpenAPI Spec:** [`docs/openapi.json`](openapi.json)  
-**Document Version:** 1.2.0 (Contract Kit `Lighthouse 1.4.0`)  
+**Document Version:** 1.2.0  
 **Snapshot Version:** `snp-2026-11-22` (Curated Data Lake Sync)  
 **Status:** Implemented & Verified  
 

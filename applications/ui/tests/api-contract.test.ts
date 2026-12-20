@@ -9,7 +9,7 @@ import {
 } from '../src/services/api';
 import { ApiEnvelope } from '../src/types/api';
 
-describe('Contract Kit API client & envelope helpers', () => {
+describe('API client & 6-key response envelope helpers', () => {
   it('should have correct default base URL, headers, and timeout', () => {
     expect(API_BASE_URL).toBe('http://localhost:4000/api/v1');
     expect(apiClient.defaults.baseURL).toBe('http://localhost:4000/api/v1');
