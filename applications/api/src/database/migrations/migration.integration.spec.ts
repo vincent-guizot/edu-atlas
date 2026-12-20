@@ -16,6 +16,7 @@ import { PageCardsController } from '../../modules/cards/page-cards.controller';
 import { PageCardsService } from '../../modules/cards/page-cards.service';
 import { pageCardCatalog } from '../../modules/cards/page-card-catalog';
 import { ResponseTransformInterceptor } from '../../common/response.interceptor';
+import { GlobalHttpExceptionFilter } from '../../common/filters/http-exception.filter';
 
 const integration = process.env.DB_INTEGRATION_TEST === 'true' ? describe : describe.skip;
 
@@ -43,6 +44,7 @@ integration('multi-schema migrations and owned demo seed in disposable PostgreSQ
     app.setGlobalPrefix('api/v1');
     app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
     app.useGlobalInterceptors(new ResponseTransformInterceptor());
+    app.useGlobalFilters(new GlobalHttpExceptionFilter());
     await app.init();
   }, 30000);
 
@@ -67,7 +69,7 @@ integration('multi-schema migrations and owned demo seed in disposable PostgreSQ
     await admin.end();
   });
 
-  it('creates four schemas with fourteen tables and records both versions once', async () => {
+  it('creates four schemas with sixteen tables and records all three versions once', async () => {
     await applyMigrations(sequelize);
     const tables = await sequelize.query<{ schema: string; count: number }>(
       `SELECT table_schema AS schema, count(*)::int AS count FROM information_schema.tables
@@ -76,11 +78,11 @@ integration('multi-schema migrations and owned demo seed in disposable PostgreSQ
     );
     expect(tables).toEqual([
       { schema: 'academic', count: 3 }, { schema: 'analytics', count: 3 },
-      { schema: 'directory', count: 4 }, { schema: 'system', count: 4 },
+      { schema: 'directory', count: 4 }, { schema: 'system', count: 6 },
     ]);
     expect((await sequelize.query('SELECT * FROM system.schema_migrations', {
       type: QueryTypes.SELECT,
-    })).length).toBe(2);
+    })).length).toBe(3);
   });
 
   it('serializes concurrent migration and seed runs without duplicates', async () => {
@@ -153,8 +155,10 @@ integration('multi-schema migrations and owned demo seed in disposable PostgreSQ
   });
 
   it('restores the public layout and upgrades legacy tables and history without losing rows', async () => {
-    await sequelize.model('Region').create({ ...SEED_REGIONS[0] });
+    const schoolRegion = SEED_REGIONS.find(r => r.id === SEED_SCHOOLS[0].regionId) ?? SEED_REGIONS[0];
+    await sequelize.model('Region').create({ ...schoolRegion });
     await sequelize.model('School').create({ ...SEED_SCHOOLS[0] });
+    await applyMigrations(sequelize, true);
     await applyMigrations(sequelize, true);
     await applyMigrations(sequelize, true);
     await sequelize.query(`ALTER TABLE system.schema_migrations SET SCHEMA public;
@@ -207,6 +211,7 @@ integration('multi-schema migrations and owned demo seed in disposable PostgreSQ
     expect(await sequelize.model('DataSource').count()).toBe(0);
     expect(await sequelize.model('Region').count()).toBe(0);
     await applyMigrations(sequelize, true);
+    await applyMigrations(sequelize, true);
     expect(await sequelize.query("SELECT to_regclass('system.data_sources') AS relation", {
       type: QueryTypes.SELECT,
     })).toEqual([{ relation: null }]);
@@ -216,6 +221,7 @@ integration('multi-schema migrations and owned demo seed in disposable PostgreSQ
   });
 
   it('refuses migration undo when new tables contain untracked user data', async () => {
+    await applyMigrations(sequelize, true);
     await sequelize.model('DataSource').create({ id: 'user-source', name: 'User source',
       provider: 'User', sourceType: 'file', isDemoData: false });
     await expect(applyMigrations(sequelize, true)).rejects.toThrow('still contains data');
