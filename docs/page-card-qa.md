@@ -34,6 +34,8 @@ Semua URL di atas mengikuti API_PREFIX; default `/api/v1`.
 
 ```json
 {
+  "success": true,
+  "message": "Request processed successfully",
   "data": {
     "page": "overview",
     "cardId": "total-schools",
@@ -49,7 +51,9 @@ Semua URL di atas mengikuti API_PREFIX; default `/api/v1`.
     "provenance": "unverified",
     "rowCount": 1,
     "generatedAt": "<waktu query>"
-  }
+  },
+  "error": null,
+  "requestId": "<uuid>"
 }
 ```
 
@@ -117,6 +121,6 @@ yarn qa:cards:export
 ```
 
 Setup data dan backend memakai perintah proyek yang sudah tersedia (`yarn db:setup`,
-`yarn dev:backend`). Endpoint baru tidak membutuhkan migration tambahan pada turn ini.
+`yarn dev:api`). Endpoint card tidak membutuhkan migration tambahan.
 Halaman frontend belum dihubungkan ke endpoint per card. Database utama tidak diubah
 oleh pengujian; regresi HTTP dijalankan pada database sementara eduatlas_verify_*.

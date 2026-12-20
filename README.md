@@ -5,11 +5,12 @@
 # EduAtlas — Education Intelligence & Data Visualization Platform
 
 **Version:** 1.2.0  
+**Contract Standard:** Contract Kit (`Lighthouse 1.4.0`)  
 **Tagline:** Explore Education Through Data.  
 **Domain:** Indonesia Education Statistics & Analytics  
-**Swagger API Spec:** `http://localhost:4000/api/docs` & `docs/openapi.json`
+**Swagger API Spec:** `http://localhost:4000/api/docs` & [`docs/openapi.json`](docs/openapi.json)
 
-EduAtlas adalah platform visualisasi data dan kecerdasan analitik pendidikan di Indonesia yang menyajikan snapshot data statistik sekolah, siswa, guru, universitas, mahasiswa, dan performa akademik antar-wilayah secara interaktif.
+EduAtlas adalah platform visualisasi data dan kecerdasan analitik pendidikan di Indonesia yang menyajikan snapshot data statistik sekolah, siswa, guru, universitas, mahasiswa, disparitas 3T, anggaran pendidikan, dan proyeksi kebijakan secara interaktif.
 
 ---
 
@@ -17,57 +18,66 @@ EduAtlas adalah platform visualisasi data dan kecerdasan analitik pendidikan di 
 
 ```text
 EduAtlas/
-├── apps/
-│   ├── backend/               # NestJS 11 + Express + Sequelize + PostgreSQL
-│   │   ├── data/              # Data Snapshots JSON (overview, schools, universities, dsb)
+├── applications/
+│   ├── api/                        # @eduatlas/api — NestJS 10 + Sequelize-TS + PostgreSQL 17 (Port 4000)
+│   │   ├── data/                   # Data Snapshots JSON (overview, schools, universities, expansion, dsb)
 │   │   ├── src/
-│   │   │   ├── common/        # Response transformer interceptor & filters
-│   │   │   ├── database/      # Models, seeder, dan scripts migrasi/setup DB
-│   │   │   │   ├── models/    # Model Sequelize (Snapshot, Region, School, dsb)
-│   │   │   │   └── scripts/   # Scripts: setup, create-database, migrate, seed
-│   │   │   ├── health/        # Health check endpoint
-│   │   │   ├── modules/       # 10 Modul Bisnis (Overview, Schools, Universities, dsb)
+│   │   │   ├── common/             # 6-key contract, ResponseTransformInterceptor, RequestIdMiddleware, GlobalHttpExceptionFilter
+│   │   │   ├── constants/          # ROLES (ADMIN/MEMBER), APP_META, ERROR_CODES, default seed users
+│   │   │   ├── database/           # Neon PG 17 config, 4-schema models, versioned migrations (001-003), seeders & CLI scripts
+│   │   │   ├── health/             # Health check endpoint (/api/v1/health)
+│   │   │   ├── observability/      # /version, /public, serta /monitoring & /activities (ADMIN only)
+│   │   │   ├── modules/            # Auth (JWT + RBAC) & 11 Modul Analitik Pendidikan
+│   │   │   ├── app.module.ts
 │   │   │   └── main.ts
+│   │   ├── tests/                  # PostgreSQL Contract Kit E2E test suite
+│   │   ├── .env.example            # Neon PG 17, JWT, & placeholder variabel AI
+│   │   ├── tsconfig.build.json     # Build NestJS bersih ke dist/main.js
 │   │   └── package.json
-│   └── frontend/              # React 18 + Vite + Tailwind CSS v4 + TanStack Query
+│   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 + Tailwind CSS v4 + TanStack Query v5 (Port 5173)
+│       ├── public/                 # Aset brand & regencies_514.json
 │       ├── src/
-│       │   ├── app/           # Router (createBrowserRouter) & AppProviders
-│       │   ├── services/      # Axios API Client & Service Modules (dengan offline fallback)
-│       │   ├── helpers/       # Helper formatters (id-ID) & Export utilities
-│       │   ├── hooks/         # React Custom Hooks (useOverviewData, useSchoolsData, dsb)
-│       │   ├── constants/     # Data Snapshot Constants & metadata lengkap
-│       │   ├── pages/         # 17 Halaman Dashboard EduAtlas
-│       │   ├── components/    # AppShell, Sidebar, Topbar, Reusable Cards & States
-│       │   ├── features/      # Implementasi detail visualisasi tiap fitur
+│       │   ├── app/                # AppProviders (QueryClientProvider)
+│       │   ├── routes/             # React Router v6 (createBrowserRouter — 17 halaman)
+│       │   ├── services/           # Axios client (api.ts), 6-key unwrap helpers, auth/observability & domain services
+│       │   ├── types/              # Kontrak TypeScript (ApiEnvelope, PaginationMeta, Auth, Monitoring)
+│       │   ├── styles/             # Tailwind CSS v4 design tokens (tokens.css)
+│       │   ├── constants/          # Data Snapshot Fallback Constants
+│       │   ├── hooks/              # Custom React Query hooks
+│       │   ├── helpers/            # Formatters (id-ID) & Export utilities (ExcelJS, jsPDF, CSV)
+│       │   ├── components/         # AppShell, Sidebar, Topbar, Reusable Cards & States
+│       │   ├── features/           # Implementasi visualisasi & analitik per fitur
+│       │   ├── pages/              # Entry wrappers 17 halaman dashboard
 │       │   └── main.tsx
+│       ├── tests/                  # Contract & router Vitest suites
+│       ├── .env.example
 │       └── package.json
-├── data/                      # Unified Data Platform (DE, DA, DS)
-│   ├── 01_raw/                # Data mentah orisinal snapshot (Kemdikbud, BPS, PDDikti)
-│   ├── 02_interim/            # Data hasil pembersihan awal & standarisasi teks
-│   ├── 03_processed/          # Star-Schema Data Warehouse (dim_regions, dim_schools, fact_*)
-│   ├── 04_features/           # Feature store ML, normalisasi, dan klaster K-Means (K=3)
-│   ├── 05_analytics/          # Analytics mart agregat KPI, pemeringkatan, dan disparitas
-│   ├── metadata/              # Kamus data, data lineage, dan kontrak validasi
-│   └── pipelines/             # Skrip otomatisasi ETL & sinkronisasi aplikasi
-├── docs/                      # Dokumentasi Teknis & Spesifikasi
-│   ├── assets/                # Folder Khusus Aset Visual Dokumentasi
-│   │   ├── brands/            # Brand Identity & Aset Desain EduAtlas (Logo, Palet, Banner)
-│   │   └── screenshots/       # Tangkapan Layar 12+ Halaman Dashboard EduAtlas
-│   ├── README.md              # Portal Indeks Dokumentasi
-│   ├── data/                  # Portal dokumentasi tim data (DE, DA, DS)
-│   │   ├── README.md          # Ikhtisar arsitektur data & pembagian peran
-│   │   ├── data-pipeline.md   # Spesifikasi teknis alur pipeline ETL
-│   │   ├── data-dictionary.md # Kamus data & definisi entitas kolom
-│   │   └── data-lineage.md    # Silsilah transformasi data mentah ke analitik
-│   ├── openapi.json           # Spesifikasi OpenAPI 3.0 REST API (v1.1.0)
-│   ├── product-requirements.md# Product Requirements Document (PRD)
-│   ├── architecture.md        # Arsitektur Sistem & Monorepo
-│   ├── design-system.md       # EduAtlas Design System v1.0
-│   ├── api-contracts.md       # Spesifikasi REST API & Swagger
-│   └── database-schema.md     # Skema Database PostgreSQL & ERD
-├── package.json               # Root monorepo workspace scripts
-├── .yarnrc                    # Konfigurasi registry Yarn
-└── yarn.lock                  # File lock Yarn
+├── data/                           # Unified Data Platform (DE, DA, DS — Medallion Architecture)
+│   ├── 01_raw/                     # Data mentah orisinal snapshot (Kemdikbud, BPS, PDDikti)
+│   ├── 02_interim/                 # Data hasil pembersihan awal & standarisasi teks
+│   ├── 03_processed/               # Star-Schema Data Warehouse (dim_regions, dim_schools, fact_*)
+│   ├── 04_features/                # Feature store ML, normalisasi, dan klaster K-Means (K=3)
+│   ├── 05_analytics/               # Analytics mart agregat KPI, disparitas 3T, anggaran, proyeksi, & policy briefs
+│   ├── metadata/                   # Kamus data, data lineage, dan kontrak validasi
+│   └── pipelines/                  # Skrip otomatisasi ETL & sinkronisasi ke applications/api & applications/ui
+├── docs/                           # Portal Dokumentasi Teknis & Spesifikasi
+│   ├── assets/                     # Brand Identity & 12+ Screenshots Dashboard
+│   ├── data/                       # Dokumentasi Data Engineering, Analytics, & Data Science
+│   ├── postman/                    # Postman collection & matriks endpoint per page/card
+│   ├── README.md                   # Indeks Dokumentasi
+│   ├── product-requirements.md     # Product Requirements Document (PRD)
+│   ├── architecture.md             # Arsitektur Sistem & Monorepo
+│   ├── design-system.md            # EduAtlas Design System v1.0
+│   ├── api-contracts.md            # Spesifikasi REST API 6-Key Envelope & Swagger
+│   ├── database-schema.md          # Skema PostgreSQL 17 (4 Schema, 16 Tabel) & ERD
+│   ├── page-data-map.md            # Pemetaan tabel per menu & panduan migration/seeder
+│   ├── page-card-qa.md             # Panduan QA endpoint per page & card
+│   ├── card-data-tables.md         # Spesifikasi 5 tabel kartu operasional
+│   └── openapi.json                # Spesifikasi OpenAPI 3.0 REST API
+├── docker-compose.yml              # PostgreSQL 17 + API + UI (Nginx)
+├── package.json                    # Root Yarn Workspaces (`applications/*`)
+├── .yarnrc                         # Konfigurasi registry Yarn
+└── yarn.lock                       # File lock Yarn
 ```
 
 ---
@@ -86,7 +96,7 @@ EduAtlas/
 7. **Advanced Data Grid** (`/data-grid`): Grid perguruan tinggi berkinerja tinggi dengan sub-grid hierarki program studi dan rasio dosen-mahasiswa.
 8. **Flow & Network** (`/flow`): Diagram alur interaktif `@xyflow/react` yang memvisualisasikan hierarki regulator, jenjang sekolah, hingga perguruan tinggi dan dunia industri.
 
-### C. Analitik Lanjut & Kebijakan (Baru)
+### C. Analitik Lanjut & Kebijakan
 9. **Simulator Proyeksi Kebijakan 'What-If'** (`/simulator`): Simulasi interaktif multivariat pensiun guru, rekrutmen PPPK, pertambahan siswa, dan proyeksi fiskal 2026–2030.
 10. **Policy Brief & Research Studio** (`/policy-brief`): Pusat perumusan memorandum kebijakan formal Bappenas/Kemendikbud dengan bukti data otomatis dan generator memo PDF.
 11. **Studio Disparitas & Intervensi 3T** (`/equity-studio`): Eksplorasi klaster K-Means (K=3), radar 5 pilar SPM, serta direktori lengkap 514 Kabupaten/Kota se-Indonesia.
@@ -101,11 +111,22 @@ EduAtlas/
 
 ---
 
-## 3. Alur Aplikasi (Application Flow) & Snapshot Architecture
+## 3. Kontrak Respons API, Auth, & Snapshot Resilience
 
-EduAtlas dirancang untuk menyajikan analisis data pendidikan nasional berbasis **data snapshot**:
-1. **Penyajian Snapshot:** Karena sistem tidak menggunakan streaming data real-time, backend menyajikan snapshot data teragregasi berkala (`/api/v1/overview`, `/api/v1/schools`, `/api/v1/universities`, dsb) yang bersumber dari tabel database atau berkas snapshot terstruktur di `apps/backend/data/`.
-2. **Offline Constants Fallback:** Frontend dilengkapi mekanisme ketahanan (*resilience*). Apabila server backend tidak sedang aktif (offline) atau konfigurasi `VITE_API_URL` tidak disetel, frontend secara otomatis mengalihkan sumber data ke **constants snapshots** di `apps/frontend/src/constants/`. Seluruh visualisasi grafik, peta interaktif, tabel data, kalender, dan diagram alur tetap dapat dioperasikan secara penuh tanpa menghasilkan error layar kosong.
+1. **Standard 6-Key Envelope:** Seluruh respons API menggunakan amplop standar Contract Kit `{ success, message, data, meta, error, requestId }` lengkap dengan header `X-Request-Id` dan `meta.pagination` (`page`, `limit`, `total`, `totalPages`, `hasNextPage`, `hasPrevPage`).
+2. **Akses Publik + Admin Observability:** Seluruh 17 dashboard analitik dan endpoint `/api/v1/education/*`, `/health`, `/version`, `/public` dapat diakses secara publik tanpa login. Endpoint operasional `/api/v1/monitoring` dan `/api/v1/activities` dilindungi JWT Bearer Auth khusus role `ADMIN` (`/api/v1/auth/login`, `/refresh`, `/logout`, `/me`).
+3. **Offline Constants Fallback:** Apabila server API tidak aktif (offline) atau `VITE_API_URL` kosong, frontend otomatis beralih ke konstanta snapshot di `applications/ui/src/constants/` agar seluruh visualisasi tetap interaktif tanpa error.
+
+### Default Seed Users (`system.users`)
+Semua akun default di-seed secara idempoten melalui `yarn db:seed` dengan password `123` (di-hash `bcryptjs`):
+
+| Email | Role | Keterangan |
+|---|---|---|
+| `vincent@owner.com` | `ADMIN` | Owner / Full Observability |
+| `admin@mail.com` | `ADMIN` | Administrator |
+| `tests@mail.com` | `ADMIN` | QA & E2E Test Admin |
+| `dino@mail.com` | `MEMBER` | Researcher (Read-only member) |
+| `dina@mail.com` | `MEMBER` | Analyst (Read-only member) |
 
 ---
 
@@ -113,69 +134,63 @@ EduAtlas dirancang untuk menyajikan analisis data pendidikan nasional berbasis *
 
 ### A. Prasyarat
 * Node.js v20+ atau v24+
-* PostgreSQL 17 (port 5432, user: `postgres`, password: `admin`, database: `eduatlas_db`)
+* PostgreSQL 17 lokal (atau **Neon PostgreSQL 17** via `DATABASE_URL` & `DIRECT_URL`)
 * Yarn v1.22+
 
-### B. Setup Database & Migrasi (Backend)
+### B. Konfigurasi Environment
+Salin berkas contoh environment sebelum menjalankan secara lokal:
 ```bash
-# Menjalankan seluruh proses: membuat database, migrasi tabel, dan seeder snapshot
-yarn db:setup
+cp applications/api/.env.example applications/api/.env
+cp applications/ui/.env.example applications/ui/.env
+```
+> Untuk **Neon PostgreSQL 17**, cukup isi `DATABASE_URL` dan `DIRECT_URL` (`*.neon.tech?sslmode=require`). SSL akan aktif otomatis dan `db:create` otomatis dilewati.
 
-# Atau eksekusi perintah secara individual:
-yarn db:create    # Membuat database eduatlas_db jika belum ada
-yarn db:migrate   # Menjalankan sinkronisasi skema & alter tabel Sequelize
-yarn db:seed      # Mengisi data snapshot awal ke database
+### C. Setup Database & Migrasi
+```bash
+yarn db:setup          # create + migrate + seed sekaligus
+yarn db:create         # membuat database lokal (auto-skip pada Neon)
+yarn db:migrate        # menerapkan migrasi berversi (001, 002, 003)
+yarn db:seed           # mengisi snapshot demo + 5 default users (idempoten)
+yarn db:reset          # rebuild schema & re-seed bersih (non-production)
 ```
 
-### C. Menjalankan Seluruh Pengujian (Testing)
+### D. Menjalankan Aplikasi (Development & Production)
 ```bash
-# Menjalankan pengujian backend (Jest) dan frontend (Vitest)
-yarn test
+# Development (dari root monorepo)
+yarn dev:api           # http://localhost:4000/api/v1 (Swagger: http://localhost:4000/api/docs)
+yarn dev:ui            # http://localhost:5173
 
-# Atau jalankan per workspace:
-yarn test:backend
-yarn test:frontend
+# Build & Typecheck
+yarn typecheck
+yarn build
 ```
 
-### D. Menjalankan Backend
+### E. Menjalankan Seluruh Pengujian (Testing)
 ```bash
-cd apps/backend
-yarn start:prod
-# atau mode development:
-# yarn start:dev
-```
-* Backend API berjalan di: `http://localhost:4000/api/v1`
-* Dokumentasi Swagger OpenAPI: `http://localhost:4000/api/docs`
+yarn test              # Menjalankan Jest (API) + Vitest (UI)
+yarn test:api          # Unit + Contract Kit E2E API
+yarn test:ui           # Unit + Contract + Component UI
 
-### E. Menjalankan Frontend
-```bash
-cd apps/frontend
-yarn dev
+# Menjalankan integrasi PostgreSQL penuh (termasuk migration & owned-seed test):
+DB_INTEGRATION_TEST=true yarn test:api
 ```
-* Frontend berjalan di: `http://localhost:5173`
 
 ---
 
-## 5. Arsitektur Data Platform & Pipeline (Folder `data/`)
+## 5. Arsitektur Data Platform & Pipeline (`data/`)
 
 EduAtlas mengadopsi struktur repositori data berlapis (*Medallion Architecture*) yang dikelola bersama oleh **Data Engineer**, **Data Analyst**, dan **Data Science**:
 
-### A. Alur Kerja Data
-1. **Ingestion (`01_raw/`):** Mengambil data mentah BPS, Kemendikbud (Dapodik), dan PDDikti.
-2. **Transformasi & Dimensi (`02_interim/` & `03_processed/`):** Pembersihan encoding, imputasi, dan pemodelan Star Schema (`dim_regions`, `dim_schools`, `fact_school_academics`, `fact_universities`).
-3. **Machine Learning (`04_features/`):** Feature store terskala, pembagian train/test (80:20), dan clustering disparitas K-Means ($K=3$).
-4. **Analytics Mart (`05_analytics/`):** Agregasi KPI nasional, pemeringkatan performa regional, dan disparitas Jawa vs Luar Jawa.
+1. **Ingestion (`01_raw/`):** Data mentah BPS, Kemendikbud (Dapodik), dan PDDikti.
+2. **Transformasi & Dimensi (`02_interim/` & `03_processed/`):** Pembersihan teks dan Star Schema (`dim_regions`, `dim_schools`, `fact_school_academics`, `fact_universities`).
+3. **Machine Learning (`04_features/`):** Feature store terskala, split 80:20, dan clustering disparitas K-Means ($K=3$).
+4. **Analytics Mart (`05_analytics/`):** Agregasi KPI nasional, disparitas 3T (514 kab/kota), efisiensi anggaran, proyeksi 2026–2030, dan policy briefs.
 
-### B. Perintah Pipeline Data
 ```bash
-# 1. Menjalankan seluruh pipeline ETL dan analitik
-python data/pipelines/run_all_pipelines.py
-
-# 2. Menyinkronkan dataset ke aplikasi (backend data snapshots, database seeder, dan frontend constants)
-python data/pipelines/sync_to_application.py
-
-# 3. Memperbarui dokumen spesifikasi Swagger / OpenAPI 3.0
-python data/pipelines/generate_openapi_spec.py
+python data/pipelines/run_all_pipelines.py        # Jalankan seluruh ETL & analitik
+python data/pipelines/sync_to_application.py      # Sinkronisasi ke applications/api & applications/ui
+python data/pipelines/sync_expansion_to_app.py    # Sinkronisasi dataset 5 fitur eksekutif
+python data/pipelines/generate_openapi_spec.py    # Perbarui docs/openapi.json
 ```
 
-Seluruh panduan teknis data tersedia di portal dokumentasi: [docs/data/README.md](docs/data/README.md).
+Panduan lengkap tersedia di portal dokumentasi: [**docs/README.md**](docs/README.md) dan [**docs/data/README.md**](docs/data/README.md).

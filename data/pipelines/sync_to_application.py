@@ -3,9 +3,9 @@
 EduAtlas - Data Synchronization Pipeline (Data Lake -> Backend & Frontend)
 =============================================================================
 Menyinkronkan data hasil olahan dari folder data/ (DE, DA, DS) ke:
-  1. apps/backend/data/*.json (Snapshot Offline & Backend Seed)
-  2. apps/backend/src/database/seed.data.ts (Seeder Database PostgreSQL)
-  3. apps/frontend/src/constants/schools.constants.ts (Frontend Offline Fallback)
+  1. applications/api/data/*.json (Snapshot Offline & Backend Seed)
+  2. applications/api/src/database/seed.data.ts (Seeder Database PostgreSQL)
+  3. applications/ui/src/constants/schools.constants.ts (Frontend Offline Fallback)
 """
 
 import os
@@ -240,7 +240,7 @@ def sync():
     }
 
     # ------------------------------------------------------------------
-    # 6. Save Snapshots to apps/backend/data/
+    # 6. Save Snapshots to applications/api/data/
     # ------------------------------------------------------------------
     BACKEND_DATA_DIR.mkdir(parents=True, exist_ok=True)
 

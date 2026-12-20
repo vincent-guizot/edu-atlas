@@ -2,34 +2,22 @@
 
 **Base URL:** `http://localhost:4000/api/v1`  
 **Swagger UI:** `http://localhost:4000/api/docs`  
-**Swagger OpenAPI Spec:** `docs/openapi.json`  
-**Document Version:** 1.1.0  
+**Swagger OpenAPI Spec:** [`docs/openapi.json`](openapi.json)  
+**Document Version:** 1.2.0 (Contract Kit `Lighthouse 1.4.0`)  
 **Snapshot Version:** `snp-2026-11-22` (Curated Data Lake Sync)  
 **Status:** Implemented & Verified  
 
 ---
 
-## Card summary from domain tables
+## 1. Response Envelope Standard (6-Key Contract)
 
-Individual page cards: `GET /api/v1/pages/:page/cards/:cardId`.
-Discover IDs, supported filters and expected statuses with `GET /api/v1/pages`
-or `GET /api/v1/pages/:page/cards`. These routes query one card at a time and return
-their own source/coverage/provenance metadata. See [QA guide](page-card-qa.md)
-and [generated endpoint matrix](postman/page-card-endpoints.md).
+Every HTTP response emitted by `@eduatlas/api` is standardized by `RequestIdMiddleware`, `ResponseTransformInterceptor`, and `GlobalHttpExceptionFilter`, and includes the `X-Request-Id` header.
 
-`GET /api/v1/cards` returns five database aggregates for sources, imports,
-timeline programs, partnerships and report templates. It uses the standard
-`data`/`meta` envelope; metadata contains `source`, `generatedAt`, and `isDemoData`.
-No snapshot id or reporting period is asserted for these current operational counts.
-Each card includes `key`, `title`, `value`, `secondaryLabel`, `secondaryValue`, and
-`isDemoData`. See [card-data-tables.md](card-data-tables.md) for definitions and demo limits.
-
-## 1. Response Envelope Standard
-
-Every API response emitted by the EduAtlas backend is standardized by the NestJS `TransformInterceptor`:
-
+### Success Response Envelope
 ```json
 {
+  "success": true,
+  "message": "Request processed successfully",
   "data": {},
   "meta": {
     "snapshotId": "snp-2026-10-20",
@@ -38,198 +26,134 @@ Every API response emitted by the EduAtlas backend is standardized by the NestJS
     "source": "EduAtlas Demo Dataset",
     "isDemoData": true,
     "pagination": {
-      "total": 120,
       "page": 1,
       "limit": 20,
-      "totalPages": 6
+      "total": 300,
+      "totalPages": 15,
+      "hasNextPage": true,
+      "hasPrevPage": false
     }
-  }
+  },
+  "error": null,
+  "requestId": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
 }
 ```
 
 ### Error Response Envelope
 ```json
 {
-  "statusCode": 404,
-  "timestamp": "2026-10-20T10:00:00.000Z",
-  "path": "/api/v1/education/schools/invalid-id",
-  "message": "School with ID invalid-id not found"
+  "success": false,
+  "message": "School with ID invalid-id not found",
+  "data": null,
+  "meta": null,
+  "error": {
+    "code": "NOT_FOUND"
+  },
+  "requestId": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
 }
 ```
+
+Standard error codes: `VALIDATION_ERROR`, `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `TOO_MANY_REQUESTS`, `NOT_IMPLEMENTED`, `INTERNAL_SERVER_ERROR`.
 
 ---
 
 ## 2. API Endpoints by Module
 
-### 2.1 System & Health
-* **`GET /api/v1/health`**
-  * Description: Health check indicator and server status.
-  * Response: `{ status: "ok", info: { postgres: { status: "up" } }, details: { ... } }`
+### 2.1 Authentication Module (`/auth`)
+All public education analytics endpoints remain open without authentication. JWT authentication protects admin observability and session endpoints:
+* **`POST /api/v1/auth/login`** — Authenticate with `{ email, password }`; returns `{ user, tokens: { accessToken, refreshToken } }`.
+* **`POST /api/v1/auth/refresh`** — Rotate access & refresh tokens with `{ refreshToken }`.
+* **`POST /api/v1/auth/logout`** *(Bearer JWT)* — Revoke active refresh token session (`data: null`).
+* **`GET /api/v1/auth/me`** *(Bearer JWT)* — Retrieve current authenticated user profile.
 
 ---
 
-### 2.2 Snapshots Module (`/education/snapshots`)
-* **`GET /api/v1/education/snapshots`**
-  * Description: List all historical snapshots.
-* **`GET /api/v1/education/snapshots/latest`**
-  * Description: Retrieve the latest active data snapshot metadata.
-* **`GET /api/v1/education/snapshots/:id`**
-  * Description: Retrieve snapshot metadata by identifier.
+### 2.2 Health & Observability (`/health`, `/version`, `/public`, `/monitoring`, `/activities`)
+* **`GET /api/v1/health`** *(Public)* — Service health check and uptime status.
+* **`GET /api/v1/version`** *(Public)* — Service name, semantic version (`1.2.0`), runtime environment, and Node.js version.
+* **`GET /api/v1/public`** *(Public)* — Public platform metadata, auth mode, and discoverable endpoints.
+* **`GET /api/v1/monitoring`** *(Bearer JWT — `ADMIN` only)* — Database connectivity, live table counts (`users`, `regions`, `schools`, `universities`, `activityLogs`), uptime, and memory usage.
+* **`GET /api/v1/activities`** *(Bearer JWT — `ADMIN` only)* — Paginated audit log (`page`, `limit`) from `system.activity_logs` with `meta.pagination`.
 
 ---
 
-### 2.3 Overview Module (`/education/overview`)
+### 2.3 Snapshots Module (`/education/snapshots`)
+* **`GET /api/v1/education/snapshots`** — List all historical snapshots.
+* **`GET /api/v1/education/snapshots/latest`** — Retrieve the latest active data snapshot metadata.
+* **`GET /api/v1/education/snapshots/:id`** — Retrieve snapshot metadata by identifier.
+
+---
+
+### 2.4 Overview Module (`/education/overview`)
 * **`GET /api/v1/education/overview`**
-  * Query Parameters:
-    * `period` (optional, string, e.g. `'2026'`)
-    * `regionId` (optional, string, e.g. `'reg-jawa-barat'`)
-  * Response Data:
-    ```json
-    {
-      "kpi": {
-        "totalSchools": 12500,
-        "totalStudents": 4250000,
-        "totalTeachers": 285000,
-        "totalUniversities": 320,
-        "schoolGrowth": 2.4,
-        "studentGrowth": 3.8,
-        "teacherGrowth": 1.9,
-        "universityGrowth": 1.2
-      },
-      "enrollmentTrend": [
-        { "year": 2021, "students": 3800000 },
-        { "year": 2026, "students": 4250000 }
-      ],
-      "levelDistribution": [
-        { "level": "SD", "count": 5200 },
-        { "level": "SMP", "count": 3400 },
-        { "level": "SMA", "count": 2100 },
-        { "level": "SMK", "count": 1800 }
-      ],
-      "topRegions": [
-        { "id": "reg-jawa-barat", "name": "Jawa Barat", "score": 88.5 }
-      ]
-    }
-    ```
+  * Query Parameters: `period` (optional, default `'2026'`), `regionId` (optional).
+  * Returns: National KPIs (`totalSchools`, `totalStudents`, `totalTeachers`, `totalUniversities`, `studentTeacherRatio`, `avgNationalScore`, `nationalGraduationRate`), `levelDistribution`, `enrollmentTrends`, `topRegions`, and `snapshotInfo`.
 
 ---
 
-### 2.4 Schools Module (`/education/schools`)
+### 2.5 Schools Module (`/education/schools`)
 * **`GET /api/v1/education/schools`**
-  * Query Parameters:
-    * `page` (optional, default: `1`)
-    * `limit` (optional, default: `20`)
-    * `search` (optional, string)
-    * `regionId` (optional, string)
-    * `educationLevel` (optional, enum: `'SD'`, `'SMP'`, `'SMA'`, `'SMK'`)
-    * `ownership` (optional, enum: `'Negeri'`, `'Swasta'`)
-    * `accreditation` (optional, enum: `'A'`, `'B'`, `'C'`)
-  * Response Data: Array of school records with pagination meta.
-* **`GET /api/v1/education/schools/:id`**
-  * Description: Get comprehensive school detail with associated province.
+  * Query Parameters: `page` (default `1`), `limit` (default `20`), `search`, `regionId`, `educationLevel` (`SD`, `SMP`, `SMA`, `SMK`), `ownership` (`Negeri`, `Swasta`), `accreditation` (`A`, `B`, `C`).
+  * Returns: Array of school records wrapped in 6-key envelope with `meta.pagination`.
+* **`GET /api/v1/education/schools/:id`** — Comprehensive school detail with associated region.
 
 ---
 
-### 2.5 Universities Module (`/education/universities`)
+### 2.6 Universities Module (`/education/universities`)
 * **`GET /api/v1/education/universities`**
-  * Query Parameters:
-    * `page` (optional, default: `1`)
-    * `limit` (optional, default: `20`)
-    * `search` (optional, string)
-    * `type` (optional, enum: `'PTN'`, `'PTS'`, `'PTKIN'`, `'Politeknik'`)
-    * `accreditation` (optional, enum: `'Unggul'`, `'Baik Sekali'`, `'Baik'`)
-  * Response Data: Array of universities with embedded `programs` array.
-* **`GET /api/v1/education/universities/:id`**
-  * Description: Single university details and full list of academic programs.
+  * Query Parameters: `page` (default `1`), `limit` (default `20`), `search`, `regionId`, `type` (`PTN`, `PTS`, `PTKIN`, `Politeknik`), `accreditation` (`Unggul`, `Baik Sekali`, `Baik`).
+  * Returns: Array of universities with `meta.pagination`.
+* **`GET /api/v1/education/universities/:id`** — Single university details and full list of academic programs.
 
 ---
 
-### 2.6 Students & Teachers Modules
-* **`GET /api/v1/education/students`**
-  * Query Parameters: `regionId` (optional)
-  * Returns: Aggregated student demographics, totals by level, and student-to-school ratios.
-* **`GET /api/v1/education/teachers`**
-  * Query Parameters: `regionId` (optional)
-  * Returns: Aggregated teacher counts, certified teacher percentage, and student-to-teacher ratio (STR).
+### 2.7 Students & Teachers Modules
+* **`GET /api/v1/education/students`** (`regionId` optional) — Aggregated student demographics and ratios.
+* **`GET /api/v1/education/teachers`** (`regionId` optional) — Aggregated teacher counts and student-to-teacher ratio (STR).
 
 ---
 
-### 2.7 Geography & Maps Module (`/education/regions`)
-* **`GET /api/v1/education/regions`**
-  * Returns: 38 provinces with island cluster, performance index, and accreditation breakdown.
-* **`GET /api/v1/education/regions/map`**
-  * Query Parameters: `institutionType` (optional, enum: `'all'`, `'schools'`, `'universities'`)
-  * Returns: GeoJSON FeatureCollection and array of institution marker coordinates.
-* **`GET /api/v1/education/regions/:id`**
-  * Returns: Provincial profile, stats, and top institutions.
+### 2.8 Geography & Maps Module (`/education/regions`)
+* **`GET /api/v1/education/regions`** — Provinces with island cluster, performance index, and accreditation breakdown.
+* **`GET /api/v1/education/regions/map`** (`institutionType`: `'all'`, `'schools'`, `'universities'`) — Institution marker coordinates and GeoJSON data.
+* **`GET /api/v1/education/regions/:id`** — Provincial profile and stats.
 
 ---
 
-### 2.8 Analytics Module (`/education/analytics`)
-* **`GET /api/v1/education/analytics/enrollment`**
-  * Returns: Multi-year enrollment trends (2021–2026) across SD, SMP, SMA, SMK, and Higher Education.
-* **`GET /api/v1/education/analytics/graduation`**
-  * Returns: National completion rates, dropout rates, and transitional percentages.
-* **`GET /api/v1/education/analytics/performance`**
-  * Returns: 6-Dimension radar chart scores (Fasilitas, Kurikulum, Guru, Akses Digital, Efisiensi Anggaran, Output Siswa).
-* **`GET /api/v1/education/analytics/distribution`**
-  * Returns: Island distribution matrix and student-to-teacher density map.
-* **`GET /api/v1/education/analytics/disparity-3t`**
-  * Returns: Machine learning K-Means disparity clusters (K=3), 5-Pillar SPM benchmark scores, and regional 3T summary.
-* **`GET /api/v1/education/analytics/budget-efficiency`**
-  * Returns: National education budget transfer allocations, spending per student per province, and fiscal efficiency vs IPM quadrants.
-* **`GET /api/v1/education/analytics/forecasting-baseline`**
-  * Returns: Teacher retirement cohort baselines, PPPK quota defaults, and projection parameters for 2026–2030.
-* **`GET /api/v1/education/analytics/policy-briefs`**
-  * Returns: 5 standardized policy brief templates (Bappenas/Kemendikbud standards) with snapshot evidence bindings.
+### 2.9 Analytics Module (`/education/analytics`)
+* **`GET /api/v1/education/analytics/enrollment`** — Multi-year enrollment trends across SD, SMP, SMA, SMK, and Higher Education.
+* **`GET /api/v1/education/analytics/graduation`** — National completion and graduation rates.
+* **`GET /api/v1/education/analytics/performance`** — 6-Dimension radar chart benchmarks.
+* **`GET /api/v1/education/analytics/distribution`** — Island distribution matrix.
+* **`GET /api/v1/education/analytics/disparity-3t`** — K-Means disparity clusters (`K=3`), 5-Pillar SPM benchmark scores, and 514 regency 3T summary.
+* **`GET /api/v1/education/analytics/budget-efficiency`** — National education budget allocations, spending per student, and fiscal efficiency vs IPM quadrants.
+* **`GET /api/v1/education/analytics/forecasting-baseline`** — Teacher retirement cohort baselines, PPPK quotas, and 2026–2030 projection parameters.
+* **`GET /api/v1/education/analytics/policy-briefs`** — Standardized policy brief templates (Bappenas/Kemendikbud) with snapshot evidence bindings.
 
 ---
 
-### 2.9 Calendar Module (`/education/calendar`)
-* **`GET /api/v1/education/calendar`**
-  * Query Parameters:
-    * `category` (optional, enum: `'Akademik'`, `'Ujian'`, `'Libur'`, `'Pendaftaran'`, `'Milestone'`)
-    * `status` (optional, enum: `'Upcoming'`, `'Ongoing'`, `'Completed'`)
-    * `targetAudience` (optional)
-  * Returns: Array of FullCalendar-compatible academic events.
-* **`GET /api/v1/education/calendar/upcoming`**
-  * Returns: 10 next upcoming academic milestones.
+### 2.10 Calendar Module (`/education/calendar`)
+* **`GET /api/v1/education/calendar`** (`category`, `status`, `targetAudience`) — FullCalendar-compatible academic events.
+* **`GET /api/v1/education/calendar/upcoming`** — Next upcoming academic milestones.
 
 ---
 
-### 2.10 Reports Module (`/education/reports`)
-* **`GET /api/v1/education/reports/summary`**
-  * Query Parameters: `period` (optional, default: `'2026'`)
-  * Returns: Narrative summary, key highlights, literacy metrics, and policy recommendations.
-* **`GET /api/v1/education/reports/export-data`**
-  * Query Parameters: `type` (optional, enum: `'all'`, `'regions'`, `'schools'`, `'universities'`)
-  * Returns: Flattened tabular datasets structured for ExcelJS and jsPDF generation.
+### 2.11 Reports Module (`/education/reports`)
+* **`GET /api/v1/education/reports/summary`** (`period` optional) — Executive narrative summary, highlights, and recommendations.
+* **`GET /api/v1/education/reports/export-data`** (`type`: `'all'`, `'regions'`, `'schools'`, `'universities'`) — Flattened datasets for ExcelJS and jsPDF.
 
 ---
 
-### 2.11 Domain Cards Module (`/cards`)
-* **`GET /api/v1/cards`**
-  * Description: Aggregated domain counts across operational tables: Data Sources, Data Imports, Timeline Programs, Institution Links, and Report Definitions.
-  * Response Data: Array of card summary objects (`key`, `title`, `value`, `secondaryLabel`, `secondaryValue`, `isDemoData`).
-
----
-
-### 2.12 Page Cards Module (`/pages`)
-* **`GET /api/v1/pages`**
-  * Description: Discover all 12 registered dashboard pages and their metadata.
-* **`GET /api/v1/pages/:page/cards`**
-  * Description: Retrieve all card summaries and configured metrics for a specific dashboard page (e.g., `overview`, `schools`, `universities`, `maps`).
-* **`GET /api/v1/pages/:page/cards/:cardId`**
-  * Description: Query a single isolated card metric with its specific source provenance and filter options.
+### 2.12 Domain Cards (`/cards`) & Page Cards (`/pages`)
+* **`GET /api/v1/cards`** — Five database operational card aggregates (`sources`, `imports`, `programs`, `partnerships`, `reports`) wrapped in the 6-key envelope with custom `meta` (`source`, `generatedAt`, `isDemoData`). See [card-data-tables.md](card-data-tables.md).
+* **`GET /api/v1/pages`** — Discover all 12 registered QA card pages and metadata.
+* **`GET /api/v1/pages/:page/cards`** — List cards for one sidebar page.
+* **`GET /api/v1/pages/:page/cards/:cardId`** — Query a single isolated card with source provenance and filter validation. See [page-card-qa.md](page-card-qa.md) and [postman/page-card-endpoints.md](postman/page-card-endpoints.md).
 
 ---
 
 ## 3. OpenAPI 3.0 & Swagger UI Specification
 
-EduAtlas provides an interactive Swagger UI for live API exploration, testing, and contract verification:
-
-* **Interactive Swagger UI:** [http://localhost:4000/api/docs](http://localhost:4000/api/docs)
-* **OpenAPI 3.0 JSON Specification:** [`docs/openapi.json`](file:///D:/All%20Coding/05%20-%20Applications/Web%20Applications/EduAtlas/docs/openapi.json)
-* **Postman Collection:** [`docs/postman/page-cards.postman_collection.json`](file:///D:/All%20Coding/05%20-%20Applications/Web%20Applications/EduAtlas/docs/postman/page-cards.postman_collection.json)
-
-Semua endpoint dilindungi oleh interceptor standar respons global (`ResponseTransformInterceptor`), menjamin bahwa seluruh data dikemas dalam amplop `{ "data": ..., "meta": ... }` secara konsisten.
+* **Interactive Swagger UI:** `http://localhost:4000/api/docs` (supports `Authorize` with JWT Bearer token)
+* **OpenAPI 3.0 JSON Specification:** [`docs/openapi.json`](openapi.json)
+* **Postman Collection:** [`docs/postman/page-cards.postman_collection.json`](postman/page-cards.postman_collection.json)

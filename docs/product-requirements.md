@@ -4,7 +4,8 @@
 **Tagline:** Explore Education Through Data.  
 **Category:** Education Analytics & Data Visualization Platform  
 **Domain:** Indonesia National Education Intelligence  
-**Document Version:** 1.0.0  
+**Document Version:** 1.2.0  
+**Contract Standard:** Contract Kit (`Lighthouse 1.4.0`)  
 **Status:** Approved & Implemented  
 
 ---
@@ -16,7 +17,7 @@ EduAtlas is an end-to-end education intelligence and data exploration dashboard 
 Through interactive charts, geospatial maps, multi-dimensional grids, academic calendars, timelines, and network relationship diagrams, EduAtlas transforms complex educational metrics into intuitive, actionable visualizations.
 
 ### 1.1 Core Principles
-* **Data Exploration, Not Administration:** EduAtlas is a data intelligence and analytical exploration platform, not a school information system (SIS) or student grading portal. There is no student authentication, tuition payment, or individual record administration.
+* **Data Exploration, Not Administration:** EduAtlas is a public education intelligence and analytical exploration platform, not a school information system (SIS) or student grading portal. All 17 analytical dashboards and education endpoints are openly accessible; JWT authentication (`ADMIN`/`MEMBER`) is scoped strictly to admin observability (`/monitoring`, `/activities`) and session endpoints (`/auth/*`).
 * **Deterministic Snapshot Architecture:** All educational indicators, institutional records, and trends are delivered via immutable backend-generated data snapshots.
 * **Transparent Demo Provenance:** All simulated metrics are clearly marked with `isDemoData: true` and snapshot metadata to ensure transparency without claiming to be official government census data.
 * **High Information Density & Visual Polish:** Complies strictly with the EduAtlas Design System v1.0, utilizing Tailwind CSS v4 design tokens, single-line header alignment, floating sidebar, and accessible color contrasts.
@@ -26,13 +27,14 @@ Through interactive charts, geospatial maps, multi-dimensional grids, academic c
 ## 2. Technology Stack
 
 ### 2.1 Backend Architecture
-* **Runtime & Framework:** Node.js v20+ / v24+ with NestJS 11 (Express adapter)
+* **Runtime & Framework:** Node.js v20+ / v24+ with NestJS 10 (Express adapter)
 * **Language:** TypeScript 5.7+
-* **Database & ORM:** PostgreSQL 17 with Sequelize 6 & `sequelize-typescript`
+* **Database & ORM:** PostgreSQL 17 (Local / Neon) with Sequelize 6 & `sequelize-typescript`
 * **Configuration & Validation:** `@nestjs/config` with `class-validator` & `class-transformer`
-* **API Documentation:** `@nestjs/swagger` with OpenAPI 3.0 specification
+* **Response Contract:** 6-key Contract Kit envelope (`success`, `message`, `data`, `meta`, `error`, `requestId`) with `X-Request-Id` correlation and `GlobalHttpExceptionFilter`
+* **Auth & Observability:** JWT (`jsonwebtoken` + `bcryptjs`) RBAC (`ADMIN`/`MEMBER`) for `/monitoring` & `/activities`; public `/health`, `/version`, `/public`
+* **API Documentation:** `@nestjs/swagger` with OpenAPI 3.0 specification and Bearer Auth support
 * **Health & Reliability:** `@nestjs/terminus` and `@nestjs/throttler`
-* **Logging:** Structured Winston logger
 
 ### 2.2 Frontend Architecture
 * **Core Framework:** React 18 with TypeScript and Vite 6
@@ -55,30 +57,36 @@ Through interactive charts, geospatial maps, multi-dimensional grids, academic c
 
 ```text
 EduAtlas/
-├── apps/
-│   ├── backend/
+├── applications/
+│   ├── api/                        # @eduatlas/api (NestJS 10, port 4000)
+│   │   ├── data/                   # Curated snapshot JSON datasets
 │   │   ├── src/
-│   │   │   ├── common/             # Interceptors, exception filters, DTOs
-│   │   │   ├── config/             # Database & environment configuration
-│   │   │   ├── database/           # Sequelize models & seeders
-│   │   │   ├── health/             # Terminus health check endpoint
-│   │   │   ├── modules/            # 10 business domain modules
+│   │   │   ├── common/             # 6-key contract, ResponseTransformInterceptor, RequestIdMiddleware, GlobalHttpExceptionFilter
+│   │   │   ├── constants/          # ROLES, APP_META, ERROR_CODES, default seed users
+│   │   │   ├── database/           # Neon PG 17 config, 4-schema models, migrations (001-003), seeders & CLI scripts
+│   │   │   ├── health/             # Health check endpoint (/api/v1/health)
+│   │   │   ├── observability/      # /version, /public, /monitoring (ADMIN), /activities (ADMIN)
+│   │   │   ├── modules/            # Auth + 11 education domain modules
 │   │   │   └── main.ts             # Application entrypoint (port 4000)
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   └── frontend/
-│       ├── public/                 # Static assets, GeoJSON maps, icons
+│   │   ├── tests/                  # PostgreSQL Contract Kit E2E suite
+│   │   └── package.json
+│   └── ui/                         # @eduatlas/ui (React 18 + Vite 6, port 5173)
+│       ├── public/                 # Static assets, GeoJSON/regencies_514.json, icons
 │       ├── src/
-│       │   ├── app/                # Routes & QueryClientProvider
-│       │   ├── components/         # Layout (AppShell, Sidebar, PageHeader), UI tokens
+│       │   ├── app/                # QueryClientProvider (AppProviders)
+│       │   ├── routes/             # createBrowserRouter (17 routes)
+│       │   ├── services/           # Centralized Axios client (api.ts), envelope helpers, & domain services
+│       │   ├── types/              # TypeScript API envelope & contract definitions
+│       │   ├── styles/             # Tailwind CSS v4 design tokens (tokens.css)
+│       │   ├── components/         # Layout (AppShell, Sidebar, PageHeader), UI primitives
 │       │   ├── features/           # 17 interactive dashboard feature views
-│       │   ├── lib/                # API client, number/date formatters
-│       │   ├── types/              # TypeScript interface definitions
-│       │   ├── index.css           # Tailwind CSS v4 theme variables
+│       │   ├── pages/              # Route page entrypoints
+│       │   ├── hooks/              # TanStack Query custom hooks
+│       │   ├── helpers/            # Formatters & export helpers
+│       │   ├── constants/          # Offline fallback snapshot constants
 │       │   └── main.tsx            # Application entrypoint (port 5173)
-│       ├── package.json
-│       ├── vite.config.ts
-│       └── tsconfig.json
+│       ├── tests/                  # Contract & router Vitest suites
+│       └── package.json
 ├── docs/                           # Official technical documentation
 │   ├── assets/                     # Dedicated Documentation Visual Assets Folder
 │   │   ├── brands/                 # Brand Identity & Design Assets

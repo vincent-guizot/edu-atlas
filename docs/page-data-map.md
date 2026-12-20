@@ -11,9 +11,9 @@ Katalog runtime: GET /api/v1/pages. Frontend belum dihubungkan ke endpoint terse
 
 ## Ringkasan
 
-- Database: `eduatlas_db`.
+- Database: `eduatlas_db` (lokal PostgreSQL 17 atau Neon PostgreSQL 17 via `DATABASE_URL` / `DIRECT_URL`).
 - Schema aplikasi: **4**: `directory`, `academic`, `analytics`, `system`.
-- Tabel data: **12**; tabel teknis: **2**; total **14 tabel**.
+- Tabel data/operasional: **14**; tabel teknis (`schema_migrations`, `seed_runs`): **2**; total **16 tabel** (termasuk `system.users` & `system.activity_logs` dari migration `003-system-users`).
 - Menu sidebar: **17 Menu** (12 menu dasar + 5 modul analitik & kebijakan baru). Tabel dipakai bersama, tidak dibuat satu tabel per kartu.
 - Peta geografis dipakai untuk menu Interactive Maps dan Advanced Maps.
   Overview masih memiliki visual peta di kode lama; penghapusan/pemindahannya belum dilakukan.
@@ -25,7 +25,7 @@ Katalog runtime: GET /api/v1/pages. Frontend belum dihubungkan ke endpoint terse
 | directory | regions, schools, universities, institution_links | 4 |
 | academic | academic_programs, academic_events, timeline_programs | 3 |
 | analytics | education_indicators, snapshots, report_definitions | 3 |
-| system | schema_migrations, seed_runs, data_sources, data_imports | 4 |
+| system | schema_migrations, seed_runs, data_sources, data_imports, users, activity_logs | 6 |
 
 Lima tabel tambahan dan API kartu dijelaskan di [card-data-tables.md](card-data-tables.md).
 
@@ -210,7 +210,7 @@ Timeline tidak sama dengan academic_programs: tabel tersebut berisi program stud
 - DB_AUTO_SEED default false; isi demo secara eksplisit melalui CLI, atau aktifkan
   flag tersebut untuk lingkungan demo. Error migration/seed diteruskan ke pemanggil.
 
-Jalankan dari root setelah mengatur `apps/backend/.env`:
+Jalankan dari root setelah mengatur `applications/api/.env`:
 
 ```powershell
 yarn db:create
@@ -218,15 +218,17 @@ yarn db:migrate
 yarn db:seed
 # Atau gabungkan ketiganya:
 yarn db:setup
+# Rebuild schema & re-seed bersih (non-production):
+yarn db:reset
 ```
 
 Untuk kembali ke layout public, hentikan backend lalu jalankan berurutan:
 
 ```powershell
 yarn db:seed:undo
-yarn db:migrate:undo
-# Undo membatalkan satu versi: ulangi untuk 001 setelah 002 dibatalkan.
-yarn db:migrate:undo
+yarn db:migrate:undo   # 003-system-users
+yarn db:migrate:undo   # 002-card-data
+yarn db:migrate:undo   # 001-domain-schemas
 ```
 
 Undo migration mempertahankan baris domain dan memindahkannya kembali ke public.
@@ -242,7 +244,7 @@ Pengujian tidak menulis ke eduatlas_db:
 
 ```powershell
 $env:DB_INTEGRATION_TEST='true'
-yarn workspace backend test --runInBand --runTestsByPath src/database/migrations/migration.integration.spec.ts
+yarn workspace @eduatlas/api test --runInBand --runTestsByPath src/database/migrations/migration.integration.spec.ts
 ```
 
 Sebelum migration pada database berisi data: buat backup dengan pg_dump dan
