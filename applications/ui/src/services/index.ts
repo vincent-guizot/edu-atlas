@@ -1,4 +1,6 @@
 export * from './api';
+export * from './auth.service';
+export * from './observability.service';
 export * from './overview.service';
 export * from './schools.service';
 export * from './universities.service';

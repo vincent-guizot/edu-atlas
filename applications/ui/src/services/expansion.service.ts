@@ -1,4 +1,4 @@
-import { apiClient } from './api';
+import { apiClient, unwrapItem } from './api';
 import {
   DISPARITY_3T_SNAPSHOT,
   BUDGET_EFFICIENCY_SNAPSHOT,
@@ -15,10 +15,7 @@ export const expansionService = {
   async getDisparity3t(): Promise<Disparity3TSnapshot> {
     try {
       const response = await apiClient.get<any, any>('/education/analytics/disparity-3t');
-      if (response && response.data) {
-        return response.data;
-      }
-      return response;
+      return unwrapItem<Disparity3TSnapshot>(response) || DISPARITY_3T_SNAPSHOT;
     } catch {
       return DISPARITY_3T_SNAPSHOT;
     }
@@ -27,10 +24,7 @@ export const expansionService = {
   async getBudgetEfficiency(): Promise<BudgetEfficiencySnapshot> {
     try {
       const response = await apiClient.get<any, any>('/education/analytics/budget-efficiency');
-      if (response && response.data) {
-        return response.data;
-      }
-      return response;
+      return unwrapItem<BudgetEfficiencySnapshot>(response) || BUDGET_EFFICIENCY_SNAPSHOT;
     } catch {
       return BUDGET_EFFICIENCY_SNAPSHOT;
     }
@@ -39,10 +33,7 @@ export const expansionService = {
   async getForecastingBaseline(): Promise<ForecastingBaselineSnapshot> {
     try {
       const response = await apiClient.get<any, any>('/education/analytics/forecasting-baseline');
-      if (response && response.data) {
-        return response.data;
-      }
-      return response;
+      return unwrapItem<ForecastingBaselineSnapshot>(response) || FORECASTING_BASELINE_SNAPSHOT;
     } catch {
       return FORECASTING_BASELINE_SNAPSHOT;
     }
@@ -51,10 +42,8 @@ export const expansionService = {
   async getPolicyBriefs(): Promise<PolicyBriefItem[]> {
     try {
       const response = await apiClient.get<any, any>('/education/analytics/policy-briefs');
-      if (response && response.data) {
-        return response.data;
-      }
-      return response;
+      const data = unwrapItem<PolicyBriefItem[]>(response);
+      return Array.isArray(data) && data.length > 0 ? data : POLICY_BRIEFS_SNAPSHOT;
     } catch {
       return POLICY_BRIEFS_SNAPSHOT;
     }
