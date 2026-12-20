@@ -1,24 +1,33 @@
 {
   "name": "eduatlas",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "applications/*"
   ],
   "scripts": {
     "dev": "yarn workspaces run dev",
-    "dev:backend": "yarn workspace backend start:dev",
-    "dev:frontend": "yarn workspace frontend dev",
-    "build": "yarn workspaces run build",
-    "test": "yarn test:backend && yarn test:frontend",
-    "test:backend": "yarn workspace backend test",
-    "test:frontend": "yarn workspace frontend test",
-    "db:create": "yarn workspace backend db:create",
-    "db:migrate": "yarn workspace backend db:migrate",
-    "db:migrate:undo": "yarn workspace backend db:migrate:undo",
-    "db:seed": "yarn workspace backend db:seed",
-    "db:seed:undo": "yarn workspace backend db:seed:undo",
-    "db:setup": "yarn workspace backend db:setup",
-    "qa:cards:export": "yarn workspace backend qa:cards:export"
+    "dev:api": "yarn workspace @eduatlas/api start:dev",
+    "dev:ui": "yarn workspace @eduatlas/ui dev",
+    "dev:backend": "yarn workspace @eduatlas/api start:dev",
+    "dev:frontend": "yarn workspace @eduatlas/ui dev",
+    "build": "yarn build:api && yarn build:ui",
+    "build:api": "yarn workspace @eduatlas/api build",
+    "build:ui": "yarn workspace @eduatlas/ui build",
+    "typecheck": "yarn workspace @eduatlas/api typecheck && yarn workspace @eduatlas/ui typecheck",
+    "lint": "yarn typecheck",
+    "test": "yarn test:api && yarn test:ui",
+    "test:api": "yarn workspace @eduatlas/api test",
+    "test:ui": "yarn workspace @eduatlas/ui test",
+    "test:backend": "yarn workspace @eduatlas/api test",
+    "test:frontend": "yarn workspace @eduatlas/ui test",
+    "db:create": "yarn workspace @eduatlas/api db:create",
+    "db:migrate": "yarn workspace @eduatlas/api db:migrate",
+    "db:migrate:undo": "yarn workspace @eduatlas/api db:migrate:undo",
+    "db:seed": "yarn workspace @eduatlas/api db:seed",
+    "db:seed:undo": "yarn workspace @eduatlas/api db:seed:undo",
+    "db:reset": "yarn workspace @eduatlas/api db:reset",
+    "db:setup": "yarn workspace @eduatlas/api db:setup",
+    "qa:cards:export": "yarn workspace @eduatlas/api qa:cards:export"
   }
 }

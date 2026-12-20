@@ -16,9 +16,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent # Root EduAtlas
 DATA_DIR = BASE_DIR / "data"
-BACKEND_DATA_DIR = BASE_DIR / "apps" / "backend" / "data"
-BACKEND_SEED_FILE = BASE_DIR / "apps" / "backend" / "src" / "database" / "seed.data.ts"
-FRONTEND_CONSTANTS_DIR = BASE_DIR / "apps" / "frontend" / "src" / "constants"
+BACKEND_DATA_DIR = BASE_DIR / "applications" / "api" / "data"
+BACKEND_SEED_FILE = BASE_DIR / "applications" / "api" / "src" / "database" / "seed.data.ts"
+FRONTEND_CONSTANTS_DIR = BASE_DIR / "applications" / "ui" / "src" / "constants"
 
 def load_csv(path: Path) -> list:
     with open(path, "r", encoding="utf-8") as f:

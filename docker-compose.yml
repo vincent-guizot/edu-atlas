@@ -2,7 +2,7 @@ name: app-web-eduatlas
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -19,34 +19,37 @@ services:
       retries: 10
       start_period: 20s
 
-  backend:
+  api:
     build:
-      context: ./apps/backend
+      context: ./applications/api
     ports:
       - "3530:4000"
     environment:
       PORT: 4000
       NODE_ENV: development
       API_PREFIX: /api/v1
+      DATABASE_URL: postgresql://postgres:admin@db:5432/eduatlas_db
+      DIRECT_URL: postgresql://postgres:admin@db:5432/eduatlas_db
       DB_HOST: db
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASS: admin
       DB_NAME: eduatlas_db
+      JWT_ACCESS_SECRET: change-me-eduatlas-access-secret
+      JWT_REFRESH_SECRET: change-me-eduatlas-refresh-secret
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
 
-  frontend:
+  ui:
     build:
-      context: ./apps/frontend
+      context: ./applications/ui
     ports:
       - "5030:80"
     depends_on:
-      - backend
+      - api
     restart: unless-stopped
 
 volumes:
   eduatlas_db_data:
-

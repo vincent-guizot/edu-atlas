@@ -1,14 +1,16 @@
 {
-  "name": "backend",
-  "version": "1.0.0",
+  "name": "@eduatlas/api",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\"",
+    "dev": "nest start --watch",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
+    "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
@@ -17,6 +19,7 @@
     "db:migrate:undo": "ts-node -r tsconfig-paths/register src/database/scripts/migrate.ts --undo",
     "db:seed": "ts-node -r tsconfig-paths/register src/database/scripts/seed.ts",
     "db:seed:undo": "ts-node -r tsconfig-paths/register src/database/scripts/seed.ts --undo",
+    "db:reset": "ts-node -r tsconfig-paths/register src/database/scripts/reset.ts",
     "db:setup": "ts-node -r tsconfig-paths/register src/database/scripts/setup.ts",
     "qa:cards:export": "ts-node -r tsconfig-paths/register src/modules/cards/export-card-qa.ts",
     "seed": "ts-node -r tsconfig-paths/register src/database/scripts/seed.ts"
@@ -30,9 +33,11 @@
     "@nestjs/swagger": "^7.4.2",
     "@nestjs/terminus": "^10.2.3",
     "@nestjs/throttler": "^6.3.0",
+    "bcryptjs": "^2.4.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
     "dotenv": "^16.4.7",
+    "jsonwebtoken": "^9.0.2",
     "pg": "^8.13.1",
     "pg-hstore": "^2.3.4",
     "reflect-metadata": "^0.2.2",
@@ -44,8 +49,10 @@
     "@nestjs/cli": "^10.4.9",
     "@nestjs/schematics": "^10.2.3",
     "@nestjs/testing": "^10.4.15",
+    "@types/bcryptjs": "^2.4.6",
     "@types/express": "^5.0.0",
     "@types/jest": "^29.5.14",
+    "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.11.10",
     "@types/sequelize": "^4.28.20",
@@ -63,15 +70,19 @@
       "json",
       "ts"
     ],
-    "rootDir": "src",
-    "testRegex": ".*\\.spec\\.ts$",
+    "rootDir": ".",
+    "roots": [
+      "<rootDir>/src",
+      "<rootDir>/tests"
+    ],
+    "testRegex": ".*\\.(spec|test)\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
     },
     "collectCoverageFrom": [
-      "**/*.(t|j)s"
+      "src/**/*.(t|j)s"
     ],
-    "coverageDirectory": "../coverage",
+    "coverageDirectory": "./coverage",
     "testEnvironment": "node"
   }
 }

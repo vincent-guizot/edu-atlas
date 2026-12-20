@@ -10,9 +10,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 ANALYTICS_DIR = BASE_DIR / "data" / "05_analytics"
-BACKEND_DATA_DIR = BASE_DIR / "apps" / "backend" / "data"
-FRONTEND_CONSTANTS_DIR = BASE_DIR / "apps" / "frontend" / "src" / "constants"
-FRONTEND_PUBLIC_DATA_DIR = BASE_DIR / "apps" / "frontend" / "public" / "data"
+BACKEND_DATA_DIR = BASE_DIR / "applications" / "api" / "data"
+FRONTEND_CONSTANTS_DIR = BASE_DIR / "applications" / "ui" / "src" / "constants"
+FRONTEND_PUBLIC_DATA_DIR = BASE_DIR / "applications" / "ui" / "public" / "data"
 
 FRONTEND_PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
 BACKEND_DATA_DIR.mkdir(parents=True, exist_ok=True)
