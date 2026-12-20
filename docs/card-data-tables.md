@@ -1,15 +1,13 @@
 # Lima tabel untuk kartu informasi
 
-Migration `002-card-data` menambahkan **5 tabel** ke empat schema yang ada.
-Total sekarang **14 tabel**: 12 tabel data dan 2 tabel teknis.
-Ini tidak menambahkan schema baru atau mengubah halaman frontend.
+Migration `002-card-data` menambahkan **5 tabel** ke empat schema yang ada (dan migration `003-system-users` menambahkan `system.users` serta `system.activity_logs`, sehingga total saat ini **16 tabel** di 4 schema).
 
 | Schema | Jumlah tabel setelah migration |
 |---|---:|
 | directory | 4 |
 | academic | 3 |
 | analytics | 3 |
-| system | 4 |
+| system | 6 (termasuk `users` & `activity_logs` dari migration `003`) |
 
 ## Card: Sumber Data Aktif
 
@@ -90,6 +88,8 @@ Data kosong menghasilkan lima kartu bernilai nol.
 
 ```json
 {
+  "success": true,
+  "message": "Request processed successfully",
   "data": [
     {
       "key": "imports",
@@ -104,7 +104,9 @@ Data kosong menghasilkan lima kartu bernilai nol.
     "source": "PostgreSQL domain tables",
     "generatedAt": "<waktu query>",
     "isDemoData": true
-  }
+  },
+  "error": null,
+  "requestId": "<uuid>"
 }
 ```
 

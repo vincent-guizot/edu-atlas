@@ -58,13 +58,13 @@ Dokumen ini menjelaskan spesifikasi teknis dari alur kerja ETL (*Extract, Transf
 
 ## 5. Fase 5: Sinkronisasi ke Aplikasi (`sync_to_application.py`)
 * **Mekanisme Integrasi:**
-  * Menyinkronkan seluruh output ke format JSON snapshot di `apps/backend/data/`.
-  * Memperbarui seeder database di `apps/backend/src/database/seed.data.ts`.
-  * Memperbarui konstanta offline fallback frontend di `apps/frontend/src/constants/schools.constants.ts`.
+  * Menyinkronkan seluruh output ke format JSON snapshot di `applications/api/data/`.
+  * Memperbarui seeder database di `applications/api/src/database/seed.data.ts`.
+  * Memperbarui konstanta offline fallback frontend di `applications/ui/src/constants/schools.constants.ts`.
 
 ---
 
-## 5. Fase 5: Executive Expansion Pipeline (`05_generate_expansion_analytics.py` & `sync_expansion_to_app.py`)
+## 6. Fase 6: Executive Expansion Pipeline (`05_generate_expansion_analytics.py` & `sync_expansion_to_app.py`)
 * **Tanggung Jawab:** Data Scientist (DS), Data Analyst (DA), & Data Engineer (DE)
 * **Dataset yang Dihasilkan (`data/05_analytics/`):**
   1. `disparity_3t.json`: Segmentasi klaster K-Means ($K=3$), radar 5 pilar Standar Pelayanan Minimal (SPM), dan direktori 514 Kabupaten/Kota se-Indonesia dengan status resmi daerah 3T (Perpres No. 63/2020).
@@ -72,6 +72,6 @@ Dokumen ini menjelaskan spesifikasi teknis dari alur kerja ETL (*Extract, Transf
   3. `forecasting_baseline.json`: Baseline kohort pensiun guru tahunan, kuota rekrutmen PPPK, dan parameter proyeksi kebutuhan sarpras RKB 2026–2030.
   4. `policy_brief_templates.json`: 5 Template memorandum kebijakan publik terstandarisasi Bappenas/Kemendikbud dengan bukti data snapshot.
 * **Mekanisme Sinkronisasi Eksekutif (`sync_expansion_to_app.py`):**
-  * Menyimpan dataset snapshot JSON ke `apps/backend/data/`.
-  * Menyimpan berkas data 514 daerah ke `apps/frontend/public/data/regencies_514.json`.
-  * Meng-generate konstanta offline fallback TypeScript di `apps/frontend/src/constants/expansion.constants.ts`.
+  * Menyimpan dataset snapshot JSON ke `applications/api/data/`.
+  * Menyimpan berkas data 514 daerah ke `applications/ui/public/data/regencies_514.json`.
+  * Meng-generate konstanta offline fallback TypeScript di `applications/ui/src/constants/expansion.constants.ts`.

@@ -33,7 +33,7 @@ def sync_expansion():
     with open(ANALYTICS_DIR / "policy_brief_templates.json", "r", encoding="utf-8") as f:
         policy_briefs_data = json.load(f)
 
-    # 1. Simpan snapshot ke apps/backend/data/
+    # 1. Simpan snapshot ke applications/api/data/
     print("[SyncExpansion] Menyimpan ke backend/data/...")
     with open(BACKEND_DATA_DIR / "disparity-3t-snapshot.json", "w", encoding="utf-8") as f:
         json.dump(disparity_data, f, indent=2, ensure_ascii=False)
@@ -47,12 +47,12 @@ def sync_expansion():
     with open(BACKEND_DATA_DIR / "policy-briefs-snapshot.json", "w", encoding="utf-8") as f:
         json.dump(policy_briefs_data, f, indent=2, ensure_ascii=False)
 
-    # 2. Simpan 514 kabupaten ke apps/frontend/public/data/regencies_514.json
+    # 2. Simpan 514 kabupaten ke applications/ui/public/data/regencies_514.json
     print("[SyncExpansion] Menyimpan GeoJSON/JSON regencies ke frontend/public/data/...")
     with open(FRONTEND_PUBLIC_DATA_DIR / "regencies_514.json", "w", encoding="utf-8") as f:
         json.dump(disparity_data["regencies"], f, indent=2, ensure_ascii=False)
 
-    # 3. Generate TypeScript constants apps/frontend/src/constants/expansion.constants.ts
+    # 3. Generate TypeScript constants applications/ui/src/constants/expansion.constants.ts
     print("[SyncExpansion] Menghasilkan expansion.constants.ts...")
     
     # Ambil sample 60 regencies untuk constants offline cepat

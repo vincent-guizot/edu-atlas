@@ -1,22 +1,22 @@
 # EduAtlas — Database Schema & Entity Specification
 
-**Database Engine:** PostgreSQL 17  
+**Database Engine:** PostgreSQL 17 (Local or Neon Managed PostgreSQL 17)  
 **Database Name:** `eduatlas_db`  
 **ORM:** Sequelize 6 (`sequelize-typescript`)  
-**Document Version:** 1.0.0  
-**Status:** Models implemented; see migration and seed verification notes in [page-data-map.md](page-data-map.md).
+**Document Version:** 1.2.0  
+**Status:** Models, versioned migrations (`001`–`003`), and idempotent seeders verified; see [page-data-map.md](page-data-map.md).
 
-**Application schemas:** `directory` (4 tables), `academic` (3), `analytics` (3), `system` (4).
-Total: 12 data tables plus `system.schema_migrations` and `system.seed_runs`.
-Migration runner applies numbered migrations without `sync({ alter: true })`.
-See [per-menu and per-card mapping](page-data-map.md) for current frontend gaps.
+**Application schemas:** `directory` (4 tables), `academic` (3), `analytics` (3), `system` (6).
+Total: **14 data/operational tables** plus `system.schema_migrations` and `system.seed_runs` (**16 tables** across 4 schemas).
+Migration runner applies numbered migrations (`001-domain-schemas`, `002-card-data`, `003-system-users`) without `sync({ alter: true })`.
+See [per-menu and per-card mapping](page-data-map.md) for table-to-page mapping.
 
 | Schema | Tables |
 |---|---|
 | directory | regions, schools, universities, institution_links |
 | academic | academic_programs, academic_events, timeline_programs |
 | analytics | education_indicators, snapshots, report_definitions |
-| system | schema_migrations, seed_runs, data_sources, data_imports |
+| system | schema_migrations, seed_runs, data_sources, data_imports, users, activity_logs |
 
 See [five card data tables](card-data-tables.md) for migration 002, column specifications,
 constraints, seed behavior and the cards API. The detailed legacy specifications below
@@ -257,6 +257,34 @@ National academic calendar events, examination dates, and milestones.
 * **`status`** (`ENUM('Upcoming', 'Ongoing', 'Completed')`, Default: `'Upcoming'`).
 * **`targetAudience`** (`VARCHAR(100)`, Default: `'Semua'`).
 * **`color`** (`VARCHAR(50)`, Nullable) — UI color token.
+
+---
+
+### 2.8 Table: `system.users` *(Migration `003-system-users`)*
+Stores authenticated accounts for JWT sessions and `ADMIN`-restricted observability endpoints. Seeded idempotently with 5 mandatory default users (`vincent@owner.com`, `admin@mail.com`, `tests@mail.com` as `ADMIN`; `dino@mail.com`, `dina@mail.com` as `MEMBER`, default password `123` hashed with `bcryptjs`).
+* **`id`** (`UUID`, Primary Key) — User UUID.
+* **`name`** (`VARCHAR(120)`, NOT NULL) — Display name.
+* **`email`** (`VARCHAR(255)`, UNIQUE, NOT NULL) — Normalized login email.
+* **`password_hash`** (`VARCHAR(255)`, NOT NULL) — Bcrypt password hash.
+* **`role`** (`VARCHAR(20)`, NOT NULL, Default `'MEMBER'`, `CHECK (role IN ('ADMIN', 'MEMBER'))`).
+* **`is_active`** (`BOOLEAN`, NOT NULL, Default `true`).
+* **`refresh_token_hash`** (`VARCHAR(255)`, Nullable) — Hashed active refresh token.
+* **`last_login_at`** (`TIMESTAMPTZ`, Nullable) — Last successful login timestamp.
+* **`created_at` / `updated_at`** (`TIMESTAMPTZ`, NOT NULL).
+
+---
+
+### 2.9 Table: `system.activity_logs` *(Migration `003-system-users`)*
+Records auditable authentication and operational events exposed via `GET /api/v1/activities` (`ADMIN` only).
+* **`id`** (`UUID`, Primary Key) — Log entry UUID.
+* **`actor_id`** (`UUID`, Foreign Key &rarr; `system.users(id)` ON DELETE SET NULL, Nullable).
+* **`actor_email`** (`VARCHAR(255)`, Nullable).
+* **`action`** (`VARCHAR(100)`, NOT NULL) — Event key (e.g., `AUTH_LOGIN`, `AUTH_REFRESH`, `AUTH_LOGOUT`).
+* **`resource` / `method` / `path`** (`VARCHAR`, Nullable).
+* **`status_code`** (`INTEGER`, Nullable).
+* **`request_id`** (`VARCHAR(120)`, Nullable) — Correlated `X-Request-Id`.
+* **`metadata`** (`JSONB`, Nullable).
+* **`created_at`** (`TIMESTAMPTZ`, NOT NULL).
 
 ---
 
