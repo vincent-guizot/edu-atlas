@@ -130,8 +130,8 @@ export class ObservabilityController {
   @Roles(ROLES.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get paginated system activity audit logs (ADMIN only)' })
-  @ApiQuery({ name: 'page', required: false, example: 1 })
-  @ApiQuery({ name: 'limit', required: false, example: 20 })
+  @ApiQuery({ name: 'page', required: false, type: Number, example: 1 })
+  @ApiQuery({ name: 'limit', required: false, type: Number, example: 20 })
   async getActivities(@Query('page') page = '1', @Query('limit') limit = '20') {
     const safePage = Math.max(1, parseInt(String(page), 10) || 1);
     const safeLimit = Math.min(100, Math.max(1, parseInt(String(limit), 10) || 20));

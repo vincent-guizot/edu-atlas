@@ -15,10 +15,10 @@ function envelopeSchema(
       message: { type: 'string', example: options.message || 'Request processed successfully' },
       data: dataSchema,
       meta: options.metaSchema || { $ref: '#/components/schemas/SnapshotMeta' },
-      error: { type: 'object', nullable: true, example: null },
+      error: { type: 'object', nullable: true, additionalProperties: true, example: null },
       requestId: {
         type: 'string',
-        format: 'uuid',
+        nullable: true,
         example: '9c3f1f6a-8c2d-4c87-a088-58cb85a31099',
       },
     },
@@ -39,7 +39,7 @@ function paginatedMetaSchema() {
   };
 }
 
-const nullMeta = { type: 'object', nullable: true, example: null };
+const nullMeta = { type: 'object', nullable: true, additionalProperties: true, example: null };
 
 interface EndpointSchemaSpec {
   status?: '200' | '201';
@@ -101,7 +101,7 @@ const ENDPOINT_SPECS: Record<string, EndpointSchemaSpec> = {
   'POST /api/v1/auth/logout': {
     description: 'Active refresh session revoked (data: null)',
     message: 'Logged out successfully',
-    data: { nullable: true, example: null },
+    data: { type: 'object', nullable: true, example: null },
     meta: nullMeta,
     errors: ['401'],
   },
@@ -119,6 +119,7 @@ const ENDPOINT_SPECS: Record<string, EndpointSchemaSpec> = {
   'GET /api/v1/education/snapshots/latest': {
     description: 'Latest education snapshot metadata',
     data: { $ref: '#/components/schemas/Snapshot' },
+    errors: ['404'],
   },
   'GET /api/v1/education/snapshots/{id}': {
     description: 'Snapshot metadata by ID',
@@ -166,25 +167,25 @@ const ENDPOINT_SPECS: Record<string, EndpointSchemaSpec> = {
     data: { $ref: '#/components/schemas/GeographyMapData' },
   },
   'GET /api/v1/education/regions/{id}': {
-    description: 'Provincial profile and linked institutions',
-    data: { $ref: '#/components/schemas/Region' },
+    description: 'Provincial profile, sample schools, and linked universities',
+    data: { $ref: '#/components/schemas/RegionDetail' },
     errors: ['404'],
   },
   'GET /api/v1/education/analytics/enrollment': {
     description: 'Multi-year enrollment trends across education levels',
-    data: { $ref: '#/components/schemas/AnalyticsPayload' },
+    data: { type: 'array', items: { $ref: '#/components/schemas/EnrollmentTrendPoint' } },
   },
   'GET /api/v1/education/analytics/graduation': {
     description: 'National and per-level graduation metrics',
-    data: { $ref: '#/components/schemas/AnalyticsPayload' },
+    data: { $ref: '#/components/schemas/GraduationAnalyticsData' },
   },
   'GET /api/v1/education/analytics/performance': {
     description: 'Six-dimension radar benchmarks and regional scores',
-    data: { $ref: '#/components/schemas/AnalyticsPayload' },
+    data: { $ref: '#/components/schemas/PerformanceAnalyticsData' },
   },
   'GET /api/v1/education/analytics/distribution': {
     description: 'Geographical and island distribution analytics',
-    data: { $ref: '#/components/schemas/AnalyticsPayload' },
+    data: { $ref: '#/components/schemas/DistributionAnalyticsData' },
   },
   'GET /api/v1/education/analytics/disparity-3t': {
     description: '3T disparity clusters (K-Means K=3), 5-pillar SPM radar, and 514 regencies dataset',
@@ -226,12 +227,12 @@ const ENDPOINT_SPECS: Record<string, EndpointSchemaSpec> = {
   'GET /api/v1/pages': {
     description: 'QA catalog of all 12 base sidebar pages and their cards',
     data: { type: 'array', items: { $ref: '#/components/schemas/PageCatalogEntry' } },
-    meta: { $ref: '#/components/schemas/PageCardMeta' },
+    meta: { $ref: '#/components/schemas/PageCatalogMeta' },
   },
   'GET /api/v1/pages/{page}/cards': {
-    description: 'Card catalog for a specific sidebar page',
-    data: { $ref: '#/components/schemas/PageCatalogEntry' },
-    meta: { $ref: '#/components/schemas/PageCardMeta' },
+    description: 'Card catalog for a specific sidebar page (1-element array)',
+    data: { type: 'array', items: { $ref: '#/components/schemas/PageCatalogEntry' } },
+    meta: { $ref: '#/components/schemas/PageCatalogMeta' },
     errors: ['404'],
   },
   'GET /api/v1/pages/{page}/cards/{cardId}': {
@@ -276,15 +277,24 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         isDemoData: { type: 'boolean', example: true },
       },
     },
+    PageCatalogMeta: {
+      type: 'object',
+      properties: {
+        source: { type: 'string', example: 'Page card catalog' },
+        isDemoData: { type: 'boolean', nullable: true, example: null },
+      },
+    },
     PageCardMeta: {
       type: 'object',
       properties: {
         tables: { type: 'array', items: { type: 'string' }, example: ['directory.regions'] },
         coverage: { type: 'string', example: 'regional-aggregates' },
-        filters: { type: 'object' },
+        filters: { type: 'object', additionalProperties: true },
         isDemoData: { type: 'boolean', nullable: true, example: true },
-        provenance: { type: 'string', example: 'demo-seed' },
+        provenance: { type: 'string', enum: ['record-flags', 'unverified'], example: 'record-flags' },
         rowCount: { type: 'integer', example: 1 },
+        totalRecords: { type: 'integer', nullable: true, example: 300 },
+        possiblyTruncated: { type: 'boolean', nullable: true, example: false },
         generatedAt: { type: 'string', format: 'date-time' },
       },
     },
@@ -307,7 +317,11 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
           ],
           example: 'NOT_FOUND',
         },
-        details: { nullable: true },
+        details: {
+          type: 'array',
+          nullable: true,
+          items: { type: 'object', additionalProperties: true },
+        },
       },
     },
     ErrorEnvelope: {
@@ -316,10 +330,10 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
       properties: {
         success: { type: 'boolean', example: false },
         message: { type: 'string', example: 'Requested resource not found' },
-        data: { nullable: true, example: null },
-        meta: { nullable: true, example: null },
+        data: { type: 'object', nullable: true, example: null },
+        meta: { type: 'object', nullable: true, example: null },
         error: { $ref: '#/components/schemas/ApiErrorBody' },
-        requestId: { type: 'string', format: 'uuid', example: '9c3f1f6a-8c2d-4c87-a088-58cb85a31099' },
+        requestId: { type: 'string', nullable: true, example: '9c3f1f6a-8c2d-4c87-a088-58cb85a31099' },
       },
     },
     HealthData: {
@@ -329,7 +343,7 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         uptime: { type: 'number', example: 42.15 },
         timestamp: { type: 'string', format: 'date-time' },
         service: { type: 'string', example: 'EduAtlas Backend API' },
-        version: { type: 'string', example: '1.2.0' },
+        version: { type: 'string', example: '1.0.0' },
       },
     },
     VersionData: {
@@ -421,8 +435,8 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         method: { type: 'string', nullable: true, example: 'POST' },
         path: { type: 'string', nullable: true, example: '/api/v1/auth/login' },
         statusCode: { type: 'integer', nullable: true, example: 200 },
-        requestId: { type: 'string', format: 'uuid', nullable: true },
-        metadata: { type: 'object', nullable: true },
+        requestId: { type: 'string', nullable: true },
+        metadata: { type: 'object', nullable: true, additionalProperties: true },
         created_at: { type: 'string', format: 'date-time' },
       },
     },
@@ -439,6 +453,9 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         totalStudents: { type: 'integer', example: 42560321 },
         totalTeachers: { type: 'integer', example: 2843921 },
         totalUniversities: { type: 'integer', example: 3216 },
+        notes: { type: 'string', nullable: true },
+        createdAt: { type: 'string', format: 'date-time' },
+        updatedAt: { type: 'string', format: 'date-time' },
       },
     },
     Region: {
@@ -458,6 +475,27 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         accreditationA: { type: 'integer', example: 7400 },
         accreditationB: { type: 'integer', example: 8200 },
         accreditationC: { type: 'integer', example: 2654 },
+        createdAt: { type: 'string', format: 'date-time' },
+        updatedAt: { type: 'string', format: 'date-time' },
+      },
+    },
+    RegionDetail: {
+      type: 'object',
+      properties: {
+        region: { $ref: '#/components/schemas/Region' },
+        schoolsSample: { type: 'array', items: { $ref: '#/components/schemas/School' } },
+        universities: { type: 'array', items: { $ref: '#/components/schemas/University' } },
+      },
+    },
+    AcademicProgram: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        universityId: { type: 'string' },
+        name: { type: 'string', example: 'Teknik Informatika' },
+        degree: { type: 'string', example: 'S1' },
+        accreditation: { type: 'string', example: 'Unggul' },
+        faculty: { type: 'string', nullable: true },
       },
     },
     School: {
@@ -478,6 +516,9 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         accreditation: { type: 'string', enum: ['A', 'B', 'C'], example: 'A' },
         facilitiesScore: { type: 'number', example: 92.4 },
         isDemoData: { type: 'boolean', example: true },
+        region: { $ref: '#/components/schemas/Region' },
+        createdAt: { type: 'string', format: 'date-time' },
+        updatedAt: { type: 'string', format: 'date-time' },
       },
     },
     University: {
@@ -499,6 +540,10 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         accreditation: { type: 'string', example: 'Unggul' },
         nationalRank: { type: 'integer', nullable: true, example: 2 },
         isDemoData: { type: 'boolean', example: true },
+        region: { $ref: '#/components/schemas/Region' },
+        programs: { type: 'array', items: { $ref: '#/components/schemas/AcademicProgram' } },
+        createdAt: { type: 'string', format: 'date-time' },
+        updatedAt: { type: 'string', format: 'date-time' },
       },
     },
     OverviewData: {
@@ -516,73 +561,339 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
             nationalGraduationRate: { type: 'number', example: 98.9 },
           },
         },
-        levelDistribution: { type: 'array', items: { type: 'object' } },
-        enrollmentTrends: { type: 'array', items: { type: 'object' } },
-        topRegions: { type: 'array', items: { type: 'object' } },
-        snapshotInfo: { $ref: '#/components/schemas/SnapshotMeta' },
+        levelDistribution: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              level: { type: 'string', example: 'SD (Sekolah Dasar)' },
+              count: { type: 'integer' },
+              students: { type: 'integer' },
+              color: { type: 'string', example: '#153B66' },
+            },
+          },
+        },
+        enrollmentTrends: {
+          type: 'array',
+          items: { $ref: '#/components/schemas/EnrollmentTrendPoint' },
+        },
+        topRegions: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              name: { type: 'string' },
+              island: { type: 'string' },
+              schools: { type: 'integer' },
+              students: { type: 'integer' },
+              teachers: { type: 'integer' },
+              universities: { type: 'integer' },
+              performanceScore: { type: 'number' },
+            },
+          },
+        },
+        snapshotInfo: {
+          type: 'object',
+          properties: {
+            id: { type: 'string', example: 'snp-2026-10-20' },
+            date: { type: 'string', example: '2026-10-20' },
+            period: { type: 'string', example: '2026' },
+            source: { type: 'string', example: 'EduAtlas Demo Dataset' },
+            isDemoData: { type: 'boolean', example: true },
+          },
+        },
       },
     },
     StudentStatistics: {
       type: 'object',
       properties: {
         totalStudents: { type: 'integer', example: 42560321 },
-        byLevel: { type: 'array', items: { type: 'object' } },
-        byRegion: { type: 'array', items: { type: 'object' } },
+        levelBreakdown: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              level: { type: 'string' },
+              count: { type: 'integer' },
+              percentage: { type: 'number' },
+            },
+          },
+        },
+        genderDistribution: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              gender: { type: 'string' },
+              count: { type: 'integer' },
+              percentage: { type: 'number' },
+              color: { type: 'string' },
+            },
+          },
+        },
+        retentionRate: { type: 'number', example: 94.2 },
+        grossEnrollmentRatio: {
+          type: 'object',
+          properties: {
+            sd: { type: 'number', example: 106.2 },
+            smp: { type: 'number', example: 92.4 },
+            smaSmk: { type: 'number', example: 85.8 },
+            perguruanTinggi: { type: 'number', example: 31.5 },
+          },
+        },
+        regionalDistribution: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              regionId: { type: 'string' },
+              name: { type: 'string' },
+              students: { type: 'integer' },
+            },
+          },
+        },
       },
     },
     TeacherStatistics: {
       type: 'object',
       properties: {
         totalTeachers: { type: 'integer', example: 2843921 },
-        studentTeacherRatio: { type: 'number', example: 15.0 },
-        byRegion: { type: 'array', items: { type: 'object' } },
+        nationalRatio: { type: 'number', example: 15.0 },
+        employmentStatus: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              status: { type: 'string' },
+              count: { type: 'integer' },
+              percentage: { type: 'number' },
+              color: { type: 'string' },
+            },
+          },
+        },
+        certification: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              label: { type: 'string' },
+              count: { type: 'integer' },
+              percentage: { type: 'number' },
+            },
+          },
+        },
+        qualification: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              degree: { type: 'string' },
+              count: { type: 'integer' },
+              percentage: { type: 'number' },
+            },
+          },
+        },
+        regionalRatios: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              regionId: { type: 'string' },
+              regionName: { type: 'string' },
+              teachers: { type: 'integer' },
+              students: { type: 'integer' },
+              ratio: { type: 'number' },
+            },
+          },
+        },
       },
     },
     GeographyMapData: {
       type: 'object',
       properties: {
-        regions: { type: 'array', items: { $ref: '#/components/schemas/Region' } },
-        markers: { type: 'array', items: { type: 'object' } },
+        regionsGeoJson: {
+          type: 'object',
+          properties: {
+            type: { type: 'string', example: 'FeatureCollection' },
+            features: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  type: { type: 'string', example: 'Feature' },
+                  geometry: {
+                    type: 'object',
+                    properties: {
+                      type: { type: 'string', example: 'Point' },
+                      coordinates: { type: 'array', items: { type: 'number' } },
+                    },
+                  },
+                  properties: { type: 'object', additionalProperties: true },
+                },
+              },
+            },
+          },
+        },
+        markers: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              name: { type: 'string' },
+              type: { type: 'string', enum: ['School', 'University'] },
+              category: { type: 'string' },
+              ownership: { type: 'string', nullable: true },
+              coordinates: { type: 'array', items: { type: 'number' } },
+              city: { type: 'string' },
+              regionName: { type: 'string' },
+              accreditation: { type: 'string' },
+              studentCount: { type: 'integer' },
+            },
+          },
+        },
+        meta: {
+          type: 'object',
+          properties: {
+            totalMarkers: { type: 'integer' },
+            totalRegions: { type: 'integer' },
+            center: { type: 'array', items: { type: 'number' }, example: [-2.5489, 118.0149] },
+            zoom: { type: 'integer', example: 5 },
+          },
+        },
       },
     },
-    AnalyticsPayload: {
+    EnrollmentTrendPoint: {
       type: 'object',
-      additionalProperties: true,
-      example: { period: '2026', series: [] },
+      properties: {
+        year: { type: 'integer', example: 2026 },
+      },
+      additionalProperties: { type: 'number' },
+    },
+    EducationIndicator: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        category: { type: 'string', example: 'graduation' },
+        metricName: { type: 'string' },
+        year: { type: 'integer', example: 2026 },
+        value: { type: 'number', example: 98.9 },
+        unit: { type: 'string', nullable: true },
+      },
+    },
+    GraduationAnalyticsData: {
+      type: 'object',
+      properties: {
+        trends: { type: 'array', items: { $ref: '#/components/schemas/EducationIndicator' } },
+        levelGraduationRates: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              level: { type: 'string', example: 'SMA' },
+              rate: { type: 'number', example: 98.2 },
+              dropoutRate: { type: 'number', example: 1.8 },
+            },
+          },
+        },
+      },
+    },
+    PerformanceAnalyticsData: {
+      type: 'object',
+      properties: {
+        regionalScores: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              region: { type: 'string' },
+              island: { type: 'string' },
+              score: { type: 'number' },
+              accreditationA: { type: 'integer' },
+              accreditationB: { type: 'integer' },
+              accreditationC: { type: 'integer' },
+            },
+          },
+        },
+        radarCategories: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              metric: { type: 'string' },
+              max: { type: 'integer', example: 100 },
+            },
+          },
+        },
+        radarData: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              region: { type: 'string' },
+            },
+            additionalProperties: { type: 'number' },
+          },
+        },
+      },
+    },
+    DistributionAnalyticsData: {
+      type: 'object',
+      properties: {
+        byIsland: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              island: { type: 'string', example: 'Jawa' },
+              schools: { type: 'integer' },
+              students: { type: 'integer' },
+              teachers: { type: 'integer' },
+              universities: { type: 'integer' },
+              studentTeacherRatio: { type: 'number' },
+            },
+          },
+        },
+      },
     },
     Disparity3TData: {
       type: 'object',
       properties: {
-        generated_at: { type: 'string', format: 'date-time' },
+        generated_at: { type: 'string', format: 'date', example: '2026-11-22' },
         summary: {
           type: 'object',
           properties: {
             totalRegencies: { type: 'integer', example: 514 },
             total3TRegencies: { type: 'integer', example: 132 },
+            totalNon3TRegencies: { type: 'integer', example: 382 },
             percentage3T: { type: 'number', example: 25.7 },
+            kmeansClusters: { type: 'integer', example: 3 },
           },
+          additionalProperties: true,
         },
-        spm5Pillars: { type: 'array', items: { type: 'object' } },
-        islandComparison: { type: 'array', items: { type: 'object' } },
-        regencies: { type: 'array', items: { type: 'object' } },
+        spm5Pillars: { type: 'array', items: { type: 'object', additionalProperties: true } },
+        islandComparison: { type: 'array', items: { type: 'object', additionalProperties: true } },
+        regencies: { type: 'array', items: { type: 'object', additionalProperties: true } },
       },
     },
     BudgetEfficiencyData: {
       type: 'object',
       properties: {
-        generated_at: { type: 'string', format: 'date-time' },
-        nationalBudgetSummary: { type: 'object' },
-        provinces: { type: 'array', items: { type: 'object' } },
+        generated_at: { type: 'string', format: 'date', example: '2026-11-22' },
+        nationalBudgetSummary: { type: 'object', additionalProperties: true },
+        provinces: { type: 'array', items: { type: 'object', additionalProperties: true } },
       },
     },
     ForecastingBaselineData: {
       type: 'object',
       properties: {
+        generated_at: { type: 'string', format: 'date', example: '2026-11-22' },
         baselineYear: { type: 'integer', example: 2026 },
         projectionEndYear: { type: 'integer', example: 2030 },
-        nationalBaseline: { type: 'object' },
-        islandBaselines: { type: 'array', items: { type: 'object' } },
-        defaultParameters: { type: 'object' },
+        nationalBaseline: { type: 'object', additionalProperties: true },
+        islandBaselines: { type: 'array', items: { type: 'object', additionalProperties: true } },
+        defaultParameters: { type: 'object', additionalProperties: true },
       },
     },
     PolicyBriefItem: {
@@ -592,9 +903,15 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         slug: { type: 'string', example: 'intervensi-guru-3t' },
         title: { type: 'string' },
         category: { type: 'string' },
+        status: { type: 'string' },
+        date: { type: 'string', example: '2026-11-22' },
+        author: { type: 'string' },
         targetAgencies: { type: 'array', items: { type: 'string' } },
         executiveSummary: { type: 'string' },
-        keyEvidence: { type: 'array', items: { type: 'object' } },
+        keyEvidence: { type: 'array', items: { type: 'object', additionalProperties: true } },
+        rootCauses: { type: 'array', items: { type: 'string' } },
+        shortTermActions: { type: 'array', items: { type: 'object', additionalProperties: true } },
+        mediumTermActions: { type: 'array', items: { type: 'object', additionalProperties: true } },
       },
     },
     AcademicEvent: {
@@ -608,6 +925,9 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         category: { type: 'string', enum: ['Akademik', 'Ujian', 'Libur', 'Pendaftaran', 'Milestone'] },
         status: { type: 'string', enum: ['Upcoming', 'Ongoing', 'Completed'] },
         targetAudience: { type: 'string', example: 'Semua' },
+        color: { type: 'string', nullable: true, example: '#153B66' },
+        createdAt: { type: 'string', format: 'date-time' },
+        updatedAt: { type: 'string', format: 'date-time' },
       },
     },
     ReportSummary: {
@@ -615,19 +935,104 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
       properties: {
         title: { type: 'string', example: 'Laporan Eksekutif Statistik Pendidikan Indonesia' },
         snapshotId: { type: 'string', example: 'snp-2026-10-20' },
+        snapshotDate: { type: 'string', example: '2026-10-20' },
         period: { type: 'string', example: '2026' },
-        summary: { type: 'object' },
-        highlights: { type: 'array', items: { type: 'object' } },
+        source: { type: 'string', example: 'EduAtlas Demo Dataset' },
+        isDemoData: { type: 'boolean', example: true },
+        summary: {
+          type: 'object',
+          properties: {
+            totalSchools: { type: 'integer' },
+            totalStudents: { type: 'integer' },
+            totalTeachers: { type: 'integer' },
+            totalUniversities: { type: 'integer' },
+            studentTeacherRatio: { type: 'number' },
+            avgNationalScore: { type: 'number' },
+          },
+        },
+        highlights: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              topic: { type: 'string' },
+              detail: { type: 'string' },
+            },
+          },
+        },
         recommendations: { type: 'array', items: { type: 'string' } },
       },
     },
     ReportExportData: {
       type: 'object',
       properties: {
-        meta: { type: 'object' },
-        regions: { type: 'array', items: { type: 'object' } },
-        schools: { type: 'array', items: { type: 'object' } },
-        universities: { type: 'array', items: { type: 'object' } },
+        meta: {
+          type: 'object',
+          properties: {
+            generatedAt: { type: 'string', format: 'date-time' },
+            snapshotId: { type: 'string' },
+            period: { type: 'string' },
+            source: { type: 'string' },
+            isDemoData: { type: 'boolean' },
+          },
+        },
+        regions: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              ID: { type: 'string' },
+              Provinsi: { type: 'string' },
+              Pulau: { type: 'string' },
+              Ibukota: { type: 'string' },
+              Total_Sekolah: { type: 'integer' },
+              Total_Siswa: { type: 'integer' },
+              Total_Guru: { type: 'integer' },
+              Total_Universitas: { type: 'integer' },
+              Skor_Mutu: { type: 'number' },
+              Akreditasi_A: { type: 'integer' },
+            },
+          },
+        },
+        schools: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              ID: { type: 'string' },
+              Nama_Sekolah: { type: 'string' },
+              NPSN: { type: 'string' },
+              Jenjang: { type: 'string' },
+              Status: { type: 'string' },
+              Provinsi: { type: 'string' },
+              Kota: { type: 'string' },
+              Jumlah_Siswa: { type: 'integer' },
+              Jumlah_Guru: { type: 'integer' },
+              Akreditasi: { type: 'string' },
+              Skor_Fasilitas: { type: 'number' },
+            },
+          },
+        },
+        universities: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              ID: { type: 'string' },
+              Nama_Kampus: { type: 'string' },
+              Kode: { type: 'string' },
+              Kategori: { type: 'string' },
+              Provinsi: { type: 'string' },
+              Kota: { type: 'string' },
+              Fakultas: { type: 'integer' },
+              Prodi: { type: 'integer' },
+              Jumlah_Mahasiswa: { type: 'integer' },
+              Jumlah_Dosen: { type: 'integer' },
+              Akreditasi: { type: 'string' },
+              Peringkat_Nasional: { type: 'integer', nullable: true },
+            },
+          },
+        },
       },
     },
     CardSummary: {
@@ -644,10 +1049,28 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
     PageCatalogEntry: {
       type: 'object',
       properties: {
-        id: { type: 'string', example: 'overview' },
+        page: { type: 'string', example: 'overview' },
         title: { type: 'string', example: 'Overview Dashboard' },
         sidebarPath: { type: 'string', example: '/overview' },
-        cards: { type: 'array', items: { type: 'object' } },
+        cards: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              cardId: { type: 'string' },
+              title: { type: 'string' },
+              endpoint: { type: 'string' },
+              supported: { type: 'boolean' },
+              expectedStatus: { type: 'integer', enum: [200, 501] },
+              kind: { type: 'string', nullable: true },
+              tables: { type: 'array', items: { type: 'string' } },
+              filters: { type: 'array', items: { type: 'string' } },
+              defaultLimit: { type: 'integer', nullable: true },
+              coverage: { type: 'string', nullable: true },
+              unavailableReason: { type: 'string', nullable: true },
+            },
+          },
+        },
       },
     },
     PageCardResult: {
@@ -657,7 +1080,13 @@ export function enrichOpenApiDocument(doc: OpenAPIObject): OpenAPIObject {
         cardId: { type: 'string', example: 'total-schools' },
         title: { type: 'string', example: 'Total Sekolah' },
         kind: { type: 'string', example: 'metric' },
-        result: { description: 'Metric object or array of rows/series' },
+        result: {
+          oneOf: [
+            { type: 'object', additionalProperties: true },
+            { type: 'array', items: { type: 'object', additionalProperties: true } },
+          ],
+          description: 'Metric object or array of rows/series',
+        },
       },
     },
   };
