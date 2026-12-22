@@ -39,11 +39,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -102,16 +103,18 @@
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -176,16 +179,18 @@
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -235,22 +240,25 @@
                       "example": "Logged out successfully"
                     },
                     "data": {
+                      "type": "object",
                       "nullable": true,
                       "example": null
                     },
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -307,16 +315,18 @@
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -373,16 +383,18 @@
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -431,16 +443,18 @@
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -489,16 +503,18 @@
                     "meta": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -533,7 +549,8 @@
             "required": false,
             "in": "query",
             "schema": {
-              "example": 20
+              "example": 20,
+              "type": "number"
             }
           },
           {
@@ -541,7 +558,8 @@
             "required": false,
             "in": "query",
             "schema": {
-              "example": 1
+              "example": 1,
+              "type": "number"
             }
           }
         ],
@@ -586,11 +604,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -656,11 +675,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -712,17 +732,21 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
                 }
               }
             }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundError"
           }
         },
         "tags": [
@@ -777,11 +801,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -854,11 +879,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1013,11 +1039,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1078,11 +1105,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1228,11 +1256,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1293,11 +1322,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1361,11 +1391,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1426,11 +1457,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1485,11 +1517,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1563,11 +1596,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1597,7 +1631,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Provincial profile and linked institutions",
+            "description": "Provincial profile, sample schools, and linked universities",
             "content": {
               "application/json": {
                 "schema": {
@@ -1620,7 +1654,7 @@
                       "example": "Request processed successfully"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/Region"
+                      "$ref": "#/components/schemas/RegionDetail"
                     },
                     "meta": {
                       "$ref": "#/components/schemas/SnapshotMeta"
@@ -1628,11 +1662,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1679,7 +1714,10 @@
                       "example": "Request processed successfully"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/AnalyticsPayload"
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EnrollmentTrendPoint"
+                      }
                     },
                     "meta": {
                       "$ref": "#/components/schemas/SnapshotMeta"
@@ -1687,11 +1725,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1735,7 +1774,7 @@
                       "example": "Request processed successfully"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/AnalyticsPayload"
+                      "$ref": "#/components/schemas/GraduationAnalyticsData"
                     },
                     "meta": {
                       "$ref": "#/components/schemas/SnapshotMeta"
@@ -1743,11 +1782,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1791,7 +1831,7 @@
                       "example": "Request processed successfully"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/AnalyticsPayload"
+                      "$ref": "#/components/schemas/PerformanceAnalyticsData"
                     },
                     "meta": {
                       "$ref": "#/components/schemas/SnapshotMeta"
@@ -1799,11 +1839,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1847,7 +1888,7 @@
                       "example": "Request processed successfully"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/AnalyticsPayload"
+                      "$ref": "#/components/schemas/DistributionAnalyticsData"
                     },
                     "meta": {
                       "$ref": "#/components/schemas/SnapshotMeta"
@@ -1855,11 +1896,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1911,11 +1953,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -1967,11 +2010,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2023,11 +2067,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2082,11 +2127,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2183,11 +2229,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2242,11 +2289,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2308,11 +2356,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2379,11 +2428,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2438,11 +2488,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2492,16 +2543,17 @@
                       }
                     },
                     "meta": {
-                      "$ref": "#/components/schemas/PageCardMeta"
+                      "$ref": "#/components/schemas/PageCatalogMeta"
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2532,7 +2584,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Card catalog for a specific sidebar page",
+            "description": "Card catalog for a specific sidebar page (1-element array)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2555,19 +2607,23 @@
                       "example": "Request processed successfully"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/PageCatalogEntry"
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PageCatalogEntry"
+                      }
                     },
                     "meta": {
-                      "$ref": "#/components/schemas/PageCardMeta"
+                      "$ref": "#/components/schemas/PageCatalogMeta"
                     },
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2612,7 +2668,8 @@
             "required": false,
             "in": "query",
             "schema": {
-              "example": "2026-11-21"
+              "example": "2026-11-21",
+              "type": "string"
             }
           },
           {
@@ -2635,7 +2692,9 @@
             "name": "regionId",
             "required": false,
             "in": "query",
-            "schema": {}
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2671,11 +2730,12 @@
                     "error": {
                       "type": "object",
                       "nullable": true,
+                      "additionalProperties": true,
                       "example": null
                     },
                     "requestId": {
                       "type": "string",
-                      "format": "uuid",
+                      "nullable": true,
                       "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
                     }
                   }
@@ -2782,7 +2842,8 @@
         "properties": {
           "email": {
             "type": "string",
-            "example": "admin@mail.com"
+            "example": "admin@mail.com",
+            "format": "email"
           },
           "password": {
             "type": "string",
@@ -2886,6 +2947,20 @@
           }
         }
       },
+      "PageCatalogMeta": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "example": "Page card catalog"
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "nullable": true,
+            "example": null
+          }
+        }
+      },
       "PageCardMeta": {
         "type": "object",
         "properties": {
@@ -2903,7 +2978,8 @@
             "example": "regional-aggregates"
           },
           "filters": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": true
           },
           "isDemoData": {
             "type": "boolean",
@@ -2912,11 +2988,25 @@
           },
           "provenance": {
             "type": "string",
-            "example": "demo-seed"
+            "enum": [
+              "record-flags",
+              "unverified"
+            ],
+            "example": "record-flags"
           },
           "rowCount": {
             "type": "integer",
             "example": 1
+          },
+          "totalRecords": {
+            "type": "integer",
+            "nullable": true,
+            "example": 300
+          },
+          "possiblyTruncated": {
+            "type": "boolean",
+            "nullable": true,
+            "example": false
           },
           "generatedAt": {
             "type": "string",
@@ -2946,7 +3036,12 @@
             "example": "NOT_FOUND"
           },
           "details": {
-            "nullable": true
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
           }
         }
       },
@@ -2970,10 +3065,12 @@
             "example": "Requested resource not found"
           },
           "data": {
+            "type": "object",
             "nullable": true,
             "example": null
           },
           "meta": {
+            "type": "object",
             "nullable": true,
             "example": null
           },
@@ -2982,7 +3079,7 @@
           },
           "requestId": {
             "type": "string",
-            "format": "uuid",
+            "nullable": true,
             "example": "9c3f1f6a-8c2d-4c87-a088-58cb85a31099"
           }
         }
@@ -3008,7 +3105,7 @@
           },
           "version": {
             "type": "string",
-            "example": "1.2.0"
+            "example": "1.0.0"
           }
         }
       },
@@ -3244,12 +3341,12 @@
           },
           "requestId": {
             "type": "string",
-            "format": "uuid",
             "nullable": true
           },
           "metadata": {
             "type": "object",
-            "nullable": true
+            "nullable": true,
+            "additionalProperties": true
           },
           "created_at": {
             "type": "string",
@@ -3299,6 +3396,18 @@
           "totalUniversities": {
             "type": "integer",
             "example": 3216
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -3360,6 +3469,61 @@
           "accreditationC": {
             "type": "integer",
             "example": 2654
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RegionDetail": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "$ref": "#/components/schemas/Region"
+          },
+          "schoolsSample": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/School"
+            }
+          },
+          "universities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/University"
+            }
+          }
+        }
+      },
+      "AcademicProgram": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "universityId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "example": "Teknik Informatika"
+          },
+          "degree": {
+            "type": "string",
+            "example": "S1"
+          },
+          "accreditation": {
+            "type": "string",
+            "example": "Unggul"
+          },
+          "faculty": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -3440,6 +3604,17 @@
           "isDemoData": {
             "type": "boolean",
             "example": true
+          },
+          "region": {
+            "$ref": "#/components/schemas/Region"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -3516,6 +3691,23 @@
           "isDemoData": {
             "type": "boolean",
             "example": true
+          },
+          "region": {
+            "$ref": "#/components/schemas/Region"
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AcademicProgram"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -3558,23 +3750,87 @@
           "levelDistribution": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "example": "SD (Sekolah Dasar)"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "students": {
+                  "type": "integer"
+                },
+                "color": {
+                  "type": "string",
+                  "example": "#153B66"
+                }
+              }
             }
           },
           "enrollmentTrends": {
             "type": "array",
             "items": {
-              "type": "object"
+              "$ref": "#/components/schemas/EnrollmentTrendPoint"
             }
           },
           "topRegions": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "island": {
+                  "type": "string"
+                },
+                "schools": {
+                  "type": "integer"
+                },
+                "students": {
+                  "type": "integer"
+                },
+                "teachers": {
+                  "type": "integer"
+                },
+                "universities": {
+                  "type": "integer"
+                },
+                "performanceScore": {
+                  "type": "number"
+                }
+              }
             }
           },
           "snapshotInfo": {
-            "$ref": "#/components/schemas/SnapshotMeta"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "snp-2026-10-20"
+              },
+              "date": {
+                "type": "string",
+                "example": "2026-10-20"
+              },
+              "period": {
+                "type": "string",
+                "example": "2026"
+              },
+              "source": {
+                "type": "string",
+                "example": "EduAtlas Demo Dataset"
+              },
+              "isDemoData": {
+                "type": "boolean",
+                "example": true
+              }
+            }
           }
         }
       },
@@ -3585,16 +3841,83 @@
             "type": "integer",
             "example": 42560321
           },
-          "byLevel": {
+          "levelBreakdown": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "percentage": {
+                  "type": "number"
+                }
+              }
             }
           },
-          "byRegion": {
+          "genderDistribution": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "gender": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "percentage": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "retentionRate": {
+            "type": "number",
+            "example": 94.2
+          },
+          "grossEnrollmentRatio": {
+            "type": "object",
+            "properties": {
+              "sd": {
+                "type": "number",
+                "example": 106.2
+              },
+              "smp": {
+                "type": "number",
+                "example": 92.4
+              },
+              "smaSmk": {
+                "type": "number",
+                "example": 85.8
+              },
+              "perguruanTinggi": {
+                "type": "number",
+                "example": 31.5
+              }
+            }
+          },
+          "regionalDistribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "regionId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "students": {
+                  "type": "integer"
+                }
+              }
             }
           }
         }
@@ -3606,14 +3929,85 @@
             "type": "integer",
             "example": 2843921
           },
-          "studentTeacherRatio": {
+          "nationalRatio": {
             "type": "number",
             "example": 15
           },
-          "byRegion": {
+          "employmentStatus": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "percentage": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "certification": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "percentage": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "qualification": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "degree": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "percentage": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "regionalRatios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "regionId": {
+                  "type": "string"
+                },
+                "regionName": {
+                  "type": "string"
+                },
+                "teachers": {
+                  "type": "integer"
+                },
+                "students": {
+                  "type": "integer"
+                },
+                "ratio": {
+                  "type": "number"
+                }
+              }
             }
           }
         }
@@ -3621,26 +4015,279 @@
       "GeographyMapData": {
         "type": "object",
         "properties": {
-          "regions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Region"
+          "regionsGeoJson": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "FeatureCollection"
+              },
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "Feature"
+                    },
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "example": "Point"
+                        },
+                        "coordinates": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
             }
           },
           "markers": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "School",
+                    "University"
+                  ]
+                },
+                "category": {
+                  "type": "string"
+                },
+                "ownership": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "coordinates": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "city": {
+                  "type": "string"
+                },
+                "regionName": {
+                  "type": "string"
+                },
+                "accreditation": {
+                  "type": "string"
+                },
+                "studentCount": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "totalMarkers": {
+                "type": "integer"
+              },
+              "totalRegions": {
+                "type": "integer"
+              },
+              "center": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "example": [
+                  -2.5489,
+                  118.0149
+                ]
+              },
+              "zoom": {
+                "type": "integer",
+                "example": 5
+              }
             }
           }
         }
       },
-      "AnalyticsPayload": {
+      "EnrollmentTrendPoint": {
         "type": "object",
-        "additionalProperties": true,
-        "example": {
-          "period": "2026",
-          "series": []
+        "properties": {
+          "year": {
+            "type": "integer",
+            "example": 2026
+          }
+        },
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "EducationIndicator": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "example": "graduation"
+          },
+          "metricName": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "example": 2026
+          },
+          "value": {
+            "type": "number",
+            "example": 98.9
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "GraduationAnalyticsData": {
+        "type": "object",
+        "properties": {
+          "trends": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EducationIndicator"
+            }
+          },
+          "levelGraduationRates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "example": "SMA"
+                },
+                "rate": {
+                  "type": "number",
+                  "example": 98.2
+                },
+                "dropoutRate": {
+                  "type": "number",
+                  "example": 1.8
+                }
+              }
+            }
+          }
+        }
+      },
+      "PerformanceAnalyticsData": {
+        "type": "object",
+        "properties": {
+          "regionalScores": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "string"
+                },
+                "island": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number"
+                },
+                "accreditationA": {
+                  "type": "integer"
+                },
+                "accreditationB": {
+                  "type": "integer"
+                },
+                "accreditationC": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "radarCategories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "type": "string"
+                },
+                "max": {
+                  "type": "integer",
+                  "example": 100
+                }
+              }
+            }
+          },
+          "radarData": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "DistributionAnalyticsData": {
+        "type": "object",
+        "properties": {
+          "byIsland": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "island": {
+                  "type": "string",
+                  "example": "Jawa"
+                },
+                "schools": {
+                  "type": "integer"
+                },
+                "students": {
+                  "type": "integer"
+                },
+                "teachers": {
+                  "type": "integer"
+                },
+                "universities": {
+                  "type": "integer"
+                },
+                "studentTeacherRatio": {
+                  "type": "number"
+                }
+              }
+            }
+          }
         }
       },
       "Disparity3TData": {
@@ -3648,7 +4295,8 @@
         "properties": {
           "generated_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date",
+            "example": "2026-11-22"
           },
           "summary": {
             "type": "object",
@@ -3661,28 +4309,40 @@
                 "type": "integer",
                 "example": 132
               },
+              "totalNon3TRegencies": {
+                "type": "integer",
+                "example": 382
+              },
               "percentage3T": {
                 "type": "number",
                 "example": 25.7
+              },
+              "kmeansClusters": {
+                "type": "integer",
+                "example": 3
               }
-            }
+            },
+            "additionalProperties": true
           },
           "spm5Pillars": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": true
             }
           },
           "islandComparison": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": true
             }
           },
           "regencies": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": true
             }
           }
         }
@@ -3692,15 +4352,18 @@
         "properties": {
           "generated_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date",
+            "example": "2026-11-22"
           },
           "nationalBudgetSummary": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": true
           },
           "provinces": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": true
             }
           }
         }
@@ -3708,6 +4371,11 @@
       "ForecastingBaselineData": {
         "type": "object",
         "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-11-22"
+          },
           "baselineYear": {
             "type": "integer",
             "example": 2026
@@ -3717,16 +4385,19 @@
             "example": 2030
           },
           "nationalBaseline": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": true
           },
           "islandBaselines": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": true
             }
           },
           "defaultParameters": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": true
           }
         }
       },
@@ -3747,6 +4418,16 @@
           "category": {
             "type": "string"
           },
+          "status": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-11-22"
+          },
+          "author": {
+            "type": "string"
+          },
           "targetAgencies": {
             "type": "array",
             "items": {
@@ -3759,7 +4440,28 @@
           "keyEvidence": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "rootCauses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shortTermActions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "mediumTermActions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
             }
           }
         }
@@ -3808,6 +4510,19 @@
           "targetAudience": {
             "type": "string",
             "example": "Semua"
+          },
+          "color": {
+            "type": "string",
+            "nullable": true,
+            "example": "#153B66"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -3822,17 +4537,57 @@
             "type": "string",
             "example": "snp-2026-10-20"
           },
+          "snapshotDate": {
+            "type": "string",
+            "example": "2026-10-20"
+          },
           "period": {
             "type": "string",
             "example": "2026"
           },
+          "source": {
+            "type": "string",
+            "example": "EduAtlas Demo Dataset"
+          },
+          "isDemoData": {
+            "type": "boolean",
+            "example": true
+          },
           "summary": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "totalSchools": {
+                "type": "integer"
+              },
+              "totalStudents": {
+                "type": "integer"
+              },
+              "totalTeachers": {
+                "type": "integer"
+              },
+              "totalUniversities": {
+                "type": "integer"
+              },
+              "studentTeacherRatio": {
+                "type": "number"
+              },
+              "avgNationalScore": {
+                "type": "number"
+              }
+            }
           },
           "highlights": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
             }
           },
           "recommendations": {
@@ -3847,24 +4602,148 @@
         "type": "object",
         "properties": {
           "meta": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "snapshotId": {
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "isDemoData": {
+                "type": "boolean"
+              }
+            }
           },
           "regions": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "ID": {
+                  "type": "string"
+                },
+                "Provinsi": {
+                  "type": "string"
+                },
+                "Pulau": {
+                  "type": "string"
+                },
+                "Ibukota": {
+                  "type": "string"
+                },
+                "Total_Sekolah": {
+                  "type": "integer"
+                },
+                "Total_Siswa": {
+                  "type": "integer"
+                },
+                "Total_Guru": {
+                  "type": "integer"
+                },
+                "Total_Universitas": {
+                  "type": "integer"
+                },
+                "Skor_Mutu": {
+                  "type": "number"
+                },
+                "Akreditasi_A": {
+                  "type": "integer"
+                }
+              }
             }
           },
           "schools": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "ID": {
+                  "type": "string"
+                },
+                "Nama_Sekolah": {
+                  "type": "string"
+                },
+                "NPSN": {
+                  "type": "string"
+                },
+                "Jenjang": {
+                  "type": "string"
+                },
+                "Status": {
+                  "type": "string"
+                },
+                "Provinsi": {
+                  "type": "string"
+                },
+                "Kota": {
+                  "type": "string"
+                },
+                "Jumlah_Siswa": {
+                  "type": "integer"
+                },
+                "Jumlah_Guru": {
+                  "type": "integer"
+                },
+                "Akreditasi": {
+                  "type": "string"
+                },
+                "Skor_Fasilitas": {
+                  "type": "number"
+                }
+              }
             }
           },
           "universities": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "ID": {
+                  "type": "string"
+                },
+                "Nama_Kampus": {
+                  "type": "string"
+                },
+                "Kode": {
+                  "type": "string"
+                },
+                "Kategori": {
+                  "type": "string"
+                },
+                "Provinsi": {
+                  "type": "string"
+                },
+                "Kota": {
+                  "type": "string"
+                },
+                "Fakultas": {
+                  "type": "integer"
+                },
+                "Prodi": {
+                  "type": "integer"
+                },
+                "Jumlah_Mahasiswa": {
+                  "type": "integer"
+                },
+                "Jumlah_Dosen": {
+                  "type": "integer"
+                },
+                "Akreditasi": {
+                  "type": "string"
+                },
+                "Peringkat_Nasional": {
+                  "type": "integer",
+                  "nullable": true
+                }
+              }
             }
           }
         }
@@ -3900,7 +4779,7 @@
       "PageCatalogEntry": {
         "type": "object",
         "properties": {
-          "id": {
+          "page": {
             "type": "string",
             "example": "overview"
           },
@@ -3915,7 +4794,56 @@
           "cards": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "cardId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "endpoint": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                },
+                "expectedStatus": {
+                  "type": "integer",
+                  "enum": [
+                    200,
+                    501
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tables": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "filters": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "defaultLimit": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "coverage": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "unavailableReason": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
             }
           }
         }
@@ -3940,6 +4868,19 @@
             "example": "metric"
           },
           "result": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            ],
             "description": "Metric object or array of rows/series"
           }
         }
