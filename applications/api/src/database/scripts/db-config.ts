@@ -32,39 +32,78 @@ export interface ParsedDbConfig {
   connectionUrl?: string;
 }
 
-export function resolveDbConfig(overrideDatabase?: string): ParsedDbConfig {
-  const rawUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
-  let host = process.env.DB_HOST || 'localhost';
-  let port = parseInt(process.env.DB_PORT || '1000', 10);
-  let username = process.env.DB_USER || 'postgres';
-  let password = process.env.DB_PASS || 'admin';
-  let database = process.env.DB_NAME || 'eduatlas_db';
-  let ssl = process.env.DB_SSL === 'true';
+function isPlaceholderUrl(raw: string): boolean {
+  return /<[^>]+>|ep-xxx|your[_-]neon|user:password@host/i.test(raw);
+}
 
-  if (rawUrl && rawUrl.trim() !== '') {
-    try {
-      const parsed = new URL(rawUrl.trim());
-      host = parsed.hostname || host;
-      port = parsed.port ? parseInt(parsed.port, 10) : 5432;
-      username = decodeURIComponent(parsed.username || username);
-      password = decodeURIComponent(parsed.password || password);
-      const dbPath = parsed.pathname.replace(/^\//, '');
-      if (dbPath) database = decodeURIComponent(dbPath);
-      const sslMode = parsed.searchParams.get('sslmode');
-      if (sslMode && sslMode !== 'disable') {
-        ssl = true;
-      }
-    } catch {
-      // Fallback to discrete DB_* variables if URL is malformed
+export function parseValidPgUrl(raw?: string): { url: string; parsed: URL } | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed || isPlaceholderUrl(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (!/^postgres(ql)?:$/i.test(parsed.protocol) || !parsed.hostname) return null;
+    return { url: trimmed, parsed };
+  } catch {
+    return null;
+  }
+}
+
+export function pickValidPgUrl(...candidates: Array<string | undefined>): { url: string; parsed: URL } | null {
+  for (const candidate of candidates) {
+    const hit = parseValidPgUrl(candidate);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+export function resolveDbConfig(
+  overrideDatabase?: string,
+  envSource: Record<string, string | undefined> = process.env,
+): ParsedDbConfig {
+  const isTest = envSource.NODE_ENV === 'test';
+  const picked = isTest
+    ? pickValidPgUrl(envSource.TEST_DATABASE_URL, envSource.DIRECT_URL, envSource.DATABASE_URL)
+    : pickValidPgUrl(
+        envSource.NEON_DIRECT_URL,
+        envSource.NEON_DATABASE_URL,
+        envSource.DIRECT_URL,
+        envSource.DATABASE_URL,
+      );
+
+  let host = envSource.DB_HOST || 'localhost';
+  let port = parseInt(envSource.DB_PORT || '1000', 10);
+  let username = envSource.DB_USER || 'postgres';
+  let password = envSource.DB_PASS !== undefined ? (envSource.DB_PASS as string) : 'admin';
+  let database = envSource.DB_NAME || 'eduatlas_db';
+  let ssl = envSource.DB_SSL === 'true';
+  let activeUrl: string | undefined;
+
+  if (picked) {
+    const { url, parsed } = picked;
+    activeUrl = url;
+    host = parsed.hostname || host;
+    port = parsed.port ? parseInt(parsed.port, 10) : 5432;
+    username = decodeURIComponent(parsed.username || username);
+    password = decodeURIComponent(parsed.password || password);
+    const dbPath = parsed.pathname.replace(/^\//, '');
+    if (dbPath) database = decodeURIComponent(dbPath);
+    const sslMode = parsed.searchParams.get('sslmode');
+    if (sslMode && sslMode !== 'disable') {
+      ssl = true;
     }
   }
 
-  const isNeon = host.toLowerCase().endsWith('.neon.tech') || (rawUrl || '').toLowerCase().includes('.neon.tech');
-  if (isNeon) {
+  const isNeon =
+    host.toLowerCase().endsWith('.neon.tech') || (activeUrl || '').toLowerCase().includes('.neon.tech');
+  if (isNeon && envSource.DB_SSL !== 'false') {
     ssl = true;
   }
+  if (envSource.DB_SSL === 'false') {
+    ssl = false;
+  }
 
-  const skipDbCreate = process.env.SKIP_DB_CREATE === 'true' || isNeon;
+  const skipDbCreate = envSource.SKIP_DB_CREATE === 'true' || isNeon;
 
   return {
     host,
@@ -75,7 +114,7 @@ export function resolveDbConfig(overrideDatabase?: string): ParsedDbConfig {
     ssl,
     isNeon,
     skipDbCreate,
-    connectionUrl: rawUrl,
+    connectionUrl: activeUrl,
   };
 }
 
