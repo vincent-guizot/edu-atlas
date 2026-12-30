@@ -109,8 +109,7 @@ card yang sudah memenuhi kebutuhan data produk hanya karena sesuai kontrak 501.
 
 [Collection QA per page/card](postman/page-cards.postman_collection.json) menyediakan
 folder untuk setiap menu, pemeriksaan status dan identitas card, serta kasus negatif.
-Variabel `baseUrl` default `http://localhost:4000/api/v1`; untuk port host Docker
-di compose proyek ini gunakan `http://localhost:3530/api/v1`.
+Variabel `baseUrl` menggunakan `http://localhost:3530/api/v1` untuk dev lokal dan Docker.
 
 Collection tidak melakukan perubahan database. Card yang belum didukung memang
 memiliki assertion status 501. Ganti baseUrl sesuai environment yang ingin diperiksa.

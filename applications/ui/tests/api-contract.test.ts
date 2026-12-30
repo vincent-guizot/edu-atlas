@@ -11,8 +11,8 @@ import { ApiEnvelope } from '../src/types/api';
 
 describe('API client & 6-key response envelope helpers', () => {
   it('should have correct default base URL, headers, and timeout', () => {
-    expect(API_BASE_URL).toBe('http://localhost:4000/api/v1');
-    expect(apiClient.defaults.baseURL).toBe('http://localhost:4000/api/v1');
+    expect(API_BASE_URL).toBe('http://localhost:3530/api/v1');
+    expect(apiClient.defaults.baseURL).toBe('http://localhost:3530/api/v1');
     expect(apiClient.defaults.timeout).toBe(15000);
     expect(apiClient.defaults.headers['Content-Type']).toBe('application/json');
   });

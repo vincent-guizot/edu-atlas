@@ -20,7 +20,7 @@ async function bootstrap() {
   const logger = new Logger('EduAtlasBootstrap');
   const app = await NestFactory.create(AppModule);
 
-  const port = process.env.PORT || 4000;
+  const port = process.env.PORT || 3530;
   const apiPrefix = process.env.API_PREFIX || '/api/v1';
 
   // Global prefix

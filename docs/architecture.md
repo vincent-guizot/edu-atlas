@@ -14,7 +14,7 @@ EduAtlas is engineered as a decoupled Yarn Workspaces monorepo containing a Nest
 ```text
 EduAtlas/
 ├── applications/
-│   ├── api/                        # @eduatlas/api — NestJS 10 REST API (Port 4000)
+│   ├── api/                        # @eduatlas/api — NestJS 10 REST API (Port 3530)
 │   │   ├── data/                   # Curated snapshot JSON datasets
 │   │   ├── src/
 │   │   │   ├── common/
@@ -28,11 +28,11 @@ EduAtlas/
 │   │   │   ├── observability/      # /version, /public, /monitoring (ADMIN), /activities (ADMIN)
 │   │   │   ├── modules/            # Auth (JWT + RBAC) & 11 education domain modules
 │   │   │   ├── app.module.ts
-│   │   │   └── main.ts             # Bootstrap entrypoint (port 4000)
+│   │   │   └── main.ts             # Bootstrap entrypoint (port 3530)
 │   │   ├── tests/                  # PostgreSQL API E2E suite
 │   │   ├── tsconfig.build.json
 │   │   └── package.json
-│   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 SPA (Port 5173)
+│   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 SPA (Port 5030)
 │       ├── src/
 │       │   ├── app/                # AppProviders (QueryClientProvider)
 │       │   ├── routes/             # createBrowserRouter (17 routes)
@@ -46,7 +46,7 @@ EduAtlas/
 │       │   ├── helpers/            # Formatters & export helpers
 │       │   ├── constants/          # Offline fallback snapshots
 │       │   ├── index.css           # Imports tailwindcss & styles/tokens.css
-│       │   └── main.tsx            # Frontend bootstrap (port 5173)
+│       │   └── main.tsx            # Frontend bootstrap (port 5030)
 │       ├── tests/                  # Contract & router Vitest suites
 │       └── package.json
 ├── data/                           # Medallion Data Platform & Python pipelines

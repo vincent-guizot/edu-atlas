@@ -57,7 +57,7 @@ Through interactive charts, geospatial maps, multi-dimensional grids, academic c
 ```text
 EduAtlas/
 ├── applications/
-│   ├── api/                        # @eduatlas/api (NestJS 10, port 4000)
+│   ├── api/                        # @eduatlas/api (NestJS 10, port 3530)
 │   │   ├── data/                   # Curated snapshot JSON datasets
 │   │   ├── src/
 │   │   │   ├── common/             # 6-key contract, ResponseTransformInterceptor, RequestIdMiddleware, GlobalHttpExceptionFilter
@@ -66,10 +66,10 @@ EduAtlas/
 │   │   │   ├── health/             # Health check endpoint (/api/v1/health)
 │   │   │   ├── observability/      # /version, /public, /monitoring (ADMIN), /activities (ADMIN)
 │   │   │   ├── modules/            # Auth + 11 education domain modules
-│   │   │   └── main.ts             # Application entrypoint (port 4000)
+│   │   │   └── main.ts             # Application entrypoint (port 3530)
 │   │   ├── tests/                  # PostgreSQL API E2E suite
 │   │   └── package.json
-│   └── ui/                         # @eduatlas/ui (React 18 + Vite 6, port 5173)
+│   └── ui/                         # @eduatlas/ui (React 18 + Vite 6, port 5030)
 │       ├── public/                 # Static assets, GeoJSON/regencies_514.json, icons
 │       ├── src/
 │       │   ├── app/                # QueryClientProvider (AppProviders)
@@ -83,7 +83,7 @@ EduAtlas/
 │       │   ├── hooks/              # TanStack Query custom hooks
 │       │   ├── helpers/            # Formatters & export helpers
 │       │   ├── constants/          # Offline fallback snapshot constants
-│       │   └── main.tsx            # Application entrypoint (port 5173)
+│       │   └── main.tsx            # Application entrypoint (port 5030)
 │       ├── tests/                  # Contract & router Vitest suites
 │       └── package.json
 ├── docs/                           # Official technical documentation

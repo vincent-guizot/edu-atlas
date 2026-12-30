@@ -8,7 +8,7 @@ const envApiUrl = (import.meta as any).env?.VITE_API_URL;
 export const API_BASE_URL =
   envApiUrl && typeof envApiUrl === 'string' && envApiUrl.trim() !== ''
     ? envApiUrl.trim()
-    : 'http://localhost:4000/api/v1';
+    : 'http://localhost:3530/api/v1';
 
 export const isBackendConfigured = Boolean(envApiUrl && envApiUrl.trim() !== '');
 

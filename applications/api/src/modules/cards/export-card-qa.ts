@@ -32,7 +32,7 @@ const collection = {
     schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
     description: 'Generated from the runtime card catalog. Known unavailable cards intentionally assert HTTP 501. No database writes.',
   },
-  variable: [{ key: 'baseUrl', value: 'http://localhost:4000/api/v1', type: 'string' }],
+  variable: [{ key: 'baseUrl', value: 'http://localhost:3530/api/v1', type: 'string' }],
   item: [
     makeRequest('All pages and cards', '/pages', 200),
     ...folders,

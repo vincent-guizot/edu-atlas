@@ -18,7 +18,7 @@ openapi_spec = {
         }
     },
     "servers": [
-        {"url": "http://localhost:4000/api/v1", "description": "Local Development Server"}
+        {"url": "http://localhost:3530/api/v1", "description": "Local Development Server"}
     ],
     "tags": [
         {"name": "Snapshots", "description": "Historical education data snapshots & versioning"},

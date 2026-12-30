@@ -1,7 +1,7 @@
 # EduAtlas — REST API Contracts Specification
 
-**Base URL:** `http://localhost:4000/api/v1`  
-**Swagger UI:** `http://localhost:4000/api/docs`  
+**Base URL:** `http://localhost:3530/api/v1`
+**Swagger UI:** `http://localhost:3530/api/docs`
 **Swagger OpenAPI Spec:** [`docs/openapi.json`](openapi.json)  
 **Document Version:** 1.2.0  
 **Snapshot Version:** `snp-2026-11-22` (Curated Data Lake Sync)  
@@ -154,6 +154,6 @@ All public education analytics endpoints remain open without authentication. JWT
 
 ## 3. OpenAPI 3.0 & Swagger UI Specification
 
-* **Interactive Swagger UI:** `http://localhost:4000/api/docs` (supports `Authorize` with JWT Bearer token)
+* **Interactive Swagger UI:** `http://localhost:3530/api/docs` (supports `Authorize` with JWT Bearer token)
 * **OpenAPI 3.0 JSON Specification:** [`docs/openapi.json`](openapi.json)
 * **Postman Collection:** [`docs/postman/page-cards.postman_collection.json`](postman/page-cards.postman_collection.json)

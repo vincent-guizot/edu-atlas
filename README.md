@@ -7,7 +7,7 @@
 **Version:** 1.2.0  
 **Tagline:** Explore Education Through Data.  
 **Domain:** Indonesia Education Statistics & Analytics  
-**Swagger API Spec:** `http://localhost:4000/api/docs`, `http://localhost:4000/api/docs.json`, & [`docs/openapi.json`](docs/openapi.json)
+**Swagger API Spec:** `http://localhost:3530/api/docs`, `http://localhost:3530/api/docs.json`, & [`docs/openapi.json`](docs/openapi.json)
 
 EduAtlas adalah platform visualisasi data dan kecerdasan analitik pendidikan di Indonesia yang menyajikan snapshot data statistik sekolah, siswa, guru, universitas, mahasiswa, disparitas 3T, anggaran pendidikan, dan proyeksi kebijakan secara interaktif.
 
@@ -18,7 +18,7 @@ EduAtlas adalah platform visualisasi data dan kecerdasan analitik pendidikan di 
 ```text
 EduAtlas/
 ├── applications/
-│   ├── api/                        # @eduatlas/api — NestJS 10 + Sequelize-TS + PostgreSQL 17 (Port 4000)
+│   ├── api/                        # @eduatlas/api — NestJS 10 + Sequelize-TS + PostgreSQL 17 (Port 3530)
 │   │   ├── data/                   # Data Snapshots JSON (overview, schools, universities, expansion, dsb)
 │   │   ├── src/
 │   │   │   ├── common/             # 6-key contract, ResponseTransformInterceptor, RequestIdMiddleware, GlobalHttpExceptionFilter
@@ -33,7 +33,7 @@ EduAtlas/
 │   │   ├── .env.example            # Neon PG 17, JWT, & placeholder variabel AI
 │   │   ├── tsconfig.build.json     # Build NestJS bersih ke dist/main.js
 │   │   └── package.json
-│   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 + Tailwind CSS v4 + TanStack Query v5 (Port 5173)
+│   └── ui/                         # @eduatlas/ui — React 18 + Vite 6 + Tailwind CSS v4 + TanStack Query v5 (Port 5030)
 │       ├── public/                 # Aset brand & regencies_514.json
 │       ├── src/
 │       │   ├── app/                # AppProviders (QueryClientProvider)
@@ -73,7 +73,7 @@ EduAtlas/
 │   ├── page-card-qa.md             # Panduan QA endpoint per page & card
 │   ├── card-data-tables.md         # Spesifikasi 5 tabel kartu operasional
 │   └── openapi.json                # Spesifikasi OpenAPI 3.0 REST API
-├── docker-compose.yml              # PostgreSQL 17 + API + UI (Nginx)
+├── docker-compose.yml              # API + UI (Nginx)
 ├── package.json                    # Root Yarn Workspaces (`applications/*`)
 ├── .yarnrc                         # Konfigurasi registry Yarn
 └── yarn.lock                       # File lock Yarn
@@ -133,7 +133,7 @@ Semua akun default di-seed secara idempoten melalui `yarn db:seed` dengan passwo
 
 ### A. Prasyarat
 * Node.js v20+ atau v24+
-* PostgreSQL 17 lokal di **`localhost:1000`** (Docker mapping `1000:5432`, antar-container `db:5432`) atau **Neon PostgreSQL 17** via `DATABASE_URL` & `DIRECT_URL`
+* PostgreSQL 17 lokal di **`localhost:1000`** (akses dari Docker melalui `db:1000`) atau **Neon PostgreSQL 17** via `DATABASE_URL` & `DIRECT_URL`
 * Yarn v1.22+
 
 ### B. Konfigurasi Environment
@@ -156,8 +156,8 @@ yarn db:reset          # rebuild schema & re-seed bersih (non-production)
 ### D. Menjalankan Aplikasi (Development & Production)
 ```bash
 # Development (dari root monorepo)
-yarn dev:api           # http://localhost:4000/api/v1 (Swagger: http://localhost:4000/api/docs)
-yarn dev:ui            # http://localhost:5173
+yarn dev:api           # http://localhost:3530/api/v1 (Swagger: http://localhost:3530/api/docs)
+yarn dev:ui            # http://localhost:5030
 
 # Build & Typecheck
 yarn typecheck
