@@ -73,7 +73,7 @@ EduAtlas/
 │   ├── postman/                    # Postman collection & page/card endpoint matrix
 │   ├── openapi.json                # OpenAPI 3.0 REST API specification
 │   └── *.md                        # Technical specifications
-├── docker-compose.yml              # PostgreSQL 17 + API + UI containers
+├── docker-compose.yml              # API + UI containers
 ├── package.json                    # Root Yarn Workspaces (`applications/*`)
 ├── .yarnrc                         # Yarn registry & timeout configuration
 └── yarn.lock                       # Yarn lockfile
