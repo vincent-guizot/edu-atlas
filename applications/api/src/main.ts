@@ -1,15 +1,17 @@
 import { NestFactory } from '@nestjs/core';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppModule } from './app.module';
+import { resolveDatabase } from './resolve-database';
 import { ResponseTransformInterceptor } from './common/response.interceptor';
 import { GlobalHttpExceptionFilter } from './common/filters/http-exception.filter';
 import { enrichOpenApiDocument } from './common/swagger/openapi-enricher';
-import { createDatabase } from './database/scripts/create-database';
 import { APP_META } from './constants';
 
 async function bootstrap() {
+  await resolveDatabase();
+  const { AppModule } = await import('./app.module');
   try {
+    const { createDatabase } = await import('./database/scripts/create-database');
     await createDatabase();
   } catch (err: any) {
     Logger.warn(`Auto-create database check: ${err.message}`, 'DatabaseBootstrap');
