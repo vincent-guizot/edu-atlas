@@ -156,7 +156,7 @@ apiClient.interceptors.response.use(
 
     if (!error.response || error.code === 'ECONNABORTED' || error.message.includes('Network Error')) {
       console.warn(
-        `[EduAtlas Flow] Backend is offline or unreachable at ${API_BASE_URL}. Falling back to snapshot constants data.`,
+        `[EduAtlas Flow] Backend is offline or unreachable at ${API_BASE_URL}.`,
       );
       return Promise.reject(
         new ApiError({

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { useSnapshot } from "../../hooks/useDashboard";
 import { Globe, Calendar, Layers, ChevronDown } from "lucide-react";
 
 interface PageHeaderProps {
@@ -24,18 +25,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   onLevelChange,
   children,
 }) => {
-  const [internalScope, setInternalScope] = useState(scope);
-  const [internalLevel, setInternalLevel] = useState(level);
-
-  const handleScopeChange = (newScope: string) => {
-    setInternalScope(newScope);
-    onScopeChange?.(newScope);
-  };
-
-  const handleLevelChange = (newLevel: string) => {
-    setInternalLevel(newLevel);
-    onLevelChange?.(newLevel);
-  };
+  const { data: snapshot } = useSnapshot();
 
   return (
     <div className="space-y-3.5 mb-2">
@@ -69,14 +59,14 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#16835D] animate-pulse shrink-0" />
           <span className="text-[#172B4D]">
-            <strong className="text-[#153B66]">Snapshot:</strong> 20 Okt 2026,
-            10:24 WIB <span className="text-[#DCE5EF] mx-1">|</span> Periode:{" "}
-            {period} <span className="text-[#DCE5EF] mx-1">|</span> Sumber:
-            EduAtlas Demo Dataset
+            <strong className="text-[#153B66]">Snapshot:</strong>{' '}
+            {snapshot ? new Date(snapshot.snapshotDate).toLocaleDateString('id-ID', { dateStyle: 'medium' }) : '–'}
+            <span className="text-[#DCE5EF] mx-1">|</span> Periode: {snapshot?.period ?? period}
+            <span className="text-[#DCE5EF] mx-1">|</span> Sumber: {snapshot?.source ?? '–'}
           </span>
         </div>
         <span className="bg-[#D1FAE5] text-[#065F46] font-bold text-[11px] px-2.5 py-0.5 rounded-md">
-          Demo Data
+          {snapshot?.isDemoData ? "Demo Data" : snapshot ? "Data EduAtlas" : "Metadata belum tersedia"}
         </span>
       </div>
 

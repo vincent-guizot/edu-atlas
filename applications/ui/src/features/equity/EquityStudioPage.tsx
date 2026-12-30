@@ -36,36 +36,26 @@ import {
   CartesianGrid,
 } from 'recharts';
 import {
-  DISPARITY_3T_SNAPSHOT,
-  RegencyItem,
 } from '../../constants/expansion.constants';
-import { expansionService } from '../../services/expansion.service';
 
 const KMEANS_COLORS = ['#25A9A1', '#3B82F6', '#EF4444'];
 
-export const EquityStudioPage: React.FC = () => {
+import { withData } from '../../hooks/useDashboard';
+import { expansionService } from '../../services/expansion.service';
+
+const load = expansionService.getDisparity3t;
+export const EquityStudioPage = withData('equity', load, ({ data: snapshot }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'regencies' | 'affirmation'>('overview');
-  const [allRegencies, setAllRegencies] = useState<RegencyItem[]>(DISPARITY_3T_SNAPSHOT.regencies);
+  const allRegencies = snapshot.regencies;
   const [searchQuery, setSearchQuery] = useState('');
   const [filter3TOnly, setFilter3TOnly] = useState(false);
   const [selectedIsland, setSelectedIsland] = useState('Semua');
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 12;
 
-  // Load all 514 regencies from json asset
-  useEffect(() => {
-    let isMounted = true;
-    expansionService.getAll514Regencies().then((data) => {
-      if (isMounted && data && data.length > 0) {
-        setAllRegencies(data);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const summary = DISPARITY_3T_SNAPSHOT.summary;
+  const summary = snapshot.summary;
+  const gaps = [...snapshot.spm5Pillars].sort((a, b) => b.gap - a.gap);
+  const priority = Object.entries(summary.kmeansClusters).find(([key]) => key.startsWith('Tier 3'));
 
   // K-Means Pie Chart Data
   const kmeansPieData = useMemo(() => {
@@ -77,13 +67,13 @@ export const EquityStudioPage: React.FC = () => {
 
   // Radar SPM Comparison Data
   const spmRadarData = useMemo(() => {
-    return DISPARITY_3T_SNAPSHOT.spm5Pillars.map((p) => ({
+    return snapshot.spm5Pillars.map((p) => ({
       pillar: p.pillar,
       'Wilayah Non-3T': p.scoreNon3T,
       'Wilayah 3T': p.score3T,
       'Standar Minimal': p.standardMin,
     }));
-  }, []);
+  }, [snapshot]);
 
   // Filtered 514 Regencies List
   const filteredRegencies = useMemo(() => {
@@ -164,11 +154,11 @@ export const EquityStudioPage: React.FC = () => {
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-extrabold text-[#153B66] tracking-tight">50,6%</span>
+            <span className="text-2xl font-extrabold text-[#153B66] tracking-tight">{gaps[0]?.gap.toLocaleString('id-ID')}%</span>
             <span className="text-xs font-bold text-rose-600">Selisih Gap</span>
           </div>
           <p className="text-[11px] text-[#526579] mt-1">
-            Pilar Akses Listrik & Jaringan Internet
+            {gaps[0]?.pillar}
           </p>
         </div>
 
@@ -182,7 +172,7 @@ export const EquityStudioPage: React.FC = () => {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-extrabold text-[#153B66] tracking-tight">Tier 3</span>
-            <span className="text-xs text-[#526579]">87 Sekolah Sampel</span>
+            <span className="text-xs text-[#526579]">{priority?.[1]} sekolah</span>
           </div>
           <p className="text-[11px] text-[#526579] mt-1">
             Penerima BOS Afirmasi & DAK Fisik 2026
@@ -271,7 +261,7 @@ export const EquityStudioPage: React.FC = () => {
             <div className="p-3 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] text-[11px] text-[#526579] space-y-1">
               <strong className="text-[#153B66]">Temuan Utama SPM:</strong>
               <p>
-                Kesenjangan terbesar terdapat pada akses infrastruktur digital/listrik (gap 50,6%) dan sanitasi layak (gap 49,4%), yang berdampak langsung pada terhambatnya asesmen nasional berbasis komputer (ANBK) di daerah 3T.
+                Kesenjangan terbesar terdapat pada {gaps[0]?.pillar} ({gaps[0]?.gap}%) dan {gaps[1]?.pillar} ({gaps[1]?.gap}%).
               </p>
             </div>
           </div>
@@ -333,7 +323,7 @@ export const EquityStudioPage: React.FC = () => {
                 Proporsi Wilayah 3T per Gugus Pulau
               </h4>
               <div className="space-y-2">
-                {DISPARITY_3T_SNAPSHOT.islandComparison.map((i) => (
+                {snapshot.islandComparison.map((i) => (
                   <div key={i.island} className="space-y-1">
                     <div className="flex justify-between text-[11px]">
                       <span className="font-medium text-[#172B4D]">{i.island}</span>
@@ -510,7 +500,7 @@ export const EquityStudioPage: React.FC = () => {
                 <h4 className="text-xs font-extrabold text-emerald-900">1. BOS Afirmasi Prioritas 1</h4>
               </div>
               <p className="text-xs text-emerald-950 leading-relaxed">
-                Ditujukan untuk 74 daerah 3T dengan skor fasilitas di bawah 55. Memberikan tambahan unit cost Rp 1,8 Juta per murid untuk pengadaan buku cetak dan genset/panel surya.
+                Ada {allRegencies.filter(row => row.is3T && row.facilityScore < 55).length} daerah 3T dengan skor fasilitas di bawah 55. Memberikan tambahan unit cost Rp 1,8 Juta per murid untuk pengadaan buku cetak dan genset/panel surya.
               </p>
             </div>
 
@@ -520,7 +510,7 @@ export const EquityStudioPage: React.FC = () => {
                 <h4 className="text-xs font-extrabold text-blue-900">2. BOS Kinerja Kemajuan Terbaik</h4>
               </div>
               <p className="text-xs text-blue-950 leading-relaxed">
-                Diberikan kepada 114 sekolah di Tier 2 yang berhasil meningkatkan skor literasi/numerasi Rapor Pendidikan lebih dari 15% dibanding tahun sebelumnya.
+                Jumlah sekolah di Tier 2 mencapai {Object.entries(summary.kmeansClusters).find(([key]) => key.startsWith("Tier 2"))?.[1]}.
               </p>
             </div>
 
@@ -530,7 +520,7 @@ export const EquityStudioPage: React.FC = () => {
                 <h4 className="text-xs font-extrabold text-amber-900">3. DAK Fisik Tematik Vokasi & 3T</h4>
               </div>
               <p className="text-xs text-amber-950 leading-relaxed">
-                Prioritas revitalisasi 1.200 laboratorium komputer satelit di Papua, Maluku, dan NTT yang terkoneksi langsung dengan satelit SATRIA-1.
+                Jumlah laboratorium yang masuk program revitalisasi belum tersedia.
               </p>
             </div>
           </div>
@@ -538,4 +528,4 @@ export const EquityStudioPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

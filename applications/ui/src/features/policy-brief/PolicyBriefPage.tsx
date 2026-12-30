@@ -19,16 +19,20 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import jsPDF from 'jspdf';
-import { POLICY_BRIEFS_SNAPSHOT, PolicyBriefItem } from '../../constants/expansion.constants';
+import { PolicyBriefItem } from '../../constants/expansion.constants';
 
-export const PolicyBriefPage: React.FC = () => {
-  const [selectedBriefId, setSelectedBriefId] = useState<string>(POLICY_BRIEFS_SNAPSHOT[0].id);
+import { withData } from '../../hooks/useDashboard';
+import { expansionService } from '../../services/expansion.service';
+
+const load = expansionService.getPolicyBriefs;
+export const PolicyBriefPage = withData('policy-brief', load, ({ data: snapshot }) => {
+  const [selectedBriefId, setSelectedBriefId] = useState<string>(snapshot[0].id);
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('preview');
 
   // Selected policy brief base
   const selectedBase = useMemo(() => {
-    return POLICY_BRIEFS_SNAPSHOT.find((b) => b.id === selectedBriefId) || POLICY_BRIEFS_SNAPSHOT[0];
-  }, [selectedBriefId]);
+    return snapshot.find((b) => b.id === selectedBriefId) || snapshot[0];
+  }, [selectedBriefId, snapshot]);
 
   // Editable fields state
   const [customTitle, setCustomTitle] = useState<string>(selectedBase.title);
@@ -214,7 +218,7 @@ export const PolicyBriefPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          {POLICY_BRIEFS_SNAPSHOT.map((brief) => {
+          {snapshot.map((brief) => {
             const isSelected = brief.id === selectedBriefId;
             return (
               <button
@@ -550,4 +554,4 @@ export const PolicyBriefPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

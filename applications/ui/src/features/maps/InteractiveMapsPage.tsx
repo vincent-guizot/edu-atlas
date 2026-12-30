@@ -14,12 +14,8 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 import { formatNumber } from '../../lib/formatters';
-import {
-  MAP_INSTITUTIONS_DATA,
-  MapInstitution,
-  SEBARAN_PROVINSI_DATA,
-  SEBARAN_PULAU_DATA,
-} from '../../constants/maps.constants';
+import type { MapInstitution } from '../../constants/maps.constants';
+import { getDirectory, withData, institutions, distribution, schoolLevels, islandStats } from '../../hooks/useDashboard';
 
 // Custom Marker Creator
 const createMarkerIcon = (color: string, label: string) => {
@@ -59,7 +55,22 @@ const icons: Record<string, L.DivIcon> = {
   Lainnya: createMarkerIcon('#64748B', 'Lain'),
 };
 
-export const InteractiveMapsPage: React.FC = () => {
+export const InteractiveMapsPage = withData('directory', getDirectory, ({ data }) => {
+  const MAP_INSTITUTIONS_DATA = useMemo(() => institutions(data)
+    .filter(row => row.latitude != null && row.longitude != null)
+    .map((row, index): MapInstitution => ({
+      id: index + 1, name: row.name, type: row.level, status: row.status, students: row.studentCount,
+      teachers: row.teachers, accreditation: row.accreditation as MapInstitution['accreditation'],
+      lat: Number(row.latitude), lng: Number(row.longitude), city: row.city, prov: row.regionName,
+      distance: '–', address: row.city,
+    })), [data]);
+  const levels = schoolLevels(data.schools);
+  const provinces = distribution(data.regions.map(row => ({ name: row.name, value: row.totalSchools })))
+    .sort((a, b) => b.value - a.value);
+  const islands = Object.values(islandStats(data.regions, data.schools));
+  const byIsland = distribution([...new Map(islands.map(row => [row.name, row])).values()]
+    .map(row => ({ name: "Pulau " + row.name, value: row.totalSchools })));
+
   const { period, setPeriod } = useOutletContext<{ period: string; setPeriod: (p: string) => void }>();
   const [activeTab, setActiveTab] = useState<string>('Semua');
   const [mapType, setMapType] = useState<'peta' | 'satelit'>('peta');
@@ -103,7 +114,7 @@ export const InteractiveMapsPage: React.FC = () => {
 
       return categoryMatch && searchMatch;
     });
-  }, [activeTab, searchQuery]);
+  }, [activeTab, searchQuery, MAP_INSTITUTIONS_DATA]);
 
   // Handle Tab Switch with page reset
   const handleTabChange = (cat: string) => {
@@ -131,7 +142,8 @@ export const InteractiveMapsPage: React.FC = () => {
   const startIndex = (currentPage - 1) * pageSize;
   const paginatedInstitutions = filteredInstitutions.slice(startIndex, startIndex + pageSize);
 
-  const activeSebaranData = sebaranScope === 'provinsi' ? SEBARAN_PROVINSI_DATA : SEBARAN_PULAU_DATA;
+  const activeSebaranData = (sebaranScope === 'provinsi' ? provinces : byIsland)
+    .map(item => ({ ...item, percentage: item.percent }));
 
   return (
     <div className="space-y-6">
@@ -153,17 +165,12 @@ export const InteractiveMapsPage: React.FC = () => {
               Ringkasan Sebaran Institusi
             </h4>
             <p className="text-xs text-[#526579] mt-0.5">
-              Total institusi terdata menurut jenjang pendidikan
+              Sekolah dalam direktori menurut jenjang pendidikan
             </p>
           </div>
           <div className="space-y-2 text-xs">
-            {[
-              { label: 'Sekolah Dasar (SD)', count: '69.482', percent: '45,2%', color: '#1D4ED8', w: '75%' },
-              { label: 'SMP', count: '46.215', percent: '28,4%', color: '#00A896', w: '55%' },
-              { label: 'SMA', count: '31.420', percent: '20,4%', color: '#F59E0B', w: '40%' },
-              { label: 'SMK', count: '9.154', percent: '6,3%', color: '#9333EA', w: '20%' },
-              { label: 'Universitas & Lainnya', count: '4.521', percent: '2,9%', color: '#EF4444', w: '12%' },
-            ].map((item, idx) => (
+            {levels.map(row => ({ label: row.name, count: formatNumber(row.value), percent: row.percent,
+              color: row.color, w: row.percent.replace(',', '.') })).map((item, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex justify-between text-[11px]">
                   <span className="font-medium text-[#526579]">{item.label}</span>
@@ -281,13 +288,9 @@ export const InteractiveMapsPage: React.FC = () => {
             </p>
           </div>
           <div className="space-y-2 text-[11px]">
-            {[
-              { rank: 1, name: 'Jawa Barat', count: '18.254', percent: '14,5%', w: '85%' },
-              { rank: 2, name: 'Jawa Timur', count: '15.892', percent: '12,6%', w: '70%' },
-              { rank: 3, name: 'Jawa Tengah', count: '12.840', percent: '10,2%', w: '55%' },
-              { rank: 4, name: 'DKI Jakarta', count: '8.412', percent: '6,7%', w: '35%' },
-              { rank: 5, name: 'Sumatera Utara', count: '7.621', percent: '6,0%', w: '30%' },
-            ].map((p) => (
+            {provinces.slice(0, 5).map((row, i) => ({
+              ...row, rank: i + 1, count: formatNumber(row.value), w: `${100 * row.value / provinces[0].value}%`,
+            })).map((p) => (
               <div key={p.rank} className="flex items-center justify-between gap-2">
                 <span className="text-[#526579] w-4 font-semibold">{p.rank}</span>
                 <span className="font-semibold text-[#172B4D] truncate w-24">{p.name}</span>
@@ -647,4 +650,4 @@ export const InteractiveMapsPage: React.FC = () => {
       </div>
     </div>
   );
-};
+});

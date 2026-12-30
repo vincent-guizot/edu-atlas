@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { PageHeader } from '../../components/common/PageHeader';
 import { IndonesiaMap, IslandKey } from '../../components/common/IndonesiaMap';
-import regionalStatsData from '../../constants/regionalStats.json';
 import {
   Search,
   Filter,
@@ -27,28 +26,26 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 
-interface IslandRegionalStat {
-  name: string;
-  totalSchools: number;
-  sd: number;
-  smp: number;
-  sma: number;
-  smk: number;
-  students: string;
-  teachers: string;
-  universities: number;
-}
+import { getDirectory, withData, islandStats, islandColors, totals, institutions } from '../../hooks/useDashboard';
+import { latLng } from 'leaflet';
 
-const REGIONAL_STATS: Record<string, IslandRegionalStat> = regionalStatsData;
-
-export const AdvancedMapsPage: React.FC = () => {
+export const AdvancedMapsPage = withData('directory', getDirectory, ({ data }) => {
+  const counts = totals(data.regions);
+  const stats = islandStats(data.regions, data.schools);
+  const top = [...data.regions].sort((a, b) => b.totalSchools - a.totalSchools).slice(0, 5);
+  const points = institutions(data).filter(row => row.latitude != null && row.longitude != null);
   const { period, setPeriod } = useOutletContext<{ period: string; setPeriod: (p: string) => void }>();
   const [activeCategory, setActiveCategory] = useState<string>('Choropleth');
   const [selectedMetric, setSelectedMetric] = useState<string>('sekolah');
   const [selectedIsland, setSelectedIsland] = useState<IslandKey | null>(null);
-  const [radiusCenter, setRadiusCenter] = useState<string>('Kota Bandung');
+  const [radiusCenter, setRadiusCenter] = useState<string>(data.regions[0]?.id ?? '');
   const [radiusKm, setRadiusKm] = useState<string>('25 km');
   const [searchMapQuery, setSearchMapQuery] = useState<string>('');
+  const query = searchMapQuery.trim().toLowerCase();
+  const match = data.regions.find(row => row.name.toLowerCase().includes(query));
+  const found = Object.entries(stats).find(([, row]) =>
+    row.name.toLowerCase().includes(query) || row.name === match?.island);
+  const [zoom, setZoom] = useState(1);
 
   const categories = [
     'Choropleth',
@@ -61,14 +58,18 @@ export const AdvancedMapsPage: React.FC = () => {
     'Other',
   ];
 
-  // Comparison Bar Chart
-  const comparisonData = [
-    { province: 'Jawa Barat', SD: 8.4, SMP: 4.8, SMA: 3.6, SMK: 1.3 },
-    { province: 'Jawa Timur', SD: 7.2, SMP: 4.1, SMA: 2.9, SMK: 1.4 },
-    { province: 'Jawa Tengah', SD: 5.8, SMP: 3.4, SMA: 2.4, SMK: 1.1 },
-    { province: 'DKI Jakarta', SD: 3.2, SMP: 2.1, SMA: 1.8, SMK: 0.9 },
-    { province: 'Sumatera Utara', SD: 3.6, SMP: 1.9, SMA: 1.4, SMK: 0.7 },
-  ];
+  const comparisonData = top.map(row => {
+    const schools = data.schools.filter(school => school.regionId === row.id);
+    return { province: row.name, ...Object.fromEntries(['SD', 'SMP', 'SMA', 'SMK'].map(level => [
+      level, schools.filter(school => school.educationLevel === level).reduce((sum, s) => sum + s.studentCount, 0),
+    ])) };
+  });
+  const center = data.regions.find(row => row.id === radiusCenter);
+  const nearby = center ? points.filter(row => latLng(center.latitude, center.longitude)
+    .distanceTo(latLng(row.latitude, row.longitude)) <= parseInt(radiusKm, 10) * 1000) : [];
+  const density = data.regions.filter(row => row.island === 'Jawa').map(row => ({
+    name: row.name, count: data.schools.filter(school => school.regionId === row.id).length,
+  }));
 
   // Metric options with labels
   const metricOptions = [
@@ -76,89 +77,23 @@ export const AdvancedMapsPage: React.FC = () => {
     { id: 'siswa', label: 'Jumlah Siswa' },
     { id: 'guru', label: 'Jumlah Guru' },
     { id: 'univ', label: 'Jumlah Universitas' },
-    { id: 'rasio', label: 'Rasio Guru : Siswa' },
+    { id: 'rasio', label: 'Rasio Siswa per Guru' },
   ];
 
-  // Metric-dependent fills for IndonesiaMap
-  const getFillsByMetric = (): Partial<Record<IslandKey, string>> => {
+  const getFillsByMetric = () => islandColors(stats, row => {
     switch (selectedMetric) {
-      case 'siswa':
-        return {
-          jawa: '#153B66',
-          sumatera: '#25A9A1',
-          sulawesi: '#0284C7',
-          kalimantan: '#0284C7',
-          papua: '#8ED8E4',
-          bali: '#38BDF8',
-          ntb: '#BAE6FD',
-          ntt: '#BAE6FD',
-          maluku: '#BAE6FD',
-          malukuUtara: '#BAE6FD',
-          bangka: '#BAE6FD',
-        };
-      case 'guru':
-        return {
-          jawa: '#153B66',
-          sumatera: '#25A9A1',
-          sulawesi: '#0284C7',
-          kalimantan: '#0284C7',
-          papua: '#8ED8E4',
-          bali: '#38BDF8',
-          ntb: '#BAE6FD',
-          ntt: '#BAE6FD',
-          maluku: '#BAE6FD',
-          malukuUtara: '#BAE6FD',
-          bangka: '#BAE6FD',
-        };
-      case 'univ':
-        return {
-          jawa: '#153B66',
-          sumatera: '#25A9A1',
-          sulawesi: '#0284C7',
-          kalimantan: '#0284C7',
-          papua: '#8ED8E4',
-          bali: '#38BDF8',
-          ntb: '#BAE6FD',
-          ntt: '#BAE6FD',
-          maluku: '#BAE6FD',
-          malukuUtara: '#BAE6FD',
-          bangka: '#BAE6FD',
-        };
-      case 'rasio':
-        return {
-          jawa: '#153B66',
-          sumatera: '#25A9A1',
-          sulawesi: '#0284C7',
-          kalimantan: '#0284C7',
-          papua: '#38BDF8',
-          bali: '#8ED8E4',
-          ntb: '#BAE6FD',
-          ntt: '#BAE6FD',
-          maluku: '#BAE6FD',
-          malukuUtara: '#BAE6FD',
-          bangka: '#BAE6FD',
-        };
-      case 'sekolah':
-      default:
-        return {
-          jawa: '#153B66',
-          sumatera: '#25A9A1',
-          sulawesi: '#0284C7',
-          kalimantan: '#0284C7',
-          papua: '#38BDF8',
-          bali: '#8ED8E4',
-          ntb: '#BAE6FD',
-          ntt: '#BAE6FD',
-          maluku: '#BAE6FD',
-          malukuUtara: '#BAE6FD',
-          bangka: '#BAE6FD',
-        };
+      case 'siswa': return row.students;
+      case 'guru': return row.teachers;
+      case 'univ': return row.universities;
+      case 'rasio': return row.teachers ? row.students / row.teachers : 0;
+      default: return row.totalSchools;
     }
-  };
-
-  const selectedStats = selectedIsland ? REGIONAL_STATS[selectedIsland] : null;
+  });
+  const focusedIsland = query && !selectedIsland ? found?.[0] as IslandKey | undefined : selectedIsland;
+  const selectedStats = focusedIsland ? stats[focusedIsland] : null;
 
   const handleIslandSelect = (island: IslandKey) => {
+    setSearchMapQuery("");
     setSelectedIsland((prev) => (prev === island ? null : island));
   };
 
@@ -191,8 +126,7 @@ export const AdvancedMapsPage: React.FC = () => {
                 <School className="w-4 h-4" />
               </div>
               <p className="text-[10px] text-[#526579]">Total Sekolah</p>
-              <h5 className="text-base font-extrabold text-[#153B66]">125.482</h5>
-              <p className="text-[9px] text-[#16835D] font-bold">↑ 2,8% YoY</p>
+              <h5 className="text-base font-extrabold text-[#153B66]">{counts.schools.toLocaleString('id-ID')}</h5>
             </div>
 
             <div className="p-3 rounded-xl border border-[#DCE5EF] bg-[#F8FAFC]">
@@ -200,8 +134,7 @@ export const AdvancedMapsPage: React.FC = () => {
                 <Users className="w-4 h-4" />
               </div>
               <p className="text-[10px] text-[#526579]">Total Siswa</p>
-              <h5 className="text-base font-extrabold text-[#153B66]">42.560.321</h5>
-              <p className="text-[9px] text-[#16835D] font-bold">↑ 3,1% YoY</p>
+              <h5 className="text-base font-extrabold text-[#153B66]">{counts.students.toLocaleString('id-ID')}</h5>
             </div>
 
             <div className="p-3 rounded-xl border border-[#DCE5EF] bg-[#F8FAFC]">
@@ -209,8 +142,7 @@ export const AdvancedMapsPage: React.FC = () => {
                 <UserCheck className="w-4 h-4" />
               </div>
               <p className="text-[10px] text-[#526579]">Total Guru</p>
-              <h5 className="text-base font-extrabold text-[#153B66]">2.843.921</h5>
-              <p className="text-[9px] text-[#16835D] font-bold">↑ 1,9% YoY</p>
+              <h5 className="text-base font-extrabold text-[#153B66]">{counts.teachers.toLocaleString('id-ID')}</h5>
             </div>
 
             <div className="p-3 rounded-xl border border-[#DCE5EF] bg-[#F8FAFC]">
@@ -218,8 +150,7 @@ export const AdvancedMapsPage: React.FC = () => {
                 <GraduationCap className="w-4 h-4" />
               </div>
               <p className="text-[10px] text-[#526579]">Total Universitas</p>
-              <h5 className="text-base font-extrabold text-[#153B66]">3.216</h5>
-              <p className="text-[9px] text-[#16835D] font-bold">↑ 4,5% YoY</p>
+              <h5 className="text-base font-extrabold text-[#153B66]">{counts.universities.toLocaleString('id-ID')}</h5>
             </div>
           </div>
         </div>
@@ -240,13 +171,8 @@ export const AdvancedMapsPage: React.FC = () => {
             </span>
           </div>
           <div className="space-y-2 text-xs">
-            {[
-              { rank: 1, name: 'Jawa Barat', val: '18.254', w: '90%' },
-              { rank: 2, name: 'Jawa Timur', val: '15.892', w: '78%' },
-              { rank: 3, name: 'Jawa Tengah', val: '12.840', w: '62%' },
-              { rank: 4, name: 'DKI Jakarta', val: '8.412', w: '42%' },
-              { rank: 5, name: 'Sumatera Utara', val: '7.621', w: '35%' },
-            ].map((p) => (
+            {top.map((row, i) => ({ name: row.name, rank: i + 1, val: row.totalSchools.toLocaleString('id-ID'),
+              w: `${100 * row.totalSchools / Math.max(1, top[0].totalSchools)}%` })).map((p) => (
               <div key={p.rank} className="flex items-center justify-between gap-2">
                 <span className="w-3 text-[#526579] font-semibold">{p.rank}</span>
                 <span className="w-28 font-semibold text-[#172B4D] truncate">{p.name}</span>
@@ -288,7 +214,7 @@ export const AdvancedMapsPage: React.FC = () => {
             <input
               type="text"
               value={searchMapQuery}
-              onChange={(e) => setSearchMapQuery(e.target.value)}
+              onChange={e => { setSearchMapQuery(e.target.value); setSelectedIsland(null); }}
               placeholder="Cari pulau atau wilayah (Jawa, Sumatera, Papua...)"
               className="bg-transparent border-none outline-none text-[#172B4D] w-full placeholder:text-[#94A3B8]"
             />
@@ -330,6 +256,7 @@ export const AdvancedMapsPage: React.FC = () => {
             <button
               type="button"
               aria-label="Perbesar"
+              onClick={() => setZoom(value => Math.min(2, value + 0.25))}
               className="p-2 hover:bg-[#F8FAFC] text-[#526579] border-b border-[#DCE5EF] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -337,6 +264,7 @@ export const AdvancedMapsPage: React.FC = () => {
             <button
               type="button"
               aria-label="Perkecil"
+              onClick={() => setZoom(value => Math.max(1, value - 0.25))}
               className="p-2 hover:bg-[#F8FAFC] text-[#526579] border-b border-[#DCE5EF] cursor-pointer"
             >
               <Minus className="w-3.5 h-3.5" />
@@ -344,7 +272,7 @@ export const AdvancedMapsPage: React.FC = () => {
             <button
               type="button"
               aria-label="Reset Pusat"
-              onClick={() => setSelectedIsland(null)}
+              onClick={() => { setSelectedIsland(null); setSearchMapQuery(""); setZoom(1); }}
               className="p-2 hover:bg-[#F8FAFC] text-[#526579] border-b border-[#DCE5EF] cursor-pointer"
             >
               <Crosshair className="w-3.5 h-3.5" />
@@ -359,16 +287,18 @@ export const AdvancedMapsPage: React.FC = () => {
           </div>
 
           {/* Interactive Indonesia Map SVG */}
-          <IndonesiaMap
-            className="w-full h-full max-h-[460px] object-contain select-none"
-            fills={getFillsByMetric()}
-            interactive={true}
-            selectedIsland={selectedIsland}
-            onIslandClick={handleIslandSelect}
-          />
+          <div className="w-full h-full" style={{ transform: `scale(${zoom})` }}>
+            <IndonesiaMap
+              className="w-full h-full max-h-[460px] object-contain select-none"
+              fills={getFillsByMetric()}
+              interactive={true}
+              selectedIsland={focusedIsland ?? null}
+              onIslandClick={handleIslandSelect}
+            />
+          </div>
 
           {/* Single Detail Popup Card in Top-Right (No Double Popup) */}
-          {selectedIsland && selectedStats ? (
+          {selectedStats ? (
             <div
               data-testid="island-detail-card"
               className="absolute top-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-[#DCE5EF] p-4 text-xs w-72 sm:w-80 z-20 animate-in fade-in zoom-in-95"
@@ -388,7 +318,7 @@ export const AdvancedMapsPage: React.FC = () => {
                 <button
                   type="button"
                   aria-label="Tutup Detail"
-                  onClick={() => setSelectedIsland(null)}
+                  onClick={() => { setSelectedIsland(null); setSearchMapQuery(""); setZoom(1); }}
                   className="text-[#94A3B8] hover:text-[#172B4D] p-1.5 rounded-lg hover:bg-[#F1F5F9] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -402,9 +332,9 @@ export const AdvancedMapsPage: React.FC = () => {
                     {selectedStats.totalSchools.toLocaleString('id-ID')}
                   </span>
                   <span>Total Siswa:</span>
-                  <span className="font-bold text-[#172B4D] text-right">{selectedStats.students}</span>
+                  <span className="font-bold text-[#172B4D] text-right">{selectedStats.students.toLocaleString('id-ID')}</span>
                   <span>Total Guru:</span>
-                  <span className="font-bold text-[#172B4D] text-right">{selectedStats.teachers}</span>
+                  <span className="font-bold text-[#172B4D] text-right">{selectedStats.teachers.toLocaleString('id-ID')}</span>
                   <span>Perguruan Tinggi:</span>
                   <span className="font-bold text-[#172B4D] text-right">{selectedStats.universities} unit</span>
                   <span>Metrik Terpilih:</span>
@@ -451,19 +381,7 @@ export const AdvancedMapsPage: React.FC = () => {
               Tingkat Kepadatan: {metricOptions.find((m) => m.id === selectedMetric)?.label}
             </p>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-2 rounded-xs bg-[#153B66]" /> Sangat Tinggi (&gt; 25.000)
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-2 rounded-xs bg-[#25A9A1]" /> Tinggi (10.001 – 25.000)
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-2 rounded-xs bg-[#0284C7]" /> Sedang (5.001 – 10.000)
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-2 rounded-xs bg-[#38BDF8]" /> Berkembang (2.001 – 5.000)
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-2 rounded-xs bg-[#BAE6FD]" /> Awal (≤ 2.000)
+              Warna lebih gelap menunjukkan nilai lebih tinggi.
             </div>
           </div>
         </div>
@@ -471,34 +389,25 @@ export const AdvancedMapsPage: React.FC = () => {
 
       {/* Bottom 3 Cards (Heatmap, Comparison, Radius) - Unchanged 3 Columns */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* 1. Heatmap Kepadatan Sekolah */}
+        {/* 1. Sebaran Sekolah di Jawa */}
         <div data-testid="heatmap-card" className="bg-white border border-[#DCE5EF] rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
           <div className="flex items-start justify-between mb-2">
             <div>
-              <h4 className="text-sm font-bold text-[#153B66] font-heading">Heatmap Kepadatan Sekolah</h4>
-              <p className="text-[11px] text-[#526579]">Konsentrasi lokasi sekolah di pulau Jawa.</p>
+              <h4 className="text-sm font-bold text-[#153B66] font-heading">Sebaran Sekolah di Jawa</h4>
+              <p className="text-[11px] text-[#526579]">Jumlah sekolah pada sampel direktori.</p>
             </div>
             <span className="text-[10px] text-[#526579] font-semibold border border-[#DCE5EF] px-2 py-0.5 rounded cursor-pointer">
               Semua Jenjang ⌄
             </span>
           </div>
           <div className="h-36 bg-[#F5F8FC] rounded-xl relative overflow-hidden flex items-center justify-center p-2 border border-[#DCE5EF]">
-            {/* Java Heatmap SVG simulation */}
-            <svg viewBox="0 0 300 100" className="w-full h-full">
-              <path d="M20,50 Q80,40 140,55 T260,60 L270,75 L20,70 Z" fill="#90E0EF" opacity="0.6" />
-              <circle cx="60" cy="52" r="16" fill="#EF4444" opacity="0.8" filter="blur(4px)" />
-              <circle cx="110" cy="55" r="18" fill="#F59E0B" opacity="0.8" filter="blur(4px)" />
-              <circle cx="170" cy="58" r="14" fill="#EAB308" opacity="0.8" filter="blur(4px)" />
-              <circle cx="230" cy="62" r="16" fill="#EF4444" opacity="0.8" filter="blur(4px)" />
-              <text x="45" y="35" fontSize="8" fontWeight="bold" fill="#153B66">DKI Jakarta</text>
-              <text x="95" y="40" fontSize="8" fontWeight="bold" fill="#153B66">Jawa Barat</text>
-              <text x="160" y="42" fontSize="8" fontWeight="bold" fill="#153B66">Jawa Tengah</text>
-              <text x="225" y="46" fontSize="8" fontWeight="bold" fill="#153B66">Jawa Timur</text>
-            </svg>
-            <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-[9px] text-[#526579]">
-              <span>Rendah</span>
-              <div className="w-16 h-1.5 rounded-full bg-gradient-to-r from-cyan-300 via-amber-400 to-rose-500" />
-              <span>Tinggi</span>
+            <div className="grid grid-cols-2 gap-1 w-full">
+              {density.map(row => (
+                <div key={row.name} className="text-[10px] px-1 py-1 rounded"
+                  style={{ backgroundColor: `rgba(37,169,161,${0.1 + 0.65 * row.count / Math.max(1, ...density.map(d => d.count))})` }}>
+                  {row.name} · {row.count}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -511,7 +420,7 @@ export const AdvancedMapsPage: React.FC = () => {
               <p className="text-[11px] text-[#526579]">Bandingkan indikator pendidikan antar provinsi.</p>
             </div>
             <span className="text-[10px] text-[#526579] font-semibold border border-[#DCE5EF] px-2 py-0.5 rounded cursor-pointer">
-              Jumlah Siswa (Jt) ⌄
+              Siswa dalam direktori
             </span>
           </div>
           <div className="h-36 w-full">
@@ -519,7 +428,7 @@ export const AdvancedMapsPage: React.FC = () => {
               <BarChart data={comparisonData} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
                 <XAxis dataKey="province" stroke="#94A3B8" fontSize={8} tickLine={false} />
-                <YAxis stroke="#94A3B8" fontSize={8} tickLine={false} tickFormatter={(v) => `${v}jt`} />
+                <YAxis stroke="#94A3B8" fontSize={8} tickLine={false} tickFormatter={(v) => v.toLocaleString('id-ID')} />
                 <Bar dataKey="SD" fill="#153B66" radius={[2, 2, 0, 0]} />
                 <Bar dataKey="SMP" fill="#25A9A1" radius={[2, 2, 0, 0]} />
                 <Bar dataKey="SMA" fill="#FFC857" radius={[2, 2, 0, 0]} />
@@ -534,7 +443,7 @@ export const AdvancedMapsPage: React.FC = () => {
           <div className="flex items-start justify-between mb-2">
             <div>
               <h4 className="text-sm font-bold text-[#153B66] font-heading">Analisis Radius</h4>
-              <p className="text-[11px] text-[#526579]">Lihat institusi dalam radius tertentu.</p>
+              <p className="text-[11px] text-[#526579]">Sampel institusi di sekitar pusat provinsi.</p>
             </div>
           </div>
           <div className="flex items-center gap-2 mb-2 text-[10px]">
@@ -544,9 +453,7 @@ export const AdvancedMapsPage: React.FC = () => {
               onChange={(e) => setRadiusCenter(e.target.value)}
               className="bg-white border border-[#DCE5EF] rounded px-2 py-0.5 text-[#172B4D] font-medium"
             >
-              <option value="Kota Bandung">Kota Bandung</option>
-              <option value="Jakarta Pusat">Jakarta Pusat</option>
-              <option value="Surabaya">Surabaya</option>
+              {data.regions.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
             </select>
             <select
               aria-label="Jarak Radius"
@@ -566,15 +473,13 @@ export const AdvancedMapsPage: React.FC = () => {
               </div>
             </div>
             <div className="space-y-1 text-[10px] text-[#526579]">
-              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#153B66]" /> SD: <strong>124</strong></div>
-              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#25A9A1]" /> SMP: <strong>86</strong></div>
-              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#FFC857]" /> SMA: <strong>45</strong></div>
-              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#9333EA]" /> SMK: <strong>32</strong></div>
-              <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#EF4444]" /> Univ: <strong>8</strong></div>
+              {['SD','SMP','SMA','SMK','Universitas'].map(level => (
+                <div key={level}>{level} <strong>{nearby.filter(row => row.level === level).length}</strong></div>
+              ))}
             </div>
           </div>
         </div>
       </div>
     </div>
   );
-};
+});

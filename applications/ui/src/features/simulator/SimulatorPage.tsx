@@ -30,18 +30,21 @@ import {
   Legend,
   CartesianGrid,
 } from 'recharts';
-import { FORECASTING_BASELINE_SNAPSHOT } from '../../constants/expansion.constants';
 
-export const SimulatorPage: React.FC = () => {
+import { withData } from '../../hooks/useDashboard';
+import { expansionService } from '../../services/expansion.service';
+
+const load = expansionService.getForecastingBaseline;
+export const SimulatorPage = withData('simulator', load, ({ data: snapshot }) => {
   // Baseline data
-  const baseline = FORECASTING_BASELINE_SNAPSHOT;
+  const baseline = snapshot;
 
   // Simulator Interactive State (Sliders)
-  const [retirementRate, setRetirementRate] = useState<number>(2.8); // persen pensiun tahunan
-  const [pppkQuota, setPppkQuota] = useState<number>(65000); // kuota guru baru per tahun
-  const [studentGrowthRate, setStudentGrowthRate] = useState<number>(1.2); // persen pertumbuhan siswa
-  const [targetStr, setTargetStr] = useState<number>(17.5); // target rasio murid:guru
-  const [costInflation, setCostInflation] = useState<number>(4.5); // persen inflasi biaya
+  const [retirementRate, setRetirementRate] = useState<number>(baseline.defaultParameters.annualTeacherRetirementRate); // persen pensiun tahunan
+  const [pppkQuota, setPppkQuota] = useState<number>(baseline.defaultParameters.annualPppkRecruitmentQuota); // kuota guru baru per tahun
+  const [studentGrowthRate, setStudentGrowthRate] = useState<number>(baseline.defaultParameters.annualStudentGrowthRate); // persen pertumbuhan siswa
+  const [targetStr, setTargetStr] = useState<number>(baseline.defaultParameters.targetStrNational); // target rasio murid:guru
+  const [costInflation, setCostInflation] = useState<number>(baseline.defaultParameters.inflationBOSCost); // persen inflasi biaya
 
   const [activeTab, setActiveTab] = useState<'chart' | 'matrix' | 'budget'>('chart');
   const [selectedIslandFilter, setSelectedIslandFilter] = useState<string>('Semua');
@@ -56,8 +59,9 @@ export const SimulatorPage: React.FC = () => {
   };
 
   // Dynamic 5-Year Projection Calculation (2026 - 2030)
+  const horizon = baseline.projectionEndYear - baseline.baselineYear;
   const projectionTimeline = useMemo(() => {
-    const years = [2026, 2027, 2028, 2029, 2030];
+    const years = Array.from({ length: baseline.projectionEndYear - baseline.baselineYear + 1 }, (_, i) => baseline.baselineYear + i);
     let currentStudents = baseline.nationalBaseline.totalStudents;
     let currentTeachers = baseline.nationalBaseline.totalTeachers;
 
@@ -99,14 +103,14 @@ export const SimulatorPage: React.FC = () => {
   // Per-Island Simulation Matrix
   const islandMatrix = useMemo(() => {
     return baseline.islandBaselines.map((island) => {
-      const studentGrowthFactor = Math.pow(1 + studentGrowthRate / 100, 4);
+      const studentGrowthFactor = Math.pow(1 + studentGrowthRate / 100, horizon);
       const estStudents2030 = Math.round(island.students * studentGrowthFactor);
 
       // Total pensiun 4 tahun
-      const totalRetired = Math.round(island.teachers * (retirementRate / 100) * 4);
+      const totalRetired = Math.round(island.teachers * (retirementRate / 100) * horizon);
       // Proporsi pembagian PPPK berdasarkan share guru
       const share = island.teachers / baseline.nationalBaseline.totalTeachers;
-      const totalRecruited = Math.round(pppkQuota * 4 * share);
+      const totalRecruited = Math.round(pppkQuota * horizon * share);
       const estTeachers2030 = island.teachers - totalRetired + totalRecruited;
 
       const estStr2030 = Number((estStudents2030 / Math.max(1, estTeachers2030)).toFixed(1));
@@ -616,4 +620,4 @@ export const SimulatorPage: React.FC = () => {
       </div>
     </div>
   );
-};
+});

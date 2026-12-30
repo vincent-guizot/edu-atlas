@@ -73,679 +73,36 @@ interface OutletContextType {
   setPeriod?: (p: string) => void;
 }
 
-// 8 Indonesian Provinces with rich multi-level hierarchical data
-export const ADVANCED_TREE_DATASET: ProvinceNode[] = [
-  {
-    id: 'jawa-barat',
-    name: 'Jawa Barat',
-    level: 'Semua Jenjang',
-    schoolCount: 18254,
-    studentCount: 8421235,
-    teacherCount: 345812,
-    ratio: 24.4,
-    accreditation: 'A:38% B:46% C:16%',
-    districts: [
-      {
-        id: 'kota-bandung',
-        name: 'Kota Bandung',
-        level: 'Semua Jenjang',
-        schoolCount: 1245,
-        studentCount: 512341,
-        teacherCount: 21487,
-        ratio: 23.8,
-        accreditation: 'A:42% B:44% C:14%',
-        schools: [
-          {
-            id: 'sma-1-bdg',
-            name: 'SMA Negeri 1 Bandung',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1245,
-            teacherCount: 87,
-            ratio: 14.3,
-            accreditation: 'A',
-            address: 'Jl. Ir. H. Juanda No.93, Coblong',
-            headmaster: 'Drs. H. Hendrayana, M.M.Pd.',
-          },
-          {
-            id: 'smp-3-bdg',
-            name: 'SMP Negeri 3 Bandung',
-            level: 'SMP',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 892,
-            teacherCount: 64,
-            ratio: 13.9,
-            accreditation: 'A',
-            address: 'Jl. R.E. Martadinata No.42, Citarum',
-            headmaster: 'Dra. Hj. Sri Wahyuni, M.Pd.',
-          },
-          {
-            id: 'sd-sukajadi-1',
-            name: 'SD Negeri Sukajadi 1',
-            level: 'SD',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 356,
-            teacherCount: 28,
-            ratio: 12.7,
-            accreditation: 'A',
-            address: 'Jl. Sukajadi No.112, Sukajadi',
-            headmaster: 'Drs. Aep Saepudin',
-          },
-          {
-            id: 'smk-tek-bdg',
-            name: 'SMK Teknologi Bandung',
-            level: 'SMK',
-            status: 'Swasta',
-            schoolCount: 1,
-            studentCount: 680,
-            teacherCount: 52,
-            ratio: 13.1,
-            accreditation: 'B',
-            address: 'Jl. Soekarno Hatta No.478, Batununggal',
-            headmaster: 'Ir. Budi Santoso, M.T.',
-          },
-        ],
-      },
-      {
-        id: 'kota-bekasi',
-        name: 'Kota Bekasi',
-        level: 'Semua Jenjang',
-        schoolCount: 892,
-        studentCount: 421982,
-        teacherCount: 16955,
-        ratio: 24.9,
-        accreditation: 'A:40% B:45% C:15%',
-        schools: [
-          {
-            id: 'sma-3-bekasi',
-            name: 'SMA Negeri 3 Bekasi',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1245,
-            teacherCount: 87,
-            ratio: 14.3,
-            accreditation: 'A',
-            address: 'Jl. K.H. Agus Salim No.12, Bekasi Timur',
-            headmaster: 'Drs. H. Mulyadi, M.Pd.',
-          },
-          {
-            id: 'smp-10-bekasi',
-            name: 'SMP Negeri 10 Bekasi',
-            level: 'SMP',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 982,
-            teacherCount: 62,
-            ratio: 15.8,
-            accreditation: 'A',
-            address: 'Jl. Raya Pekayon No.10, Bekasi Selatan',
-            headmaster: 'Dra. Endang Sulistyowati',
-          },
-          {
-            id: 'sd-jatiasih-1',
-            name: 'SD Negeri Jatiasih 1',
-            level: 'SD',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 620,
-            teacherCount: 45,
-            ratio: 13.8,
-            accreditation: 'B',
-            address: 'Jl. Raya Jatiasih No.22, Jatiasih',
-            headmaster: 'Drs. Suparman',
-          },
-          {
-            id: 'smk-1-bekasi',
-            name: 'SMK Negeri 1 Bekasi',
-            level: 'SMK',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 815,
-            teacherCount: 58,
-            ratio: 14.1,
-            accreditation: 'A',
-            address: 'Jl. Bintara VIII No.2, Bekasi Barat',
-            headmaster: 'Ir. H. Sugiyanto, M.M.',
-          },
-        ],
-      },
-      {
-        id: 'kab-bogor',
-        name: 'Kab. Bogor',
-        level: 'Semua Jenjang',
-        schoolCount: 1102,
-        studentCount: 498231,
-        teacherCount: 19642,
-        ratio: 25.4,
-        accreditation: 'A:36% B:48% C:16%',
-        schools: [
-          {
-            id: 'sd-cibinong-1',
-            name: 'SD Negeri Cibinong 01',
-            level: 'SD',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 412,
-            teacherCount: 32,
-            ratio: 12.9,
-            accreditation: 'A',
-            address: 'Jl. Mayor Oking No.8, Cibinong',
-            headmaster: 'Hj. Neneng Surtini, S.Pd.',
-          },
-          {
-            id: 'smp-al-falah',
-            name: 'SMP Islam Al-Falah',
-            level: 'SMP',
-            status: 'Swasta',
-            schoolCount: 1,
-            studentCount: 742,
-            teacherCount: 52,
-            ratio: 14.3,
-            accreditation: 'B',
-            address: 'Jl. Raya Cibinong No.45, Cibinong',
-            headmaster: 'H. Ahmad Fauzi, S.Pd.I.',
-          },
-        ],
-      },
-      {
-        id: 'kota-depok',
-        name: 'Kota Depok',
-        level: 'Semua Jenjang',
-        schoolCount: 756,
-        studentCount: 362114,
-        teacherCount: 14892,
-        ratio: 24.3,
-        accreditation: 'A:44% B:44% C:12%',
-        schools: [
-          {
-            id: 'smk-1-depok',
-            name: 'SMK Negeri 1 Depok',
-            level: 'SMK',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 980,
-            teacherCount: 68,
-            ratio: 14.4,
-            accreditation: 'A',
-            address: 'Jl. Bhakti Suci No.100, Tapos',
-            headmaster: 'Drs. Tatang Komarudin, M.M.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'dki-jakarta',
-    name: 'DKI Jakarta',
-    level: 'Semua Jenjang',
-    schoolCount: 8412,
-    studentCount: 4125662,
-    teacherCount: 162884,
-    ratio: 25.3,
-    accreditation: 'A:41% B:46% C:13%',
-    districts: [
-      {
-        id: 'jakarta-pusat',
-        name: 'Kota Adm. Jakarta Pusat',
-        level: 'Semua Jenjang',
-        schoolCount: 1420,
-        studentCount: 785400,
-        teacherCount: 31200,
-        ratio: 25.2,
-        accreditation: 'A:48% B:42% C:10%',
-        schools: [
-          {
-            id: 'sd-menteng-01',
-            name: 'SD Negeri Menteng 01',
-            level: 'SD',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 540,
-            teacherCount: 32,
-            ratio: 16.9,
-            accreditation: 'A',
-            address: 'Jl. Besuki No.4, Menteng',
-            headmaster: 'Drs. Sugiyanta, M.Pd.',
-          },
-          {
-            id: 'sma-kanisius',
-            name: 'SMA Kanisius Jakarta',
-            level: 'SMA',
-            status: 'Swasta',
-            schoolCount: 1,
-            studentCount: 780,
-            teacherCount: 58,
-            ratio: 13.4,
-            accreditation: 'A',
-            address: 'Jl. Menteng Raya No.64, Menteng',
-            headmaster: 'P. Eduard C. Ratu Kdang, S.J.',
-          },
-        ],
-      },
-      {
-        id: 'jakarta-selatan',
-        name: 'Kota Adm. Jakarta Selatan',
-        level: 'Semua Jenjang',
-        schoolCount: 1980,
-        studentCount: 964200,
-        teacherCount: 38400,
-        ratio: 25.1,
-        accreditation: 'A:46% B:43% C:11%',
-        schools: [
-          {
-            id: 'sma-8-jkt',
-            name: 'SMAN 8 Jakarta',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1060,
-            teacherCount: 74,
-            ratio: 14.3,
-            accreditation: 'A',
-            address: 'Jl. Taman Bukit Duri No.2, Tebet',
-            headmaster: 'Dra. Rita Hastuti, M.Pd.',
-          },
-          {
-            id: 'smp-115-jkt',
-            name: 'SMP Negeri 115 Jakarta',
-            level: 'SMP',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 960,
-            teacherCount: 68,
-            ratio: 14.1,
-            accreditation: 'A',
-            address: 'Jl. KH. Abdullah Syafei No.48, Tebet',
-            headmaster: 'Drs. H. Sukimin, M.Pd.',
-          },
-        ],
-      },
-      {
-        id: 'jakarta-timur',
-        name: 'Kota Adm. Jakarta Timur',
-        level: 'Semua Jenjang',
-        schoolCount: 2210,
-        studentCount: 1120000,
-        teacherCount: 43200,
-        ratio: 25.9,
-        accreditation: 'A:42% B:46% C:12%',
-        schools: [
-          {
-            id: 'smk-26-jkt',
-            name: 'SMKN 26 Jakarta',
-            level: 'SMK',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1450,
-            teacherCount: 98,
-            ratio: 14.8,
-            accreditation: 'A',
-            address: 'Jl. Balai Pustaka Baru I, Rawamangun',
-            headmaster: 'Purwosusilo, M.Pd.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'jawa-timur',
-    name: 'Jawa Timur',
-    level: 'Semua Jenjang',
-    schoolCount: 15892,
-    studentCount: 6982114,
-    teacherCount: 281004,
-    ratio: 24.9,
-    accreditation: 'A:36% B:47% C:17%',
-    districts: [
-      {
-        id: 'kota-surabaya',
-        name: 'Kota Surabaya',
-        level: 'Semua Jenjang',
-        schoolCount: 1350,
-        studentCount: 620400,
-        teacherCount: 24800,
-        ratio: 25.0,
-        accreditation: 'A:45% B:43% C:12%',
-        schools: [
-          {
-            id: 'sma-5-sby',
-            name: 'SMAN 5 Surabaya',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1080,
-            teacherCount: 70,
-            ratio: 15.4,
-            accreditation: 'A',
-            address: 'Jl. Kusuma Bangsa No.21, Genteng',
-            headmaster: 'Dra. Hj. Sukesi, M.Si.',
-          },
-          {
-            id: 'smp-1-sby',
-            name: 'SMPN 1 Surabaya',
-            level: 'SMP',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 920,
-            teacherCount: 54,
-            ratio: 17.0,
-            accreditation: 'A',
-            address: 'Jl. Pacar No.4, Ketabang',
-            headmaster: 'Drs. H. Akhmat Suharto, M.Pd.',
-          },
-        ],
-      },
-      {
-        id: 'kota-malang',
-        name: 'Kota Malang',
-        level: 'Semua Jenjang',
-        schoolCount: 840,
-        studentCount: 380200,
-        teacherCount: 16100,
-        ratio: 23.6,
-        accreditation: 'A:43% B:45% C:12%',
-        schools: [
-          {
-            id: 'sd-percobaan-mlg',
-            name: 'SDN Percobaan 1 Malang',
-            level: 'SD',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 480,
-            teacherCount: 34,
-            ratio: 14.1,
-            accreditation: 'A',
-            address: 'Jl. Jakarta No.38, Klojen',
-            headmaster: 'Dra. Siti Rahayu, M.Pd.',
-          },
-          {
-            id: 'smk-telkom-mlg',
-            name: 'SMK Telkom Malang',
-            level: 'SMK',
-            status: 'Swasta',
-            schoolCount: 1,
-            studentCount: 1200,
-            teacherCount: 82,
-            ratio: 14.6,
-            accreditation: 'A',
-            address: 'Jl. Danau Ranau, Sawojajar',
-            headmaster: 'Rahmat Dwi Djatmiko, S.Kom., M.T.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'jawa-tengah',
-    name: 'Jawa Tengah',
-    level: 'Semua Jenjang',
-    schoolCount: 12840,
-    studentCount: 5421773,
-    teacherCount: 213112,
-    ratio: 25.4,
-    accreditation: 'A:33% B:51% C:16%',
-    districts: [
-      {
-        id: 'kota-semarang',
-        name: 'Kota Semarang',
-        level: 'Semua Jenjang',
-        schoolCount: 980,
-        studentCount: 432100,
-        teacherCount: 17400,
-        ratio: 24.8,
-        accreditation: 'A:41% B:47% C:12%',
-        schools: [
-          {
-            id: 'sma-3-smg',
-            name: 'SMAN 3 Semarang',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1100,
-            teacherCount: 71,
-            ratio: 15.5,
-            accreditation: 'A',
-            address: 'Jl. Pemuda No.149, Semarang',
-            headmaster: 'Drs. Yuwana, M.Kom.',
-          },
-        ],
-      },
-      {
-        id: 'kota-surakarta',
-        name: 'Kota Surakarta',
-        level: 'Semua Jenjang',
-        schoolCount: 740,
-        studentCount: 312500,
-        teacherCount: 13200,
-        ratio: 23.7,
-        accreditation: 'A:44% B:45% C:11%',
-        schools: [
-          {
-            id: 'smp-1-solo',
-            name: 'SMPN 1 Surakarta',
-            level: 'SMP',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 840,
-            teacherCount: 56,
-            ratio: 15.0,
-            accreditation: 'A',
-            address: 'Jl. Monginsidi No.40, Banjarsari',
-            headmaster: 'Hj. Sri Wuryanti, M.Pd.',
-          },
-          {
-            id: 'smk-2-solo',
-            name: 'SMK Negeri 2 Surakarta',
-            level: 'SMK',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1320,
-            teacherCount: 88,
-            ratio: 15.0,
-            accreditation: 'B',
-            address: 'Jl. LU. Adisucipto No.33, Manahan',
-            headmaster: 'Drs. Sugiyarso, M.Eng.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'di-yogyakarta',
-    name: 'D.I. Yogyakarta',
-    level: 'Semua Jenjang',
-    schoolCount: 4210,
-    studentCount: 1842300,
-    teacherCount: 78900,
-    ratio: 23.3,
-    accreditation: 'A:47% B:43% C:10%',
-    districts: [
-      {
-        id: 'kota-yogyakarta',
-        name: 'Kota Yogyakarta',
-        level: 'Semua Jenjang',
-        schoolCount: 650,
-        studentCount: 295400,
-        teacherCount: 13200,
-        ratio: 22.4,
-        accreditation: 'A:52% B:40% C:8%',
-        schools: [
-          {
-            id: 'sma-1-jogja',
-            name: 'SMAN 1 Yogyakarta',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 980,
-            teacherCount: 69,
-            ratio: 14.2,
-            accreditation: 'A',
-            address: 'Jl. H.O.S. Cokroaminoto No.10, Wirobrajan',
-            headmaster: 'Drs. M. Radji, M.Pd.',
-          },
-        ],
-      },
-      {
-        id: 'kab-sleman',
-        name: 'Kab. Sleman',
-        level: 'Semua Jenjang',
-        schoolCount: 1120,
-        studentCount: 492000,
-        teacherCount: 21400,
-        ratio: 23.0,
-        accreditation: 'A:48% B:42% C:10%',
-        schools: [
-          {
-            id: 'ugm-jogja',
-            name: 'Universitas Gadjah Mada',
-            level: 'Universitas',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 52400,
-            teacherCount: 2610,
-            ratio: 20.1,
-            accreditation: 'A',
-            address: 'Bulaksumur, Caturtunggal, Depok',
-            headmaster: 'Prof. dr. Ova Emilia, M.Med.Ed., Ph.D.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'sumatera-utara',
-    name: 'Sumatera Utara',
-    level: 'Semua Jenjang',
-    schoolCount: 7621,
-    studentCount: 2984331,
-    teacherCount: 118542,
-    ratio: 25.2,
-    accreditation: 'A:32% B:52% C:16%',
-    districts: [
-      {
-        id: 'kota-medan',
-        name: 'Kota Medan',
-        level: 'Semua Jenjang',
-        schoolCount: 1420,
-        studentCount: 610400,
-        teacherCount: 24800,
-        ratio: 24.6,
-        accreditation: 'A:41% B:46% C:13%',
-        schools: [
-          {
-            id: 'smp-1-medan',
-            name: 'SMPN 1 Medan',
-            level: 'SMP',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 880,
-            teacherCount: 50,
-            ratio: 17.6,
-            accreditation: 'A',
-            address: 'Jl. Bunga Asoka No.24, Medan',
-            headmaster: 'Drs. H. Marasutan Rambe',
-          },
-          {
-            id: 'sma-sutomo-1',
-            name: 'SMA Sutomo 1 Medan',
-            level: 'SMA',
-            status: 'Swasta',
-            schoolCount: 1,
-            studentCount: 1350,
-            teacherCount: 92,
-            ratio: 14.7,
-            accreditation: 'A',
-            address: 'Jl. Letkol Martinus No.7, Medan',
-            headmaster: 'Kurniadi, S.E., M.M.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'bali',
-    name: 'Bali',
-    level: 'Semua Jenjang',
-    schoolCount: 3840,
-    studentCount: 1540200,
-    teacherCount: 64200,
-    ratio: 24.0,
-    accreditation: 'A:45% B:44% C:11%',
-    districts: [
-      {
-        id: 'kota-denpasar',
-        name: 'Kota Denpasar',
-        level: 'Semua Jenjang',
-        schoolCount: 680,
-        studentCount: 298400,
-        teacherCount: 12800,
-        ratio: 23.3,
-        accreditation: 'A:50% B:42% C:8%',
-        schools: [
-          {
-            id: 'sma-1-dps',
-            name: 'SMAN 1 Denpasar',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 950,
-            teacherCount: 62,
-            ratio: 15.3,
-            accreditation: 'A',
-            address: 'Jl. Kamboja No.4, Denpasar',
-            headmaster: 'I Made Rida, M.Pd.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'sulawesi-selatan',
-    name: 'Sulawesi Selatan',
-    level: 'Semua Jenjang',
-    schoolCount: 5620,
-    studentCount: 2240100,
-    teacherCount: 91400,
-    ratio: 24.5,
-    accreditation: 'A:34% B:50% C:16%',
-    districts: [
-      {
-        id: 'kota-makassar',
-        name: 'Kota Makassar',
-        level: 'Semua Jenjang',
-        schoolCount: 1120,
-        studentCount: 485200,
-        teacherCount: 20100,
-        ratio: 24.1,
-        accreditation: 'A:42% B:45% C:13%',
-        schools: [
-          {
-            id: 'sma-1-mks',
-            name: 'SMAN 1 Makassar',
-            level: 'SMA',
-            status: 'Negeri',
-            schoolCount: 1,
-            studentCount: 1020,
-            teacherCount: 65,
-            ratio: 15.7,
-            accreditation: 'A',
-            address: 'Jl. Gunung Bawakaraeng No.53, Makassar',
-            headmaster: 'Drs. H. Arifin, M.Pd.',
-          },
-        ],
-      },
-    ],
-  },
-];
+import { getDirectory, withData, institutions, totals, schoolLevels } from '../../hooks/useDashboard';
 
 type SortField = 'name' | 'schools' | 'students' | 'teachers' | 'ratio' | 'accreditation';
 type SortDirection = 'asc' | 'desc';
 
-export const AdvancedDataGridPage: React.FC = () => {
+export const AdvancedDataGridPage = withData('directory', getDirectory, ({ data }) => {
+  const counts = totals(data.regions);
+  const donutData = schoolLevels(data.schools);
+  const ADVANCED_TREE_DATASET: ProvinceNode[] = useMemo(() => {
+    const rows = institutions(data);
+    return data.regions.map(region => {
+      const children = rows.filter(row => row.regionId === region.id);
+      const districts = [...new Set(children.map(row => row.city))].map(city => {
+        const schools = children.filter(row => row.city === city).map(row => ({
+          id: row.id, name: row.name, level: row.level, status: row.status,
+          schoolCount: 1, studentCount: row.studentCount, teacherCount: row.teachers,
+          ratio: row.teachers ? row.studentCount / row.teachers : 0, accreditation: row.accreditation,
+        }));
+        const studentCount = schools.reduce((sum, school) => sum + school.studentCount, 0);
+        const teacherCount = schools.reduce((sum, school) => sum + school.teacherCount, 0);
+        return { id: region.id + '-' + city, name: city, level: 'Kota/Kabupaten', schoolCount: schools.length,
+          studentCount, teacherCount, ratio: teacherCount ? studentCount / teacherCount : 0,
+          accreditation: '–', schools };
+      });
+      return { id: region.id, name: region.name, level: 'Provinsi', schoolCount: region.totalSchools,
+        studentCount: region.totalStudents, teacherCount: region.totalTeachers,
+        ratio: region.totalTeachers ? region.totalStudents / region.totalTeachers : 0,
+        accreditation: `A: ${region.accreditationA} B: ${region.accreditationB} C: ${region.accreditationC}`, districts };
+    });
+  }, [data]);
   const outlet = useOutletContext<OutletContextType | null>();
   const period = outlet?.period || '2026';
   const setPeriod = outlet?.setPeriod || (() => {});
@@ -773,11 +130,9 @@ export const AdvancedDataGridPage: React.FC = () => {
 
   // Tree Expansion state
   const [expandedProvinces, setExpandedProvinces] = useState<Record<string, boolean>>({
-    'jawa-barat': true,
+    [data.regions[0]?.id]: true,
   });
-  const [expandedDistricts, setExpandedDistricts] = useState<Record<string, boolean>>({
-    'kota-bekasi': true,
-  });
+  const [expandedDistricts, setExpandedDistricts] = useState<Record<string, boolean>>({});
 
   // Row selection state
   const [selectedRows, setSelectedRows] = useState<Record<string, boolean>>({});
@@ -869,7 +224,7 @@ export const AdvancedDataGridPage: React.FC = () => {
   // Provinces list for dropdown
   const availableProvinces = useMemo(() => {
     return ADVANCED_TREE_DATASET.map((p) => p.name).sort();
-  }, []);
+  }, [ADVANCED_TREE_DATASET]);
 
   // Cities list cascading from selected province
   const availableCities = useMemo(() => {
@@ -883,7 +238,7 @@ export const AdvancedDataGridPage: React.FC = () => {
     return targetProv && targetProv.districts
       ? targetProv.districts.map((d) => d.name).sort()
       : [];
-  }, [selectedProv]);
+  }, [selectedProv, ADVANCED_TREE_DATASET]);
 
   // Handle province change
   const handleProvChange = (prov: string) => {
@@ -914,7 +269,7 @@ export const AdvancedDataGridPage: React.FC = () => {
       }
 
       // 4. Only Accred A (Advanced)
-      if (onlyAccredA && !province.accreditation.includes('A:')) {
+      if (onlyAccredA && !province.districts?.some(d => d.schools?.some(row => row.accreditation === 'A'))) {
         return false;
       }
 
@@ -1212,14 +567,6 @@ export const AdvancedDataGridPage: React.FC = () => {
     showNotification(`Tampilan kolom disesuaikan: ${preset}`);
   };
 
-  // Donut distribution data
-  const donutData = [
-    { name: 'SD', value: 45.2, color: '#0284c7' },
-    { name: 'SMP', value: 28.1, color: '#06b6d4' },
-    { name: 'SMA', value: 20.4, color: '#f59e0b' },
-    { name: 'SMK', value: 6.3, color: '#8b5cf6' },
-  ];
-
   const getLevelBadge = (level: string) => {
     switch (level) {
       case 'SD':
@@ -1300,12 +647,12 @@ export const AdvancedDataGridPage: React.FC = () => {
             setDetailModalItem({
               title: 'Metrik Total Sekolah Nasional',
               level: 'Nasional',
-              schoolCount: '125.482',
-              studentCount: '42.560.321',
-              teacherCount: '2.843.921',
-              ratio: '25,0',
-              accreditation: 'A: 38% | B: 46% | C: 16%',
-              address: 'Seluruh 38 Provinsi di Indonesia',
+              schoolCount: counts.schools.toLocaleString('id-ID'),
+              studentCount: counts.students.toLocaleString('id-ID'),
+              teacherCount: counts.teachers.toLocaleString('id-ID'),
+              ratio: (counts.students / counts.teachers).toFixed(1),
+              accreditation: '–',
+              address: `${data.regions.length} wilayah terdata`,
             })
           }
           className="bg-white border border-[#DCE5EF] rounded-xl p-4 shadow-xs flex flex-col justify-between cursor-pointer hover:border-[#25A9A1] transition-all"
@@ -1318,17 +665,13 @@ export const AdvancedDataGridPage: React.FC = () => {
           </div>
           <div className="mt-2">
             <div className="text-[11px] font-medium text-[#526579]">Total Sekolah</div>
-            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">125.482</div>
+            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">{counts.schools.toLocaleString('id-ID')}</div>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#10B981] font-medium">
-              <span>↑ 2,8%</span>
-              <span className="text-gray-400">dari 2025</span>
+              <span></span>
+              <span className="text-gray-400">Agregat wilayah</span>
             </div>
           </div>
-          <div className="flex items-end gap-1 h-5 mt-2">
-            {[40, 50, 45, 60, 55, 75, 85].map((h, i) => (
-              <div key={i} className="flex-1 bg-[#FDE68A] rounded-t-xs" style={{ height: `${h}%` }} />
-            ))}
-          </div>
+
         </div>
 
         {/* KPI 2: Total Siswa */}
@@ -1338,11 +681,11 @@ export const AdvancedDataGridPage: React.FC = () => {
             setDetailModalItem({
               title: 'Metrik Total Siswa Nasional',
               level: 'Nasional',
-              schoolCount: '125.482',
-              studentCount: '42.560.321',
-              teacherCount: '2.843.921',
-              ratio: '25,0',
-              accreditation: 'Angka Partisipasi Murni: 98,2%',
+              schoolCount: counts.schools.toLocaleString('id-ID'),
+              studentCount: counts.students.toLocaleString('id-ID'),
+              teacherCount: counts.teachers.toLocaleString('id-ID'),
+              ratio: (counts.students / counts.teachers).toFixed(1),
+              accreditation: '–',
               address: 'Peserta didik aktif seluruh jenjang',
             })
           }
@@ -1356,17 +699,13 @@ export const AdvancedDataGridPage: React.FC = () => {
           </div>
           <div className="mt-2">
             <div className="text-[11px] font-medium text-[#526579]">Total Siswa</div>
-            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">42.560.321</div>
+            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">{counts.students.toLocaleString('id-ID')}</div>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#10B981] font-medium">
-              <span>↑ 3,1%</span>
-              <span className="text-gray-400">dari 2025</span>
+              <span></span>
+              <span className="text-gray-400">Agregat wilayah</span>
             </div>
           </div>
-          <div className="flex items-end gap-1 h-5 mt-2">
-            {[35, 45, 55, 50, 65, 75, 90].map((h, i) => (
-              <div key={i} className="flex-1 bg-[#BAE6FD] rounded-t-xs" style={{ height: `${h}%` }} />
-            ))}
-          </div>
+
         </div>
 
         {/* KPI 3: Total Guru */}
@@ -1376,11 +715,11 @@ export const AdvancedDataGridPage: React.FC = () => {
             setDetailModalItem({
               title: 'Metrik Total Tenaga Pendidik Nasional',
               level: 'Nasional',
-              schoolCount: '125.482',
-              studentCount: '42.560.321',
-              teacherCount: '2.843.921',
-              ratio: '25,0',
-              accreditation: 'Sertifikasi Guru: 84,6%',
+              schoolCount: counts.schools.toLocaleString('id-ID'),
+              studentCount: counts.students.toLocaleString('id-ID'),
+              teacherCount: counts.teachers.toLocaleString('id-ID'),
+              ratio: (counts.students / counts.teachers).toFixed(1),
+              accreditation: '–',
               address: 'Tenaga pendidik terdaftar Dapodik',
             })
           }
@@ -1394,17 +733,13 @@ export const AdvancedDataGridPage: React.FC = () => {
           </div>
           <div className="mt-2">
             <div className="text-[11px] font-medium text-[#526579]">Total Guru</div>
-            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">2.843.921</div>
+            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">{counts.teachers.toLocaleString('id-ID')}</div>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#10B981] font-medium">
-              <span>↑ 1,9%</span>
-              <span className="text-gray-400">dari 2025</span>
+              <span></span>
+              <span className="text-gray-400">Agregat wilayah</span>
             </div>
           </div>
-          <div className="flex items-end gap-1 h-5 mt-2">
-            {[30, 40, 45, 55, 60, 70, 80].map((h, i) => (
-              <div key={i} className="flex-1 bg-[#DDD6FE] rounded-t-xs" style={{ height: `${h}%` }} />
-            ))}
-          </div>
+
         </div>
 
         {/* KPI 4: Total Universitas */}
@@ -1414,11 +749,11 @@ export const AdvancedDataGridPage: React.FC = () => {
             setDetailModalItem({
               title: 'Metrik Pendidikan Tinggi (Universitas & Institut)',
               level: 'Pendidikan Tinggi',
-              schoolCount: '3.216',
-              studentCount: '8.940.120',
-              teacherCount: '312.450',
-              ratio: '28,6',
-              accreditation: 'PTN-BH: 21 | PTN-BLU: 38 | PTS: 3.157',
+              schoolCount: counts.universities.toLocaleString('id-ID'),
+              studentCount: data.universities.reduce((n, u) => n + u.studentCount, 0).toLocaleString('id-ID'),
+              teacherCount: data.universities.reduce((n, u) => n + u.lecturerCount, 0).toLocaleString('id-ID'),
+              ratio: '–',
+              accreditation: '–',
               address: 'Perguruan Tinggi di bawah Kemendiktisaintek',
             })
           }
@@ -1432,22 +767,18 @@ export const AdvancedDataGridPage: React.FC = () => {
           </div>
           <div className="mt-2">
             <div className="text-[11px] font-medium text-[#526579]">Total Universitas</div>
-            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">3.216</div>
+            <div className="text-xl font-bold text-[#172B4D] font-heading mt-0.5">{counts.universities.toLocaleString('id-ID')}</div>
             <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#10B981] font-medium">
-              <span>↑ 4,5%</span>
-              <span className="text-gray-400">dari 2025</span>
+              <span></span>
+              <span className="text-gray-400">Agregat wilayah</span>
             </div>
           </div>
-          <div className="flex items-end gap-1 h-5 mt-2">
-            {[45, 50, 55, 65, 70, 80, 88].map((h, i) => (
-              <div key={i} className="flex-1 bg-[#A7F3D0] rounded-t-xs" style={{ height: `${h}%` }} />
-            ))}
-          </div>
+
         </div>
 
         {/* KPI 5: Distribusi Jenjang Donut */}
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-3 shadow-xs flex flex-col justify-between">
-          <div className="text-[11px] font-bold text-[#172B4D]">Distribusi Jenjang</div>
+          <div className="text-[11px] font-bold text-[#172B4D]">Jenjang di direktori</div>
           <div className="flex items-center justify-between gap-1 mt-1">
             <div className="relative w-24 h-24 shrink-0">
               <ResponsiveContainer width="100%" height="100%">
@@ -1468,39 +799,12 @@ export const AdvancedDataGridPage: React.FC = () => {
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                <span className="text-[10px] font-bold text-[#172B4D] leading-tight">125.482</span>
+                <span className="text-[10px] font-bold text-[#172B4D] leading-tight">{data.schools.length}</span>
                 <span className="text-[8px] text-gray-400">Sekolah</span>
               </div>
             </div>
             <div className="space-y-1 text-[10px] font-medium shrink-0">
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#0284c7]" />
-                  <span>SD</span>
-                </span>
-                <span className="text-gray-500 font-semibold">45,2%</span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#06b6d4]" />
-                  <span>SMP</span>
-                </span>
-                <span className="text-gray-500 font-semibold">28,1%</span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#f59e0b]" />
-                  <span>SMA</span>
-                </span>
-                <span className="text-gray-500 font-semibold">20,4%</span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#8b5cf6]" />
-                  <span>SMK</span>
-                </span>
-                <span className="text-gray-500 font-semibold">6,3%</span>
-              </div>
+              {donutData.map(row => <p key={row.name}>{row.name} {row.percent}</p>)}
             </div>
           </div>
         </div>
@@ -1968,7 +1272,7 @@ export const AdvancedDataGridPage: React.FC = () => {
                 Pivot Matrix: Wilayah × Jenjang Pendidikan
               </h3>
               <p className="text-xs text-gray-500">
-                Ringkasan komparasi jumlah institusi per jenjang di setiap provinsi
+                Jumlah sekolah per jenjang dalam sampel direktori. Total sekolah dan siswa berasal dari agregat wilayah.
               </p>
             </div>
             <span className="px-2.5 py-1 rounded-md bg-teal-50 text-[#25A9A1] font-bold text-xs border border-teal-200">
@@ -1994,16 +1298,16 @@ export const AdvancedDataGridPage: React.FC = () => {
                   <tr key={prov.id} className="hover:bg-slate-50">
                     <td className="py-2.5 px-3 font-bold text-[#172B4D]">{prov.name}</td>
                     <td className="py-2.5 px-3 text-right text-gray-600">
-                      {Math.round(prov.schoolCount * 0.452).toLocaleString('id-ID')}
+                      {data.schools.filter(s => s.regionId === prov.id && s.educationLevel === 'SD').length.toLocaleString('id-ID')}
                     </td>
                     <td className="py-2.5 px-3 text-right text-gray-600">
-                      {Math.round(prov.schoolCount * 0.281).toLocaleString('id-ID')}
+                      {data.schools.filter(s => s.regionId === prov.id && s.educationLevel === 'SMP').length.toLocaleString('id-ID')}
                     </td>
                     <td className="py-2.5 px-3 text-right text-gray-600">
-                      {Math.round(prov.schoolCount * 0.204).toLocaleString('id-ID')}
+                      {data.schools.filter(s => s.regionId === prov.id && s.educationLevel === 'SMA').length.toLocaleString('id-ID')}
                     </td>
                     <td className="py-2.5 px-3 text-right text-gray-600">
-                      {Math.round(prov.schoolCount * 0.063).toLocaleString('id-ID')}
+                      {data.schools.filter(s => s.regionId === prov.id && s.educationLevel === 'SMK').length.toLocaleString('id-ID')}
                     </td>
                     <td className="py-2.5 px-3 text-right font-bold text-[#25A9A1]">
                       {prov.schoolCount.toLocaleString('id-ID')}
@@ -2556,7 +1860,7 @@ export const AdvancedDataGridPage: React.FC = () => {
                     )}
                     {isColVisible('accreditation') && (
                       <td className="py-3 px-3 text-center font-normal">
-                        {getAccreditationBadge('A:38% B:46% C:16%')}
+                        {getAccreditationBadge('–')}
                       </td>
                     )}
                     {isColVisible('actions') && <td className="py-3 px-3 text-center"></td>}
@@ -2836,6 +2140,6 @@ export const AdvancedDataGridPage: React.FC = () => {
       )}
     </div>
   );
-};
+});
 
 export default AdvancedDataGridPage;

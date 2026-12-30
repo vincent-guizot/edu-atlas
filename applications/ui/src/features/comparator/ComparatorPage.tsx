@@ -28,27 +28,17 @@ import {
   Legend,
   Tooltip,
 } from 'recharts';
-import { SCHOOLS_SNAPSHOT_DATA, SchoolItem } from '../../constants/schools.constants';
-import { UNIVERSITIES_SNAPSHOT_DATA, UniversityItem } from '../../constants/universities.constants';
 
 const ENTITY_COLORS = ['#25A9A1', '#3B82F6', '#F59E0B', '#EC4899'];
 
-export const ComparatorPage: React.FC = () => {
+import { withData, getDirectory, directoryLists } from '../../hooks/useDashboard';
+
+export const ComparatorPage = withData('directory', getDirectory, ({ data }) => {
+  const { schools, universities } = useMemo(() => directoryLists(data), [data]);
   const [mode, setMode] = useState<'schools' | 'universities'>('schools');
 
-  // Selected School IDs (default 3 top schools)
-  const [selectedSchoolIds, setSelectedSchoolIds] = useState<string[]>([
-    SCHOOLS_SNAPSHOT_DATA[0]?.id || 'SCH-001',
-    SCHOOLS_SNAPSHOT_DATA[1]?.id || 'SCH-002',
-    SCHOOLS_SNAPSHOT_DATA[2]?.id || 'SCH-003',
-  ]);
-
-  // Selected University IDs (default 3 top universities)
-  const [selectedUnivIds, setSelectedUnivIds] = useState<string[]>([
-    UNIVERSITIES_SNAPSHOT_DATA[0]?.id || 'univ-001',
-    UNIVERSITIES_SNAPSHOT_DATA[1]?.id || 'univ-002',
-    UNIVERSITIES_SNAPSHOT_DATA[2]?.id || 'univ-003',
-  ]);
+  const [selectedSchoolIds, setSelectedSchoolIds] = useState(() => schools.slice(0, 3).map(s => s.id));
+  const [selectedUnivIds, setSelectedUnivIds] = useState(() => universities.slice(0, 3).map(u => u.id));
 
   const [searchSchoolQuery, setSearchSchoolQuery] = useState('');
   const [searchUnivQuery, setSearchUnivQuery] = useState('');
@@ -57,36 +47,36 @@ export const ComparatorPage: React.FC = () => {
   // Active Selected Entities
   const selectedSchools = useMemo(() => {
     return selectedSchoolIds
-      .map((id) => SCHOOLS_SNAPSHOT_DATA.find((s) => s.id === id))
-      .filter(Boolean) as SchoolItem[];
-  }, [selectedSchoolIds]);
+      .map((id) => schools.find((s) => s.id === id))
+      .filter(Boolean) as typeof schools;
+  }, [selectedSchoolIds, schools]);
 
   const selectedUniversities = useMemo(() => {
     return selectedUnivIds
-      .map((id) => UNIVERSITIES_SNAPSHOT_DATA.find((u) => u.id === id))
-      .filter(Boolean) as UniversityItem[];
-  }, [selectedUnivIds]);
+      .map((id) => universities.find((u) => u.id === id))
+      .filter(Boolean) as typeof universities;
+  }, [selectedUnivIds, universities]);
 
   // Quick Preset Actions
   const handlePresetSchools = (type: 'sma' | 'smk' | 'negeri') => {
     if (type === 'sma') {
-      const smas = SCHOOLS_SNAPSHOT_DATA.filter((s) => s.stage === 'SMA').slice(0, 3);
+      const smas = schools.filter((s) => s.stage === 'SMA').slice(0, 3);
       setSelectedSchoolIds(smas.map((s) => s.id));
     } else if (type === 'smk') {
-      const smks = SCHOOLS_SNAPSHOT_DATA.filter((s) => s.stage === 'SMK').slice(0, 3);
+      const smks = schools.filter((s) => s.stage === 'SMK').slice(0, 3);
       setSelectedSchoolIds(smks.map((s) => s.id));
     } else {
-      const negeris = SCHOOLS_SNAPSHOT_DATA.filter((s) => s.status === 'Negeri').slice(0, 3);
+      const negeris = schools.filter((s) => s.status === 'Negeri').slice(0, 3);
       setSelectedSchoolIds(negeris.map((s) => s.id));
     }
   };
 
   const handlePresetUniversities = (type: 'ptn' | 'pts') => {
     if (type === 'ptn') {
-      const ptns = UNIVERSITIES_SNAPSHOT_DATA.filter((u) => u.type.startsWith('PTN')).slice(0, 3);
+      const ptns = universities.filter((u) => u.type.startsWith('PTN')).slice(0, 3);
       setSelectedUnivIds(ptns.map((u) => u.id));
     } else {
-      const pts = UNIVERSITIES_SNAPSHOT_DATA.filter((u) => u.type === 'PTS').slice(0, 3);
+      const pts = universities.filter((u) => u.type === 'PTS').slice(0, 3);
       setSelectedUnivIds(pts.map((u) => u.id));
     }
   };
@@ -135,19 +125,19 @@ export const ComparatorPage: React.FC = () => {
           const str = s.totalStudents / Math.max(1, s.totalTeachers);
           val = Math.max(20, Math.min(100, Math.round(100 - Math.abs(str - 18) * 4)));
         } else if (m.key === 'studentsNorm') {
-          val = Math.min(100, Math.round((s.totalStudents / 1200) * 100));
+          val = Math.min(100, Math.round((s.totalStudents / Math.max(1, ...schools.map(row => row.totalStudents))) * 100));
         } else if (m.key === 'teachersNorm') {
-          val = Math.min(100, Math.round((s.totalTeachers / 80) * 100));
+          val = Math.min(100, Math.round((s.totalTeachers / Math.max(1, ...schools.map(row => row.totalTeachers))) * 100));
         } else if (m.key === 'accredScore') {
-          val = s.accreditation === 'A' ? 95 : s.accreditation === 'B' ? 75 : 55;
+          val = s.accreditation === 'A' ? 100 : s.accreditation === 'B' ? 66.7 : s.accreditation === 'C' ? 33.3 : 0;
         } else if (m.key === 'facilityScore') {
-          val = s.status === 'Negeri' ? 88 : 82;
+          val = s.facilitiesScore;
         }
         entry[s.name] = val;
       });
       return entry;
     });
-  }, [selectedSchools]);
+  }, [selectedSchools, schools]);
 
   // Radar Data for Universities
   const univRadarData = useMemo(() => {
@@ -163,24 +153,24 @@ export const ComparatorPage: React.FC = () => {
       const entry: any = { metric: m.label };
       selectedUniversities.forEach((u) => {
         let val = 75;
-        const rankIdx = UNIVERSITIES_SNAPSHOT_DATA.findIndex((x) => x.id === u.id) + 1;
+        const rankIdx = u.nationalRank;
         if (m.key === 'rankScore') {
           val = Math.max(30, 100 - rankIdx * 2);
         } else if (m.key === 'ratioScore') {
           const ratio = u.totalStudents / Math.max(1, u.totalLecturers);
           val = Math.max(20, Math.min(100, Math.round(100 - Math.abs(ratio - 20) * 3)));
         } else if (m.key === 'programsCount') {
-          val = Math.min(100, Math.round((u.facultiesCount / 20) * 100));
+          val = Math.min(100, Math.round((u.facultiesCount / Math.max(1, ...universities.map(row => row.facultiesCount))) * 100));
         } else if (m.key === 'accredScore') {
           val = u.accreditation === 'Unggul' || u.accreditation === 'A' ? 98 : 80;
         } else if (m.key === 'capacityScore') {
-          val = Math.min(100, Math.round((u.totalStudents / 55000) * 100));
+          val = Math.min(100, Math.round((u.totalStudents / Math.max(1, ...universities.map(row => row.totalStudents))) * 100));
         }
         entry[u.name] = val;
       });
       return entry;
     });
-  }, [selectedUniversities]);
+  }, [selectedUniversities, universities]);
 
   return (
     <div className="space-y-6">
@@ -342,7 +332,7 @@ export const ComparatorPage: React.FC = () => {
                     className="w-full text-xs font-medium border border-[#DCE5EF] rounded-lg p-1.5 text-[#172B4D] bg-white cursor-pointer"
                   >
                     <option value="" disabled>Pilih sekolah...</option>
-                    {SCHOOLS_SNAPSHOT_DATA.filter(
+                    {schools.filter(
                       (s) => !selectedSchoolIds.includes(s.id)
                     ).map((s) => (
                       <option key={s.id} value={s.id}>
@@ -465,7 +455,7 @@ export const ComparatorPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {selectedUniversities.map((univ, idx) => {
               const ratio = Number((univ.totalStudents / Math.max(1, univ.totalLecturers)).toFixed(1));
-              const rankIdx = UNIVERSITIES_SNAPSHOT_DATA.findIndex((x) => x.id === univ.id) + 1;
+              const rankIdx = univ.nationalRank;
               return (
                 <div
                   key={univ.id}
@@ -541,7 +531,7 @@ export const ComparatorPage: React.FC = () => {
                     className="w-full text-xs font-medium border border-[#DCE5EF] rounded-lg p-1.5 text-[#172B4D] bg-white cursor-pointer"
                   >
                     <option value="" disabled>Pilih universitas...</option>
-                    {UNIVERSITIES_SNAPSHOT_DATA.filter(
+                    {universities.filter(
                       (u) => !selectedUnivIds.includes(u.id)
                     ).map((u) => (
                       <option key={u.id} value={u.id}>
@@ -614,7 +604,7 @@ export const ComparatorPage: React.FC = () => {
                     <tr>
                       <td className="py-2.5 px-3 font-semibold text-[#172B4D]">Peringkat Nasional</td>
                       {selectedUniversities.map((u) => {
-                        const rankIdx = UNIVERSITIES_SNAPSHOT_DATA.findIndex((x) => x.id === u.id) + 1;
+                        const rankIdx = u.nationalRank;
                         return (
                           <td key={u.id} className="py-2.5 px-3 font-extrabold text-[#153B66]">
                             #{rankIdx}
@@ -651,4 +641,4 @@ export const ComparatorPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

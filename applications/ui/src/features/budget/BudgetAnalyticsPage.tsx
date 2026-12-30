@@ -29,7 +29,6 @@ import {
   Cell,
 } from 'recharts';
 import {
-  BUDGET_EFFICIENCY_SNAPSHOT,
   ProvinceBudgetItem,
 } from '../../constants/expansion.constants';
 
@@ -40,8 +39,12 @@ const QUADRANT_COLORS: Record<string, string> = {
   'Butuh Intervensi Fiskal (Biaya Rendah, Output Rendah)': '#EF4444',
 };
 
-export const BudgetAnalyticsPage: React.FC = () => {
-  const data = BUDGET_EFFICIENCY_SNAPSHOT;
+import { withData } from '../../hooks/useDashboard';
+import { expansionService } from '../../services/expansion.service';
+
+const load = expansionService.getBudgetEfficiency;
+export const BudgetAnalyticsPage = withData('budget', load, ({ data: snapshot }) => {
+  const data = snapshot;
   const summary = data.nationalBudgetSummary;
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -380,4 +383,4 @@ export const BudgetAnalyticsPage: React.FC = () => {
       </div>
     </div>
   );
-};
+});

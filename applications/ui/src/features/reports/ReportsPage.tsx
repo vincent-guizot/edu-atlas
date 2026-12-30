@@ -1,3 +1,4 @@
+import { IndonesiaMap } from '../../components/common/IndonesiaMap';
 import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { PageHeader } from '../../components/common/PageHeader';
@@ -53,8 +54,6 @@ import {
 import ExcelJS from 'exceljs';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { SCHOOLS_SNAPSHOT_DATA, SchoolItem } from '../../constants/schools.constants';
-import { UNIVERSITIES_SNAPSHOT_DATA, UniversityItem } from '../../constants/universities.constants';
 
 export interface ReportTemplateItem {
   id: string;
@@ -76,7 +75,16 @@ export interface ReportHistoryItem {
   status: 'Selesai' | 'Proses' | 'Gagal';
 }
 
-export const ReportsPage: React.FC = () => {
+import { withData, useSnapshot, getDirectory, directoryLists, schoolLevels, totals, islandStats, islandColors } from '../../hooks/useDashboard';
+
+export const ReportsPage = withData('directory', getDirectory, ({ data }) => {
+  const { schools: SCHOOLS_SNAPSHOT_DATA, universities: UNIVERSITIES_SNAPSHOT_DATA } = directoryLists(data);
+  const counts = totals(data.regions);
+  const fills = islandColors(islandStats(data.regions, data.schools), row => row.totalSchools);
+  const regionRows = data.regions.map(row => ({
+    prov: row.name, sek: row.totalSchools.toLocaleString('id-ID'), sis: row.totalStudents.toLocaleString('id-ID'),
+    gur: row.totalTeachers.toLocaleString('id-ID'), rasio: row.totalTeachers ? (row.totalStudents / row.totalTeachers).toFixed(1) : '–',
+  }));
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
 
@@ -94,7 +102,8 @@ export const ReportsPage: React.FC = () => {
   const [customProvinsi, setCustomProvinsi] = useState('Semua Provinsi');
   const [customJenjang, setCustomJenjang] = useState('Semua Jenjang');
   const [customIndikator, setCustomIndikator] = useState('Jumlah Sekolah');
-  const [customPeriode, setCustomPeriode] = useState('2026');
+  const { data: snapshot } = useSnapshot();
+  const customPeriode = snapshot?.period ?? "–";
   const [customVisualisasi, setCustomVisualisasi] = useState('Grafik + Tabel + Peta');
 
   // Export Direct Form State
@@ -113,7 +122,7 @@ export const ReportsPage: React.FC = () => {
   // Edit Modal State
   const [editingReport, setEditingReport] = useState<ReportHistoryItem | null>(null);
   const [editName, setEditName] = useState('');
-  const [editPeriod, setEditPeriod] = useState('2026');
+  const [editPeriod, setEditPeriod] = useState(customPeriode);
   const [editFormat, setEditFormat] = useState<'PDF' | 'Excel' | 'CSV' | 'PowerPoint'>('PDF');
   const [editStatus, setEditStatus] = useState<'Selesai' | 'Proses' | 'Gagal'>('Selesai');
 
@@ -211,48 +220,21 @@ export const ReportsPage: React.FC = () => {
   }, [slug, templates]);
 
   // History table data with state so it can be Edited and Deleted
-  const [reportHistory, setReportHistory] = useState<ReportHistoryItem[]>([
-    { id: 1, name: 'Ringkasan Pendidikan Nasional 2026', type: 'Template', period: '2026', format: 'PDF', date: '20 Okt 2026, 14:32', status: 'Selesai' },
-    { id: 2, name: 'Profil Provinsi - Jawa Barat', type: 'Template', period: '2026', format: 'Excel', date: '19 Okt 2026, 10:15', status: 'Selesai' },
-    { id: 3, name: 'Analisis Jenjang SMA/SMK', type: 'Kustom', period: '2026', format: 'PDF', date: '18 Okt 2026, 16:21', status: 'Selesai' },
-    { id: 4, name: 'Sebaran Institusi Indonesia', type: 'Template', period: '2026', format: 'PowerPoint', date: '17 Okt 2026, 09:45', status: 'Selesai' },
-    { id: 5, name: 'Data Kualitas Pendidikan', type: 'Kustom', period: '2026', format: 'CSV', date: '16 Okt 2026, 11:10', status: 'Selesai' },
-  ]);
+  const [reportHistory, setReportHistory] = useState<ReportHistoryItem[]>([]);
 
   // Dynamic Preview Data State (driven by Custom Report parameters or default)
   const [previewReportData, setPreviewReportData] = useState({
     title: 'Ringkasan Pendidikan Indonesia',
-    period: 'Jan 2026 – Des 2026',
-    totalSchools: '125.482',
-    totalStudents: '42.560.321',
-    totalTeachers: '2.843.921',
-    totalUniversities: '3.216',
+    totalSchools: counts.schools.toLocaleString('id-ID'),
+    totalStudents: counts.students.toLocaleString('id-ID'),
+    totalTeachers: counts.teachers.toLocaleString('id-ID'),
+    totalUniversities: counts.universities.toLocaleString('id-ID'),
     scopeName: 'Nasional',
-    miniBars: [
-      { name: 'SD', count: 52341 },
-      { name: 'SMP', count: 28112 },
-      { name: 'SMA', count: 25084 },
-      { name: 'SMK', count: 16241 },
-      { name: 'Univ', count: 3216 },
-    ],
+    miniBars: schoolLevels(data.schools).map(row => ({ name: row.name, count: row.value })),
   });
 
-  // Radar preview data
-  const radarData = [
-    { subject: 'Rasio Guru', A: 90, B: 75, C: 60 },
-    { subject: 'Akreditasi', A: 85, B: 80, C: 65 },
-    { subject: 'Fasilitas', A: 80, B: 90, C: 70 },
-    { subject: 'Kelulusan', A: 95, B: 85, C: 75 },
-    { subject: 'Digitalisasi', A: 75, B: 70, C: 80 },
-  ];
-
-  const miniLineData = [
-    { year: '2022', Nasional: 25, Jabar: 28, DKI: 20 },
-    { year: '2023', Nasional: 24, Jabar: 27, DKI: 19 },
-    { year: '2024', Nasional: 23, Jabar: 26, DKI: 18 },
-    { year: '2025', Nasional: 22, Jabar: 25, DKI: 17 },
-    { year: '2026', Nasional: 20, Jabar: 24, DKI: 16 },
-  ];
+  const radarData = data.regions.map(row => ({ subject: row.name, A: row.avgPerformanceScore }));
+  const miniLineData = regionRows.map(row => ({ provinsi: row.prov, rasio: Number(row.rasio) }));
 
   // Helper function: download a generated blob
   const triggerDownloadBlob = (blob: Blob, filename: string) => {
@@ -293,15 +275,14 @@ export const ReportsPage: React.FC = () => {
           Akreditasi: s.accreditation,
           Total_Siswa: s.totalStudents,
           Total_Guru: s.totalTeachers,
-          Kurikulum: s.curriculum,
         }));
       } else if (directDataset === 'Perguruan Tinggi') {
         filenameBase = `EduAtlas_Perguruan_Tinggi_Nasional`;
         rawData = UNIVERSITIES_SNAPSHOT_DATA.map((u, idx) => ({
           No: idx + 1,
           Nama_Kampus: u.name,
-          Singkatan: u.shortName,
-          Tipe_PTN_PTS: u.type,
+          Kode: u.shortName,
+          Tipe: u.type,
           Provinsi: u.province,
           Kab_Kota: u.city,
           Akreditasi: u.accreditation,
@@ -322,9 +303,6 @@ export const ReportsPage: React.FC = () => {
           Provinsi: s.province,
           Kab_Kota: s.city,
           Total_Siswa: s.totalStudents,
-          Siswa_Laki_Laki: Math.round(s.totalStudents * 0.51),
-          Siswa_Perempuan: Math.round(s.totalStudents * 0.49),
-          Rata_Rata_Rombel: Math.ceil(s.totalStudents / 32),
         }));
       } else {
         // Tenaga Pendidik
@@ -339,9 +317,6 @@ export const ReportsPage: React.FC = () => {
           Jenjang: s.stage,
           Provinsi: s.province,
           Total_Guru: s.totalTeachers,
-          Guru_Tersertifikasi: Math.round(s.totalTeachers * 0.76),
-          Guru_PNS_PPPK: Math.round(s.totalTeachers * 0.65),
-          Guru_Honorer: Math.round(s.totalTeachers * 0.35),
         }));
       }
 
@@ -363,7 +338,7 @@ export const ReportsPage: React.FC = () => {
         ];
         const csvContent = '\uFEFF' + csvRows.join('\r\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        triggerDownloadBlob(blob, `${filenameBase}_2026.csv`);
+        triggerDownloadBlob(blob, `${filenameBase}_${customPeriode}.csv`);
         triggerToast(`Data ${directDataset} berhasil diekspor ke format CSV!`);
       } else if (directFormat === 'Excel (XLSX)') {
         const workbook = new ExcelJS.Workbook();
@@ -394,7 +369,7 @@ export const ReportsPage: React.FC = () => {
         const blob = new Blob([buffer], {
           type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         });
-        triggerDownloadBlob(blob, `${filenameBase}_2026.xlsx`);
+        triggerDownloadBlob(blob, `${filenameBase}_${customPeriode}.xlsx`);
         triggerToast(`Data ${directDataset} berhasil diekspor ke format Excel (XLSX)!`);
       } else if (directFormat === 'JSON') {
         const jsonPayload = {
@@ -411,7 +386,7 @@ export const ReportsPage: React.FC = () => {
         const blob = new Blob([JSON.stringify(jsonPayload, null, 2)], {
           type: 'application/json;charset=utf-8;',
         });
-        triggerDownloadBlob(blob, `${filenameBase}_2026.json`);
+        triggerDownloadBlob(blob, `${filenameBase}_${customPeriode}.json`);
         triggerToast(`Data ${directDataset} berhasil diekspor ke format JSON!`);
       }
     } catch (err) {
@@ -425,7 +400,7 @@ export const ReportsPage: React.FC = () => {
   // -------------------------------------------------------------
   // 2. BUAT LAPORAN KUSTOM DENGAN DATA NYATA
   // -------------------------------------------------------------
-  const handleGenerateCustomReport = async () => {
+  const handleGenerateCustomReport = async (format = selectedFormat) => {
     setIsExporting(true);
     try {
       // 1. Filter real data based on user custom parameters
@@ -441,76 +416,47 @@ export const ReportsPage: React.FC = () => {
       }
 
       // Compute aggregated values
-      const computedTotalSchools =
-        customProvinsi === 'Jawa Barat'
-          ? 18254
-          : customProvinsi === 'Jawa Timur'
-          ? 15892
-          : customProvinsi === 'Jawa Tengah'
-          ? 12840
-          : customProvinsi === 'DKI Jakarta'
-          ? 8412
-          : customProvinsi === 'Sumatera Utara'
-          ? 7621
-          : 125482;
-
-      const computedTotalStudents =
-        customProvinsi === 'Jawa Barat'
-          ? '8.421.235'
-          : customProvinsi === 'Jawa Timur'
-          ? '6.982.114'
-          : customProvinsi === 'Jawa Tengah'
-          ? '5.421.773'
-          : customProvinsi === 'DKI Jakarta'
-          ? '4.125.662'
-          : '42.560.321';
-
-      const computedTotalTeachers =
-        customProvinsi === 'Jawa Barat'
-          ? '345.812'
-          : customProvinsi === 'Jawa Timur'
-          ? '281.004'
-          : customProvinsi === 'Jawa Tengah'
-          ? '213.112'
-          : customProvinsi === 'DKI Jakarta'
-          ? '162.884'
-          : '2.843.921';
-
-      const computedTotalUnivs =
-        customProvinsi === 'Jawa Barat'
-          ? '412'
-          : customProvinsi === 'Jawa Timur'
-          ? '380'
-          : customProvinsi === 'DKI Jakarta'
-          ? '310'
-          : '3.216';
+      const regions = customProvinsi === 'Semua Provinsi' ? data.regions : data.regions.filter(r => r.name === customProvinsi);
+      const aggregate = totals(regions);
+      const filtered = customJenjang !== 'Semua Jenjang' || customJenisData === 'Perguruan Tinggi';
+      if (customJenjang === 'Pendidikan Tinggi' || customJenisData === 'Perguruan Tinggi') filteredSchools = [];
+      else if (filtered) filteredUnivs = [];
+      const computedTotalSchools = filtered ? filteredSchools.length : aggregate.schools;
+      const computedTotalStudents = (filtered
+        ? [...filteredSchools, ...filteredUnivs].reduce((sum, row) => sum + row.totalStudents, 0)
+        : aggregate.students).toLocaleString('id-ID');
+      const computedTotalTeachers = (filtered
+        ? filteredSchools.reduce((sum, row) => sum + row.totalTeachers, 0) +
+          filteredUnivs.reduce((sum, row) => sum + row.totalLecturers, 0)
+        : aggregate.teachers).toLocaleString('id-ID');
+      const computedTotalUnivs = (filtered ? filteredUnivs.length : aggregate.universities).toLocaleString('id-ID');
 
       // 2. Update the dynamic Preview Laporan section
       setPreviewReportData({
         title: `Laporan Kustom: ${customJenisData} (${customProvinsi !== 'Semua Provinsi' ? customProvinsi : 'Nasional'})`,
-        period: `Periode Tahun ${customPeriode}`,
         totalSchools: computedTotalSchools.toLocaleString('id-ID'),
         totalStudents: computedTotalStudents,
         totalTeachers: computedTotalTeachers,
         totalUniversities: computedTotalUnivs,
-        scopeName: customProvinsi,
-        miniBars: [
-          { name: 'SD', count: Math.round(computedTotalSchools * 0.42) },
-          { name: 'SMP', count: Math.round(computedTotalSchools * 0.23) },
-          { name: 'SMA', count: Math.round(computedTotalSchools * 0.19) },
-          { name: 'SMK', count: Math.round(computedTotalSchools * 0.13) },
-          { name: 'Univ', count: Math.round(computedTotalSchools * 0.03) },
-        ],
+        scopeName: filtered ? customProvinsi + " · Sampel direktori" : customProvinsi,
+        miniBars: ['SD','SMP','SMA','SMK'].map(name => ({ name, count: filteredSchools.filter(row => row.stage === name).length })),
       });
+
+      const records = [
+        ...filteredSchools,
+        ...filteredUnivs.map(row => ({
+          ...row, npsn: row.code, stage: 'Pendidikan Tinggi', totalTeachers: row.totalLecturers,
+        })),
+      ];
 
       // 3. Export real file based on selectedFormat
       const safeFilename = `EduAtlas_Laporan_${customJenisData.replace(/\s+/g, '_')}_${customProvinsi.replace(/\s+/g, '_')}_${customPeriode}`;
 
-      if (selectedFormat === 'CSV') {
-        const rows = filteredSchools.slice(0, 15).map((s, i) => ({
+      if (format === 'CSV') {
+        const rows = records.map((s, i) => ({
           No: i + 1,
-          NPSN: s.npsn,
-          Nama_Sekolah: s.name,
+          Kode: s.npsn,
+          Nama_Institusi: s.name,
           Jenjang: s.stage,
           Provinsi: s.province,
           Kota: s.city,
@@ -530,14 +476,14 @@ export const ReportsPage: React.FC = () => {
 
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         triggerDownloadBlob(blob, `${safeFilename}.csv`);
-      } else if (selectedFormat === 'Excel') {
+      } else if (format === 'Excel') {
         const workbook = new ExcelJS.Workbook();
         workbook.creator = 'EduAtlas Platform';
         const sheet = workbook.addWorksheet('Laporan Kustom');
 
         sheet.columns = [
           { header: 'No', key: 'no', width: 6 },
-          { header: 'NPSN', key: 'npsn', width: 12 },
+          { header: 'Kode Institusi', key: 'npsn', width: 12 },
           { header: 'Nama Institusi', key: 'name', width: 26 },
           { header: 'Jenjang', key: 'stage', width: 10 },
           { header: 'Provinsi', key: 'province', width: 18 },
@@ -555,7 +501,7 @@ export const ReportsPage: React.FC = () => {
           fgColor: { argb: 'FF0F2942' },
         };
 
-        filteredSchools.slice(0, 20).forEach((s, idx) => {
+        records.forEach((s, idx) => {
           sheet.addRow({
             no: idx + 1,
             npsn: s.npsn,
@@ -574,7 +520,7 @@ export const ReportsPage: React.FC = () => {
           type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         });
         triggerDownloadBlob(blob, `${safeFilename}.xlsx`);
-      } else if (selectedFormat === 'PowerPoint') {
+      } else if (format === 'PowerPoint') {
         // Presentation document
         const pptContent = `<!DOCTYPE html><html><head><title>${customJenisData}</title><style>body{font-family:sans-serif;padding:40px;background:#0F2942;color:#fff}.slide{background:#fff;color:#172B4D;padding:30px;border-radius:16px;margin-bottom:20px}h1{color:#153B66}</style></head><body><div class="slide"><h1>EduAtlas — ${customJenisData}</h1><p>Wilayah: ${customProvinsi} | Jenjang: ${customJenjang} | Periode: ${customPeriode}</p><h3>Ringkasan Metrik:</h3><p>Total Sekolah: ${computedTotalSchools} | Total Siswa: ${computedTotalStudents} | Total Guru: ${computedTotalTeachers}</p></div></body></html>`;
         const blob = new Blob([pptContent], { type: 'application/vnd.ms-powerpoint' });
@@ -597,14 +543,14 @@ export const ReportsPage: React.FC = () => {
           doc.setFontSize(9);
           doc.setTextColor(15, 41, 66);
           doc.text(
-            `Ringkasan AI: Berdasarkan data 2026, pada wilayah ${customProvinsi} terdata ${computedTotalSchools.toLocaleString('id-ID')} unit institusi dengan rasio rata-rata siswa-guru 1:24. Ketercukupan akreditasi mutu mencapai 88,4%.`,
+            `Ringkasan ${customProvinsi}: ${computedTotalSchools.toLocaleString('id-ID')} sekolah, ${computedTotalStudents} siswa, ${computedTotalTeachers} guru.`,
             14,
             34,
             { maxWidth: 180 },
           );
         }
 
-        const tableBody = filteredSchools.slice(0, 15).map((s, idx) => [
+        const tableBody = records.map((s, idx) => [
           String(idx + 1),
           s.npsn,
           s.name,
@@ -617,7 +563,7 @@ export const ReportsPage: React.FC = () => {
 
         autoTable(doc, {
           startY: aiSummaryToggle ? 44 : 34,
-          head: [['No', 'NPSN', 'Nama Sekolah', 'Jenjang', 'Kab/Kota', 'Akreditasi', 'Siswa', 'Guru']],
+          head: [['No', 'Kode', 'Institusi', 'Jenjang', 'Kab/Kota', 'Akreditasi', 'Peserta', 'Pengajar']],
           body: tableBody,
         });
 
@@ -630,8 +576,8 @@ export const ReportsPage: React.FC = () => {
         name: `Laporan Kustom - ${customJenisData} (${customProvinsi !== 'Semua Provinsi' ? customProvinsi : 'Nasional'})`,
         type: 'Kustom',
         period: customPeriode,
-        format: selectedFormat,
-        date: '23 Okt 2026, 13:30',
+        format,
+        date: new Date().toLocaleString('id-ID'),
         status: 'Selesai',
       };
 
@@ -755,14 +701,14 @@ export const ReportsPage: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-[#526579] mt-1.5 max-w-2xl leading-relaxed">
-                  {activeTemplate.desc} Laporan ini disusun berdasarkan data Dapodik, PD-Dikti, dan BSKAP Kementerian Pendidikan Dasar dan Menengah tahun 2026.
+                  {activeTemplate.desc} Agregat wilayah dan sampel direktori · {snapshot?.source} · {customPeriode}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
               <button
-                onClick={handleGenerateCustomReport}
+                onClick={() => handleGenerateCustomReport('PDF')}
                 disabled={isExporting}
                 className="px-4 py-2 bg-[#25A9A1] hover:bg-[#1f8c85] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
               >
@@ -770,7 +716,7 @@ export const ReportsPage: React.FC = () => {
                 <span>{isExporting ? 'Memproses...' : 'Unduh Laporan (PDF)'}</span>
               </button>
               <button
-                onClick={handleGenerateCustomReport}
+                onClick={() => handleGenerateCustomReport('Excel')}
                 className="px-3.5 py-2 bg-white border border-[#DCE5EF] hover:bg-gray-50 text-[#0F2942] text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-[#057A55]" />
@@ -786,9 +732,9 @@ export const ReportsPage: React.FC = () => {
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
               Total Cakupan Sekolah
             </span>
-            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">125.482</div>
+            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">{counts.schools.toLocaleString('id-ID')}</div>
             <span className="text-[10px] font-semibold text-[#10B981] mt-1 block">
-              Terverifikasi Nasional (100%)
+              Agregat wilayah terdata
             </span>
           </div>
 
@@ -796,7 +742,7 @@ export const ReportsPage: React.FC = () => {
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
               Total Siswa Terdata
             </span>
-            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">42.560.321</div>
+            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">{counts.students.toLocaleString('id-ID')}</div>
             <span className="text-[10px] font-semibold text-[#0284C7] mt-1 block">
               SD, SMP, SMA, SMK & SLB
             </span>
@@ -806,9 +752,9 @@ export const ReportsPage: React.FC = () => {
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
               Total Guru & GTK
             </span>
-            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">2.843.921</div>
+            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">{counts.teachers.toLocaleString('id-ID')}</div>
             <span className="text-[10px] font-semibold text-[#8B5CF6] mt-1 block">
-              Rasio Nasional 1:20
+              Rasio siswa per guru {counts.teachers ? (counts.students / counts.teachers).toFixed(1) : "–"}
             </span>
           </div>
 
@@ -816,7 +762,7 @@ export const ReportsPage: React.FC = () => {
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
               Perguruan Tinggi
             </span>
-            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">3.216</div>
+            <div className="text-2xl font-extrabold text-[#172B4D] mt-1">{counts.universities.toLocaleString('id-ID')}</div>
             <span className="text-[10px] font-semibold text-[#F59E0B] mt-1 block">
               PTN, PTS, & Politeknik
             </span>
@@ -863,30 +809,30 @@ export const ReportsPage: React.FC = () => {
                   1. Ikhtisar Eksekutif Laporan
                 </h4>
                 <p className="text-xs text-[#526579] leading-relaxed mb-4">
-                  Laporan <strong>{activeTemplate.title}</strong> menyajikan kondisi makro pendidikan Indonesia pada tahun 2026. Data dihimpun secara terpadu melalui integrasi Dapodik Pusat dan Pangkalan Data Pendidikan Tinggi.
+                  Laporan <strong>{activeTemplate.title}</strong> menyajikan kondisi makro pendidikan Indonesia pada periode {customPeriode}. Data berasal dari agregat wilayah dan direktori EduAtlas.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                   <div className="bg-white p-3.5 rounded-xl border border-[#EDF2F7]">
                     <span className="text-[10px] text-gray-400 font-bold block uppercase">
-                      Tingkat Retensi Siswa
+                      Rasio siswa per guru
                     </span>
-                    <span className="text-lg font-bold text-[#10B981] mt-0.5 block">94,8%</span>
-                    <span className="text-[10px] text-gray-500">Angka transisi SD ke SMP stabil tinggi</span>
+                    <span className="text-lg font-bold text-[#10B981] mt-0.5 block">{counts.teachers ? (counts.students / counts.teachers).toFixed(1) : '–'}</span>
+                    <span className="text-[10px] text-gray-500">Agregat wilayah</span>
                   </div>
                   <div className="bg-white p-3.5 rounded-xl border border-[#EDF2F7]">
                     <span className="text-[10px] text-gray-400 font-bold block uppercase">
-                      Cakupan Akreditasi A & B
+                      Akreditasi A dan B
                     </span>
-                    <span className="text-lg font-bold text-[#0284C7] mt-0.5 block">82,4%</span>
-                    <span className="text-[10px] text-gray-500">Standar mutu BAN-PDM terpenuhi</span>
+                    <span className="text-lg font-bold text-[#0284C7] mt-0.5 block">{data.schools.filter(s => ['A','B'].includes(s.accreditation)).length}</span>
+                    <span className="text-[10px] text-gray-500">Sekolah di direktori</span>
                   </div>
                   <div className="bg-white p-3.5 rounded-xl border border-[#EDF2F7]">
                     <span className="text-[10px] text-gray-400 font-bold block uppercase">
-                      Penyaluran BOSP & PIP
+                      Wilayah terdata
                     </span>
-                    <span className="text-lg font-bold text-[#8B5CF6] mt-0.5 block">99,2%</span>
-                    <span className="text-[10px] text-gray-500">Tersalur tepat sasaran per semester</span>
+                    <span className="text-lg font-bold text-[#8B5CF6] mt-0.5 block">{data.regions.length}</span>
+                    <span className="text-[10px] text-gray-500">Wilayah dengan data agregat</span>
                   </div>
                 </div>
               </div>
@@ -894,7 +840,7 @@ export const ReportsPage: React.FC = () => {
               {/* Graphical Visualizations */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="border border-[#E2E8F0] rounded-2xl p-4">
-                  <h5 className="text-xs font-bold text-[#172B4D] mb-3">Distribusi Sekolah per Jenjang</h5>
+                  <h5 className="text-xs font-bold text-[#172B4D] mb-3">Sekolah dalam direktori per jenjang</h5>
                   <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={previewReportData.miniBars}>
@@ -908,16 +854,14 @@ export const ReportsPage: React.FC = () => {
                 </div>
 
                 <div className="border border-[#E2E8F0] rounded-2xl p-4">
-                  <h5 className="text-xs font-bold text-[#172B4D] mb-3">Tren Rasio Siswa per Guru (2022–2026)</h5>
+                  <h5 className="text-xs font-bold text-[#172B4D] mb-3">Rasio Siswa per Guru menurut Wilayah</h5>
                   <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={miniLineData}>
-                        <XAxis dataKey="year" tick={{ fontSize: 10, fill: '#526579' }} />
+                        <XAxis dataKey="provinsi" interval="preserveStartEnd" tick={{ fontSize: 10, fill: '#526579' }} />
                         <YAxis tick={{ fontSize: 10, fill: '#526579' }} />
                         <Tooltip />
-                        <Line type="monotone" dataKey="Nasional" stroke="#0284C7" strokeWidth={2} dot={{ r: 3 }} />
-                        <Line type="monotone" dataKey="Jabar" stroke="#10B981" strokeWidth={2} dot={{ r: 3 }} />
-                        <Line type="monotone" dataKey="DKI" stroke="#F59E0B" strokeWidth={2} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="rasio" name="Siswa per guru" stroke="#0284C7" strokeWidth={2} dot={{ r: 3 }} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -934,9 +878,7 @@ export const ReportsPage: React.FC = () => {
                   2. Peta Sebaran & Statistik Wilayah
                 </h4>
                 <div className="h-56 flex items-center justify-center bg-[#F8FAFC] rounded-xl border border-[#EDF2F7] p-4">
-                  <svg viewBox="0 0 100 50" className="w-full h-full text-blue-500 fill-current opacity-80">
-                    <path d="M 5 15 L 20 25 L 12 35 Z M 25 35 L 55 38 L 50 42 Z M 65 20 L 85 22 L 80 30 Z" />
-                  </svg>
+                  <IndonesiaMap fills={fills} className="w-full h-full" />
                 </div>
               </div>
             </div>
@@ -947,7 +889,7 @@ export const ReportsPage: React.FC = () => {
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="border border-[#E2E8F0] rounded-2xl p-5">
                 <h4 className="text-xs font-bold text-[#0F2942] uppercase tracking-wider mb-2">
-                  3. Indikator Standar Mutu Pendidikan
+                  3. Skor kinerja wilayah
                 </h4>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
@@ -955,7 +897,7 @@ export const ReportsPage: React.FC = () => {
                       <PolarGrid />
                       <PolarAngleAxis dataKey="subject" />
                       <PolarRadiusAxis />
-                      <Radar name="Skor Mutu" dataKey="A" stroke="#25A9A1" fill="#25A9A1" fillOpacity={0.6} />
+                      <Radar name="Skor wilayah" dataKey="A" stroke="#25A9A1" fill="#25A9A1" fillOpacity={0.6} />
                     </RadarChart>
                   </ResponsiveContainer>
                 </div>
@@ -981,13 +923,7 @@ export const ReportsPage: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F1F5F9]">
-                    {[
-                      { prov: 'Jawa Barat', sek: '18.254', sis: '8.421.235', gur: '345.812', rasio: '24,4' },
-                      { prov: 'Jawa Timur', sek: '15.892', sis: '6.982.114', gur: '281.004', rasio: '24,9' },
-                      { prov: 'Jawa Tengah', sek: '12.840', sis: '5.421.773', gur: '213.112', rasio: '25,4' },
-                      { prov: 'DKI Jakarta', sek: '8.412', sis: '4.125.662', gur: '162.884', rasio: '25,3' },
-                      { prov: 'Sumatera Utara', sek: '7.621', sis: '2.984.331', gur: '118.542', rasio: '25,2' },
-                    ].map((row) => (
+                    {regionRows.map((row) => (
                       <tr key={row.prov} className="hover:bg-gray-50">
                         <td className="py-2 px-3 font-bold text-[#172B4D]">{row.prov}</td>
                         <td className="py-2 px-3 text-right font-medium">{row.sek}</td>
@@ -1099,52 +1035,12 @@ export const ReportsPage: React.FC = () => {
                 </p>
               </div>
 
-              {/* Mini visual mockup inside card */}
-              <div className="h-16 my-2 bg-white rounded-xl border border-[#F0F4F8] p-1 flex items-center justify-center overflow-hidden">
-                {tpl.type === 'bars' && (
-                  <div className="flex items-end gap-1 h-12 w-full px-2">
-                    {[35, 50, 40, 75, 85].map((h, i) => (
-                      <div
-                        key={i}
-                        className="flex-1 rounded-t-xs"
-                        style={{
-                          height: `${h}%`,
-                          backgroundColor: ['#0284c7', '#06b6d4', '#10b981', '#f59e0b', '#8b5cf6'][i],
-                        }}
-                      />
-                    ))}
-                  </div>
-                )}
-                {tpl.type === 'map' && (
-                  <svg viewBox="0 0 100 50" className="w-full h-full text-blue-500 fill-current opacity-70">
-                    <path d="M 10 15 L 25 25 L 15 35 Z M 30 35 L 60 38 L 55 42 Z M 70 20 L 90 22 L 85 30 Z" />
-                  </svg>
-                )}
-                {tpl.type === 'stacked' && (
-                  <div className="flex items-end gap-1.5 h-12 w-full px-2">
-                    {[60, 80, 50, 70, 40].map((h, i) => (
-                      <div key={i} className="flex-1 bg-purple-100 rounded-t-xs relative overflow-hidden" style={{ height: `${h}%` }}>
-                        <div className="absolute inset-x-0 bottom-0 bg-purple-500 h-1/2" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {tpl.type === 'radar' && (
-                  <div className="w-12 h-12 rounded-full border border-emerald-300 flex items-center justify-center bg-emerald-50/50">
-                    <div className="w-7 h-7 rounded-full border border-emerald-400 bg-emerald-100/50" />
-                  </div>
-                )}
-                {tpl.type === 'scatter-map' && (
-                  <div className="relative w-full h-full flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 absolute left-4 top-2" />
-                    <span className="w-2 h-2 rounded-full bg-blue-600 absolute left-8 top-5" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-700 absolute left-14 top-4" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400 absolute left-20 top-3" />
-                  </div>
-                )}
-                {tpl.type === 'donut' && (
-                  <div className="w-10 h-10 rounded-full border-4 border-[#0D9488] border-t-[#F59E0B] border-r-[#8B5CF6]" />
-                )}
+              <div className="h-16 my-2 flex items-end gap-1" aria-label="Jumlah sekolah per wilayah">
+                {data.regions.map(region => (
+                  <div key={region.id} className="flex-1 rounded-t bg-[#25A9A1]"
+                    title={`${region.name} · ${region.totalSchools.toLocaleString('id-ID')}`}
+                    style={{ height: `${100 * region.totalSchools / Math.max(1, ...data.regions.map(r => r.totalSchools))}%` }} />
+                ))}
               </div>
 
               {/* Link to route slug */}
@@ -1173,7 +1069,7 @@ export const ReportsPage: React.FC = () => {
             </p>
           </div>
           <button
-            onClick={handleGenerateCustomReport}
+            onClick={() => handleGenerateCustomReport()}
             className="flex items-center gap-1 px-3 py-1.5 bg-white border border-[#DCE5EF] rounded-xl text-xs font-semibold text-[#526579] hover:bg-gray-50 cursor-pointer shadow-2xs"
           >
             <Download className="w-3.5 h-3.5 text-[#25A9A1]" />
@@ -1208,12 +1104,12 @@ export const ReportsPage: React.FC = () => {
               </div>
               <div>
                 <h4 className="text-xs font-bold text-[#172B4D]">{previewReportData.title}</h4>
-                <div className="text-[9px] text-gray-400">Wilayah: {previewReportData.scopeName} • {previewReportData.period}</div>
+                <div className="text-[9px] text-gray-400">Wilayah: {previewReportData.scopeName} • {customPeriode}</div>
               </div>
             </div>
             <div className="text-right text-[9px] text-gray-400">
               <div>Periode</div>
-              <div className="font-semibold text-gray-600">{previewReportData.period}</div>
+              <div className="font-semibold text-gray-600">{customPeriode}</div>
             </div>
           </div>
 
@@ -1241,7 +1137,7 @@ export const ReportsPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
             {/* Mini Panel 1: Bar chart */}
             <div className="border border-gray-100 rounded-xl p-2">
-              <div className="text-[9px] font-bold text-[#172B4D] mb-1">Jumlah Sekolah per Jenjang</div>
+              <div className="text-[9px] font-bold text-[#172B4D] mb-1">Sekolah di direktori per jenjang</div>
               <div className="h-24">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={previewReportData.miniBars} margin={{ top: 5, right: 0, left: -25, bottom: 0 }}>
@@ -1255,16 +1151,11 @@ export const ReportsPage: React.FC = () => {
 
             {/* Mini Panel 2: Peta Sebaran */}
             <div className="border border-gray-100 rounded-xl p-2 flex flex-col justify-between">
-              <div className="text-[9px] font-bold text-[#172B4D]">Sebaran Sekolah per Provinsi</div>
+              <div className="text-[9px] font-bold text-[#172B4D]">Sebaran Sekolah per Pulau</div>
               <div className="h-16 flex items-center justify-center">
-                <svg viewBox="0 0 100 50" className="w-full h-full text-blue-400 fill-current">
-                  <path d="M 5 15 L 20 25 L 12 35 Z M 25 35 L 55 38 L 50 42 Z M 65 20 L 85 22 L 80 30 Z" />
-                </svg>
+                <IndonesiaMap fills={fills} className="w-full h-full" />
               </div>
               <div className="flex items-center justify-center gap-1.5 text-[7px] text-gray-400">
-                <span>● &lt; 1.000</span>
-                <span>● 1.000–5.000</span>
-                <span>● &gt; 10.000</span>
               </div>
             </div>
 
@@ -1274,11 +1165,9 @@ export const ReportsPage: React.FC = () => {
               <div className="h-24">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={miniLineData} margin={{ top: 5, right: 0, left: -25, bottom: 0 }}>
-                    <XAxis dataKey="year" tick={{ fontSize: 7, fill: '#526579' }} />
+                    <XAxis dataKey="provinsi" interval="preserveStartEnd" tick={{ fontSize: 7, fill: '#526579' }} />
                     <YAxis tick={{ fontSize: 7, fill: '#526579' }} />
-                    <Line type="monotone" dataKey="Nasional" stroke="#3B82F6" strokeWidth={1} dot={false} />
-                    <Line type="monotone" dataKey="Jabar" stroke="#10B981" strokeWidth={1} dot={false} />
-                    <Line type="monotone" dataKey="DKI" stroke="#F59E0B" strokeWidth={1} dot={false} />
+                    <Line type="monotone" dataKey="rasio" name="Siswa per guru" stroke="#3B82F6" strokeWidth={1} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -1530,11 +1419,7 @@ export const ReportsPage: React.FC = () => {
               className="w-full bg-[#F5F8FC] border border-[#DCE5EF] text-xs font-medium rounded-xl px-3 py-2 text-[#172B4D] outline-none cursor-pointer"
             >
               <option>Semua Provinsi</option>
-              <option>Jawa Barat</option>
-              <option>Jawa Timur</option>
-              <option>Jawa Tengah</option>
-              <option>DKI Jakarta</option>
-              <option>Sumatera Utara</option>
+              {data.regions.map(row => <option key={row.id}>{row.name}</option>)}
             </select>
           </div>
           <div>
@@ -1568,15 +1453,7 @@ export const ReportsPage: React.FC = () => {
           </div>
           <div>
             <label className="block text-[11px] font-bold text-gray-400 mb-1">Periode</label>
-            <select
-              value={customPeriode}
-              onChange={(e) => setCustomPeriode(e.target.value)}
-              className="w-full bg-[#F5F8FC] border border-[#DCE5EF] text-xs font-medium rounded-xl px-3 py-2 text-[#172B4D] outline-none cursor-pointer"
-            >
-              <option>2026</option>
-              <option>2025</option>
-              <option>2024</option>
-            </select>
+            <span className="text-xs font-medium">{customPeriode}</span>
           </div>
           <div>
             <label className="block text-[11px] font-bold text-gray-400 mb-1">Tipe Visualisasi</label>
@@ -1697,7 +1574,7 @@ export const ReportsPage: React.FC = () => {
 
           <div className="shrink-0 w-full md:w-64">
             <button
-              onClick={handleGenerateCustomReport}
+              onClick={() => handleGenerateCustomReport()}
               disabled={isExporting}
               className="w-full py-3 rounded-xl bg-[#25A9A1] hover:bg-[#1f8c85] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
             >
@@ -1748,9 +1625,7 @@ export const ReportsPage: React.FC = () => {
                     onChange={(e) => setEditPeriod(e.target.value)}
                     className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#DCE5EF] rounded-xl text-xs font-semibold text-[#172B4D] outline-none"
                   >
-                    <option>2026</option>
-                    <option>2025</option>
-                    <option>2024</option>
+                    <option>{customPeriode}</option>
                   </select>
                 </div>
 
@@ -1803,4 +1678,4 @@ export const ReportsPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

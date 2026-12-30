@@ -94,562 +94,41 @@ export interface ModalActivityItem {
   target: string;
 }
 
-export const GANTT_PROGRAMS: GanttProgram[] = [
-  {
-    id: 'prog-1',
-    num: 1,
-    name: 'Penerimaan Peserta Didik Baru (PPDB)',
-    category: 'PPDB',
-    startDate: '01 Jan 2026',
-    endDate: '30 Jun 2026',
-    duration: '181 hari',
-    startMonthIdx: 0,
-    endMonthIdx: 5,
-    color: '#0284C7',
-    status: 'Berjalan',
-    progress: 40,
-    description: 'Rangkaian seleksi dan penerimaan siswa baru jenjang SD, SMP, SMA, dan SMK secara serentak.',
-    organizer: 'Dinas Pendidikan & Kemendikdasmen',
-    target: 'Calon Peserta Didik Baru se-Indonesia',
-    subTasks: [
-      {
-        id: 'sub-1-1',
-        name: 'Sosialisasi PPDB',
-        programId: 'prog-1',
-        category: 'PPDB',
-        startDate: '01 Jan 2026',
-        endDate: '31 Jan 2026',
-        duration: '31 hari',
-        startMonthIdx: 0,
-        endMonthIdx: 0.9,
-        color: '#38BDF8',
-        status: 'Selesai',
-        progress: 100,
-        description: 'Penyuluhan juknis jalur zonasi, afirmasi, perpindahan tugas orang tua, dan prestasi.',
-        organizer: 'Panitia PPDB Daerah',
-        target: 'Orang tua dan sekolah',
-      },
-      {
-        id: 'sub-1-2',
-        name: 'Pendaftaran PPDB',
-        programId: 'prog-1',
-        category: 'PPDB',
-        startDate: '01 Feb 2026',
-        endDate: '28 Feb 2026',
-        duration: '28 hari',
-        startMonthIdx: 1,
-        endMonthIdx: 1.9,
-        color: '#38BDF8',
-        status: 'Berjalan',
-        progress: 65,
-        description: 'Pengajuan akun, aktivasi token, dan pemilihan sekolah pilihan secara daring.',
-        organizer: 'Portal PPDB Online',
-        target: 'Calon Siswa Baru',
-      },
-      {
-        id: 'sub-1-3',
-        name: 'Seleksi PPDB',
-        programId: 'prog-1',
-        category: 'PPDB',
-        startDate: '01 Mar 2026',
-        endDate: '31 Mar 2026',
-        duration: '31 hari',
-        startMonthIdx: 2,
-        endMonthIdx: 2.9,
-        color: '#38BDF8',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Pemeringkatan otomatis berdasarkan jarak domisili, nilai rapor, dan sertifikat prestasi.',
-        organizer: 'Sistem Seleksi Terpusat',
-        target: 'Pendaftar Terverifikasi',
-      },
-      {
-        id: 'sub-1-4',
-        name: 'Pengumuman PPDB',
-        programId: 'prog-1',
-        category: 'PPDB',
-        startDate: '01 Apr 2026',
-        endDate: '07 Apr 2026',
-        duration: '7 hari',
-        startMonthIdx: 3,
-        endMonthIdx: 3.25,
-        color: '#0284C7',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Publikasi hasil akhir seleksi calon siswa yang diterima di tiap satuan pendidikan.',
-        organizer: 'Dinas Pendidikan',
-        target: 'Publik & Sekolah',
-      },
-      {
-        id: 'sub-1-5',
-        name: 'Daftar Ulang',
-        programId: 'prog-1',
-        category: 'PPDB',
-        startDate: '08 Apr 2026',
-        endDate: '30 Apr 2026',
-        duration: '23 hari',
-        startMonthIdx: 3.25,
-        endMonthIdx: 3.9,
-        color: '#38BDF8',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Penyelesaian administrasi dan pemberkasan ulang siswa yang telah diterima.',
-        organizer: 'Satuan Pendidikan Masing-masing',
-        target: 'Siswa Diterima',
-      },
-    ],
-  },
-  {
-    id: 'prog-2',
-    num: 2,
-    name: 'Pelaksanaan Kegiatan Belajar Mengajar',
-    category: 'Pembelajaran',
-    startDate: '05 Jan 2026',
-    endDate: '18 Des 2026',
-    duration: '348 hari',
-    startMonthIdx: 0.15,
-    endMonthIdx: 11.6,
-    color: '#059669',
-    status: 'Berjalan',
-    progress: 35,
-    description: 'Siklus pembelajaran terstruktur Kurikulum Merdeka semester genap dan ganjil.',
-    organizer: 'Ditjen Guru dan Tenaga Kependidikan',
-    target: 'Guru dan Siswa',
-    subTasks: [
-      {
-        id: 'sub-2-1',
-        name: 'Orientasi Siswa Baru (MPLS)',
-        programId: 'prog-2',
-        category: 'Pembelajaran',
-        startDate: '05 Jan 2026',
-        endDate: '15 Jan 2026',
-        duration: '11 hari',
-        startMonthIdx: 0.1,
-        endMonthIdx: 0.5,
-        color: '#34D399',
-        status: 'Selesai',
-        progress: 100,
-        description: 'Pengenalan lingkungan sekolah, tata tertib, dan bimbingan konseling awal semester.',
-        organizer: 'Komite Kesiswaan & OSIS',
-        target: 'Siswa Baru',
-      },
-      {
-        id: 'sub-2-2',
-        name: 'Evaluasi Belajar Semester Genap',
-        programId: 'prog-2',
-        category: 'Pembelajaran',
-        startDate: '10 Jan 2026',
-        endDate: '20 Jan 2026',
-        duration: '11 hari',
-        startMonthIdx: 0.3,
-        endMonthIdx: 0.65,
-        color: '#34D399',
-        status: 'Selesai',
-        progress: 100,
-        description: 'Review capaian pembelajaran dan penyusunan modul ajar terdiferensiasi.',
-        organizer: 'Musyawarah Guru Mapel',
-        target: 'Dewan Guru',
-      },
-      {
-        id: 'sub-2-3',
-        name: 'Semester Ganjil 2026/2027',
-        programId: 'prog-2',
-        category: 'Pembelajaran',
-        startDate: '13 Jul 2026',
-        endDate: '04 Des 2026',
-        duration: '145 hari',
-        startMonthIdx: 6.4,
-        endMonthIdx: 11.1,
-        color: '#34D399',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Pelaksanaan KBM efektif semester ganjil tahun ajaran baru.',
-        organizer: 'Seluruh Sekolah',
-        target: 'Siswa SD - SMA/SMK',
-      },
-      {
-        id: 'sub-2-4',
-        name: 'Penilaian Akhir Semester',
-        programId: 'prog-2',
-        category: 'Pembelajaran',
-        startDate: '07 Des 2026',
-        endDate: '18 Des 2026',
-        duration: '12 hari',
-        startMonthIdx: 11.2,
-        endMonthIdx: 11.6,
-        color: '#34D399',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Asesmen sumatif akhir semester dan pelaporan hasil belajar (Rapor).',
-        organizer: 'Satuan Pendidikan',
-        target: 'Siswa',
-      },
-    ],
-  },
-  {
-    id: 'prog-3',
-    num: 3,
-    name: 'Ujian Nasional & Asesmen Terpadu',
-    category: 'Ujian',
-    startDate: '15 Jan 2026',
-    endDate: '30 Apr 2026',
-    duration: '106 hari',
-    startMonthIdx: 0.5,
-    endMonthIdx: 3.9,
-    color: '#7C3AED',
-    status: 'Berjalan',
-    progress: 30,
-    description: 'Asesmen Nasional, UTBK-SNBT, dan evaluasi capaian mutu literasi serta numerasi.',
-    organizer: 'Badan Standar, Kurikulum, & Asesmen Pendidikan',
-    target: 'Peserta Ujian Nasional',
-    subTasks: [
-      {
-        id: 'sub-3-1',
-        name: 'Simulasi Sistem Ujian CBT',
-        programId: 'prog-3',
-        category: 'Ujian',
-        startDate: '15 Jan 2026',
-        endDate: '25 Jan 2026',
-        duration: '11 hari',
-        startMonthIdx: 0.5,
-        endMonthIdx: 0.8,
-        color: '#C084FC',
-        status: 'Selesai',
-        progress: 100,
-        description: 'Uji beban server dan kesiapan infrastruktur komputer laboratorium sekolah.',
-        organizer: 'Pusmenjar',
-        target: 'Sekolah Penyelenggara',
-      },
-      {
-        id: 'sub-3-2',
-        name: 'Try Out Asesmen Nasional',
-        programId: 'prog-3',
-        category: 'Ujian',
-        startDate: '01 Mar 2026',
-        endDate: '31 Mar 2026',
-        duration: '31 hari',
-        startMonthIdx: 2,
-        endMonthIdx: 2.9,
-        color: '#C084FC',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Simulasi asesmen kompetensi minimum bagi siswa kelas 5, 8, dan 11.',
-        organizer: 'Musyawarah Kerja Kepala Sekolah',
-        target: 'Siswa Peserta Ujian',
-      },
-      {
-        id: 'sub-3-3',
-        name: 'Pelaksanaan Ujian Nasional',
-        programId: 'prog-3',
-        category: 'Ujian',
-        startDate: '01 Apr 2026',
-        endDate: '30 Apr 2026',
-        duration: '30 hari',
-        startMonthIdx: 3,
-        endMonthIdx: 3.9,
-        color: '#C084FC',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Pelaksanaan asesmen sumatif terstandar nasional secara digital.',
-        organizer: 'Kemendikbudristek',
-        target: 'Siswa Tingkat Akhir',
-      },
-    ],
-  },
-  {
-    id: 'prog-4',
-    num: 4,
-    name: 'Program Beasiswa Pendidikan',
-    category: 'Beasiswa',
-    startDate: '01 Feb 2026',
-    endDate: '31 Mei 2026',
-    duration: '120 hari',
-    startMonthIdx: 1,
-    endMonthIdx: 4.9,
-    color: '#D97706',
-    status: 'Berjalan',
-    progress: 45,
-    description: 'Penyaluran Program Indonesia Pintar (PIP), beasiswa afirmasi, dan talenta berprestasi.',
-    organizer: 'Puslapdik Kemendikbud',
-    target: 'Siswa Kategori Kurang Mampu & Berprestasi',
-    subTasks: [
-      {
-        id: 'sub-4-1',
-        name: 'Pendaftaran Beasiswa PIP',
-        programId: 'prog-4',
-        category: 'Beasiswa',
-        startDate: '01 Feb 2026',
-        endDate: '31 Mar 2026',
-        duration: '59 hari',
-        startMonthIdx: 1,
-        endMonthIdx: 2.9,
-        color: '#FBBF24',
-        status: 'Berjalan',
-        progress: 55,
-        description: 'Pengusulan DTKS dan verifikasi kelayakan calon penerima bantuan pendidikan.',
-        organizer: 'Puslapdik & Sekolah',
-        target: 'Siswa Eligible',
-      },
-      {
-        id: 'sub-4-2',
-        name: 'Seleksi Berkas & Verifikasi',
-        programId: 'prog-4',
-        category: 'Beasiswa',
-        startDate: '01 Apr 2026',
-        endDate: '30 Apr 2026',
-        duration: '30 hari',
-        startMonthIdx: 3,
-        endMonthIdx: 3.9,
-        color: '#FBBF24',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Pencocokan data kependudukan dan validasi rekening simpanan pelajar.',
-        organizer: 'Bank Himbara & Tim Verifikator',
-        target: 'Pendaftar Beasiswa',
-      },
-      {
-        id: 'sub-4-3',
-        name: 'Pengumuman & Pencairan',
-        programId: 'prog-4',
-        category: 'Beasiswa',
-        startDate: '01 Mei 2026',
-        endDate: '31 Mei 2026',
-        duration: '31 hari',
-        startMonthIdx: 4,
-        endMonthIdx: 4.9,
-        color: '#FBBF24',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Penerbitan SK penerima dan penyaluran dana langsung ke rekening siswa.',
-        organizer: 'Kemendikbud',
-        target: 'Penerima Beasiswa',
-      },
-    ],
-  },
-  {
-    id: 'prog-5',
-    num: 5,
-    name: 'Infrastruktur & Digitalisasi Sekolah',
-    category: 'Infrastruktur',
-    startDate: '15 Jan 2026',
-    endDate: '31 Agu 2026',
-    duration: '229 hari',
-    startMonthIdx: 0.5,
-    endMonthIdx: 7.9,
-    color: '#06B6D4',
-    status: 'Berjalan',
-    progress: 35,
-    description: 'Peningkatan sarana digital sekolah, laboratorium TIK, dan konektivitas daerah 3T.',
-    organizer: 'Biro Umum & Pengadaan Barang/Jasa',
-    target: 'Sekolah Sasaran Transformasi Digital',
-    subTasks: [
-      {
-        id: 'sub-5-1',
-        name: 'Pengadaan Perangkat TIK',
-        programId: 'prog-5',
-        category: 'Infrastruktur',
-        startDate: '15 Jan 2026',
-        endDate: '15 Apr 2026',
-        duration: '91 hari',
-        startMonthIdx: 0.5,
-        endMonthIdx: 3.5,
-        color: '#22D3EE',
-        status: 'Berjalan',
-        progress: 50,
-        description: 'Distribusi Chromebook, proyektor nirkabel, dan modem internet satelit.',
-        organizer: 'Ditjen Paudasmen',
-        target: 'Laboratorium Sekolah',
-      },
-      {
-        id: 'sub-5-2',
-        name: 'Peningkatan Jaringan Internet',
-        programId: 'prog-5',
-        category: 'Infrastruktur',
-        startDate: '01 Mei 2026',
-        endDate: '31 Agu 2026',
-        duration: '123 hari',
-        startMonthIdx: 4,
-        endMonthIdx: 7.9,
-        color: '#22D3EE',
-        status: 'Belum Mulai',
-        progress: 0,
-        description: 'Pemasangan fiber optik dan penguatan sinyal BTS seluler sekolah terpencil.',
-        organizer: 'Kemenkomdigi & Kemendikbud',
-        target: 'Sekolah Daerah 3T',
-      },
-    ],
-  },
-  {
-    id: 'prog-6',
-    num: 6,
-    name: 'Pengembangan & Pelatihan Guru',
-    category: 'Lainnya',
-    startDate: '08 Jan 2026',
-    endDate: '28 Jan 2026',
-    duration: '21 hari',
-    startMonthIdx: 0.25,
-    endMonthIdx: 0.9,
-    color: '#94A3B8',
-    status: 'Selesai',
-    progress: 100,
-    description: 'Pelatihan berkelanjutan guru penggerak, kepala sekolah, dan pengawas.',
-    organizer: 'Balai Guru Penggerak (BGP)',
-    target: 'Tenaga Pendidik',
-    subTasks: [
-      {
-        id: 'sub-6-1',
-        name: 'Pelatihan Guru Inspiratif',
-        programId: 'prog-6',
-        category: 'Lainnya',
-        startDate: '08 Jan 2026',
-        endDate: '28 Jan 2026',
-        duration: '21 hari',
-        startMonthIdx: 0.25,
-        endMonthIdx: 0.9,
-        color: '#CBD5E1',
-        status: 'Selesai',
-        progress: 100,
-        description: 'Workshop pemanfaatan kecerdasan buatan (AI) dalam pembuatan materi pembelajaran interaktif.',
-        organizer: 'Balai Penjaminan Mutu Pendidikan',
-        target: 'Guru Terdaftar',
-      },
-    ],
-  },
-];
-
-// Flat activities dataset (18 activities)
-export const ALL_ACTIVITIES = GANTT_PROGRAMS.flatMap((prog) =>
-  prog.subTasks.map((sub, sIdx) => ({
-    id: `${prog.num}-${sIdx + 1}`,
-    name: sub.name,
-    programName: prog.name,
-    category: prog.category,
-    start: sub.startDate,
-    end: sub.endDate,
-    duration: sub.duration,
-    status: sub.status,
-    progress: sub.progress,
-    color: prog.color,
-    description: sub.description,
-    organizer: sub.organizer,
-    target: sub.target,
-  }))
-);
-
-// 7 Key milestones
-export const MILESTONES_2026 = [
-  {
-    id: 'm-1',
-    date: '1 Jan 2026',
-    title: 'Mulai Sosialisasi PPDB Nasional',
-    color: '#0284C7',
-    category: 'PPDB',
-    description: 'Dimulainya publikasi pedoman petunjuk teknis penerimaan siswa baru seluruh jalur.',
-    organizer: 'Kementerian Pendidikan Dasar & Menengah',
-  },
-  {
-    id: 'm-2',
-    date: '1 Feb 2026',
-    title: 'Pembukaan Pendaftaran PPDB',
-    color: '#10B981',
-    category: 'PPDB',
-    description: 'Pembukaan registrasi akun calon siswa baru melalui platform terintegrasi provinsi.',
-    organizer: 'Dinas Pendidikan Provinsi & Kabupaten/Kota',
-  },
-  {
-    id: 'm-3',
-    date: '1 Apr 2026',
-    title: 'Pengumuman Hasil Seleksi PPDB',
-    color: '#F59E0B',
-    category: 'PPDB',
-    description: 'Pengumuman serentak hasil verifikasi berkas dan kuota zonasi peserta didik.',
-    organizer: 'Panitia PPDB Terpusat',
-  },
-  {
-    id: 'm-4',
-    date: '1 Apr 2026',
-    title: 'Pelaksanaan Ujian Nasional',
-    color: '#0284C7',
-    category: 'Ujian',
-    description: 'Pelaksanaan serentak asesmen sumatif akhir jenjang berbasis komputer.',
-    organizer: 'Badan Standar Nasional Pendidikan',
-  },
-  {
-    id: 'm-5',
-    date: '13 Jul 2026',
-    title: 'Mulai Semester Ganjil 2026/2027',
-    color: '#10B981',
-    category: 'Pembelajaran',
-    description: 'Hari pertama tahun ajaran baru 2026/2027 bagi seluruh jenjang pendidikan di Indonesia.',
-    organizer: 'Satuan Pendidikan Nasional',
-  },
-  {
-    id: 'm-6',
-    date: '4 Des 2026',
-    title: 'Akhir Semester Ganjil',
-    color: '#25A9A1',
-    category: 'Pembelajaran',
-    description: 'Penuntasan seluruh agenda pembelajaran dan evaluasi modul ajar semester ganjil.',
-    organizer: 'Dewan Guru & Manajemen Sekolah',
-  },
-  {
-    id: 'm-7',
-    date: '31 Des 2026',
-    title: 'Akhir Tahun Ajaran Kalender',
-    color: '#25A9A1',
-    category: 'Lainnya',
-    description: 'Tutup buku kalender akademik tahun 2026 dan konsolidasi rapor digital Dapodik.',
-    organizer: 'Pusdatin Kemendikbudristek',
-  },
-];
+import { withData, getCards, chartColors } from '../../hooks/useDashboard';
 
 const MONTHS_LIST = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+type Program = { id: string; name: string; category: string; owner: string; startDate: string; endDate: string; status: string; progress: number };
 
-// Chart Data 1: Monthly Workload / Active Activities per Month
-export const MONTHLY_WORKLOAD_DATA = [
-  { month: 'Jan', count: 6, color: '#38BDF8', highlight: false },
-  { month: 'Feb', count: 8, color: '#38BDF8', highlight: false },
-  { month: 'Mar', count: 11, color: '#0284C7', highlight: true }, // Peak 1
-  { month: 'Apr', count: 10, color: '#0284C7', highlight: true }, // Peak 2
-  { month: 'Mei', count: 7, color: '#38BDF8', highlight: false },
-  { month: 'Jun', count: 5, color: '#94A3B8', highlight: false }, // Low
-  { month: 'Jul', count: 8, color: '#10B981', highlight: false },
-  { month: 'Agu', count: 6, color: '#10B981', highlight: false },
-  { month: 'Sep', count: 7, color: '#10B981', highlight: false },
-  { month: 'Okt', count: 8, color: '#10B981', highlight: false },
-  { month: 'Nov', count: 6, color: '#10B981', highlight: false },
-  { month: 'Des', count: 4, color: '#94A3B8', highlight: false }, // Low
-];
-
-// Chart Data 2: S-Curve Progress Trajectory (Planned vs Actual Target)
-export const SCURVE_PROGRESS_DATA = [
-  { month: 'Jan', target: 8, actual: 12 },
-  { month: 'Feb', target: 18, actual: 24 },
-  { month: 'Mar', target: 30, actual: 35 },
-  { month: 'Apr', target: 45, actual: 48 },
-  { month: 'Mei', target: 58, actual: null },
-  { month: 'Jun', target: 68, actual: null },
-  { month: 'Jul', target: 76, actual: null },
-  { month: 'Agu', target: 84, actual: null },
-  { month: 'Sep', target: 90, actual: null },
-  { month: 'Okt', target: 94, actual: null },
-  { month: 'Nov', target: 98, actual: null },
-  { month: 'Des', target: 100, actual: null },
-];
-
-// Chart Data 3: Operational Days by Program Category
-export const DURATION_BY_CATEGORY_DATA = [
-  { category: 'Pembelajaran', days: 348, color: '#10B981' },
-  { category: 'Infrastruktur', days: 229, color: '#06B6D4' },
-  { category: 'PPDB', days: 181, color: '#0284C7' },
-  { category: 'Beasiswa', days: 120, color: '#F59E0B' },
-  { category: 'Ujian', days: 106, color: '#7C3AED' },
-  { category: 'Lainnya', days: 21, color: '#94A3B8' },
-];
-
-export const TimelinePage: React.FC = () => {
-  // Top Navigation Category Tabs
+export const TimelinePage = withData('timeline', () =>
+  getCards<{ 'program-timeline': Program[] }>('timeline'), ({ data }) => {
   const [activeTab, setActiveTab] = useState('Program Nasional');
+  const categories = [...new Set(data['program-timeline'].map(row => row.category))];
+  const GANTT_PROGRAMS: GanttProgram[] = useMemo(() => data['program-timeline']
+    .filter(row => activeTab === 'Program Nasional' || row.category === activeTab)
+    .map((row, index) => {
+      const start = new Date(row.startDate);
+      const end = new Date(row.endDate);
+      return {
+        ...row, num: index + 1, color: chartColors[index % chartColors.length],
+        startMonthIdx: start.getUTCMonth(), endMonthIdx: end.getUTCMonth(),
+        duration: `${1 + (end.getTime() - start.getTime()) / 86400000} hari`,
+        status: row.status === 'completed' ? 'Selesai' : row.status === 'ongoing' ? 'Berjalan' : 'Belum Mulai',
+        organizer: row.owner, target: '–', description: row.category, subTasks: [],
+      };
+    }), [data, activeTab]);
+  const ALL_ACTIVITIES = useMemo(() => GANTT_PROGRAMS.map(row => ({
+    ...row, start: row.startDate, end: row.endDate,
+  })), [GANTT_PROGRAMS]);
+  const year = data['program-timeline'][0]?.startDate.slice(0, 4);
+  const programCategories = useMemo(() => [...new Set(GANTT_PROGRAMS.map(row => row.category))], [GANTT_PROGRAMS]);
+  const MONTHLY_WORKLOAD_DATA = MONTHS_LIST.map((month, index) => ({
+    month, count: GANTT_PROGRAMS.filter(row => row.startMonthIdx <= index && row.endMonthIdx >= index).length,
+    color: '#25A9A1',
+  }));
+  const DURATION_BY_CATEGORY_DATA = programCategories.map((category, i) => ({
+    category, days: GANTT_PROGRAMS.filter(row => row.category === category)
+      .reduce((sum, row) => sum + parseInt(row.duration, 10), 0), color: chartColors[i % chartColors.length],
+  }));
 
   // View Mode: 'Gantt View' | 'Timeline View' | 'List View'
   const [viewMode, setViewMode] = useState<'Gantt View' | 'Timeline View' | 'List View'>('Gantt View');
@@ -658,16 +137,8 @@ export const TimelinePage: React.FC = () => {
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [granularity, setGranularity] = useState<'Bulan' | 'Minggu' | 'Hari'>('Bulan');
 
-  // "Timeline nya isi nya jgn dropdown kecuali nomor 1"
-  // Default: ONLY prog-1 is expanded (true), all others are false!
-  const [expandedPrograms, setExpandedPrograms] = useState<Record<string, boolean>>({
-    'prog-1': true,
-    'prog-2': false,
-    'prog-3': false,
-    'prog-4': false,
-    'prog-5': false,
-    'prog-6': false,
-  });
+  // Program expansion
+  const [expandedPrograms, setExpandedPrograms] = useState<Record<string, boolean>>({});
 
   const toggleProgram = (id: string) => {
     setExpandedPrograms((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -695,9 +166,8 @@ export const TimelinePage: React.FC = () => {
       if (searchActivity.trim()) {
         const q = searchActivity.toLowerCase();
         const matchesName = act.name.toLowerCase().includes(q);
-        const matchesProg = act.programName.toLowerCase().includes(q);
         const matchesDesc = act.description.toLowerCase().includes(q);
-        if (!matchesName && !matchesProg && !matchesDesc) return false;
+        if (!matchesName && !matchesDesc) return false;
       }
 
       if (filterCategory !== 'Semua Kategori' && act.category !== filterCategory) {
@@ -710,7 +180,7 @@ export const TimelinePage: React.FC = () => {
 
       return true;
     });
-  }, [searchActivity, filterCategory, filterStatus]);
+  }, [searchActivity, filterCategory, filterStatus, ALL_ACTIVITIES]);
 
   // Pagination for Daftar Kegiatan
   const totalItems = filteredActivities.length;
@@ -727,18 +197,13 @@ export const TimelinePage: React.FC = () => {
       return ALL_ACTIVITIES;
     }
     return ALL_ACTIVITIES.filter((a) => a.category === selectedSummaryProgram);
-  }, [selectedSummaryProgram]);
+  }, [selectedSummaryProgram, ALL_ACTIVITIES]);
 
   // Donut chart data calculations
   const programSummaryData = useMemo(() => {
-    const categoryCounts: Record<string, { count: number; color: string }> = {
-      PPDB: { count: 0, color: '#0284C7' },
-      Pembelajaran: { count: 0, color: '#10B981' },
-      Ujian: { count: 0, color: '#7C3AED' },
-      Beasiswa: { count: 0, color: '#F59E0B' },
-      Infrastruktur: { count: 0, color: '#06B6D4' },
-      Lainnya: { count: 0, color: '#94A3B8' },
-    };
+    const categoryCounts: Record<string, { count: number; color: string }> = Object.fromEntries(
+      programCategories.map((category, i) => [category, { count: 0, color: chartColors[i % chartColors.length] }]),
+    );
 
     summaryActivities.forEach((act) => {
       if (categoryCounts[act.category]) {
@@ -818,8 +283,8 @@ export const TimelinePage: React.FC = () => {
       title: item.name,
       programName: item.programName,
       category: item.category,
-      startDate: item.startDate || item.start || '2026',
-      endDate: item.endDate || item.end || '2026',
+      startDate: item.startDate || item.start || '–',
+      endDate: item.endDate || item.end || '–',
       duration: item.duration,
       status: item.status,
       progress: item.progress,
@@ -840,18 +305,15 @@ export const TimelinePage: React.FC = () => {
 
       {/* 2. Top Category Pills Strip (Standard Navy #0F2942 & rounded-xl) */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
-        {[
-          'Program Nasional',
-          'Kalender Akademik',
-          'Pendaftaran',
-          'Ujian Nasional',
-          'Infrastruktur',
-          'Beasiswa',
-          'Kegiatan Lainnya',
-        ].map((tab) => (
+        {['Program Nasional', ...categories].map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => {
+              setActiveTab(tab);
+              setSelectedSummaryProgram('Semua Program');
+              setFilterCategory('Semua Kategori');
+              setCurrentPage(1);
+            }}
             className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer shadow-2xs ${
               activeTab === tab
                 ? 'bg-[#0F2942] text-white shadow-xs font-bold'
@@ -872,7 +334,7 @@ export const TimelinePage: React.FC = () => {
               <Layers className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#172B4D]">Timeline Program Nasional 2026</h3>
+              <h3 className="text-sm font-bold text-[#172B4D]">Timeline Program Nasional {year}</h3>
               <p className="text-[11px] text-[#526579]">
                 Klik pada bar atau kegiatan untuk melihat rincian detail modal
               </p>
@@ -1023,7 +485,7 @@ export const TimelinePage: React.FC = () => {
                 {/* Header: Months 2026 */}
                 <div className="bg-[#F8FAFC] border-b border-[#DCE5EF] text-center text-xs font-bold text-[#526579]">
                   <div className="py-1 text-[10px] font-bold text-gray-400 border-b border-[#F0F4F8]">
-                    Tahun 2026
+                    Tahun {year}
                   </div>
                   <div className="grid grid-cols-12 text-[11px]">
                     {MONTHS_LIST.map((m) => (
@@ -1106,13 +568,13 @@ export const TimelinePage: React.FC = () => {
           <div className="space-y-6 p-2">
             <div className="flex items-center justify-between pb-2 border-b border-[#F0F4F8]">
               <div>
-                <h4 className="text-sm font-bold text-[#172B4D]">Roadmap Pelaksanaan Kegiatan 2026</h4>
+                <h4 className="text-sm font-bold text-[#172B4D]">Roadmap Pelaksanaan Kegiatan {year}</h4>
                 <p className="text-xs text-[#526579]">
-                  Urutan kronologis program dan sub-kegiatan pendidikan sepanjang tahun 2026
+                  Urutan kronologis program dan sub-kegiatan pendidikan sepanjang tahun {year}
                 </p>
               </div>
               <span className="px-3 py-1 bg-[#E6F8F6] text-[#25A9A1] rounded-xl text-xs font-bold">
-                18 Tahapan Terjadwal
+                {ALL_ACTIVITIES.length} Tahapan Terjadwal
               </span>
             </div>
 
@@ -1189,7 +651,7 @@ export const TimelinePage: React.FC = () => {
                 </p>
               </div>
               <span className="text-xs font-bold text-[#0F2942] bg-[#F1F5F9] px-3 py-1.5 rounded-xl">
-                6 Program Induk • 18 Sub-kegiatan
+                {GANTT_PROGRAMS.length} program
               </span>
             </div>
 
@@ -1331,12 +793,7 @@ export const TimelinePage: React.FC = () => {
               className="bg-[#F5F8FC] border border-[#DCE5EF] text-xs font-semibold rounded-xl px-3 py-1.5 text-[#172B4D] outline-none cursor-pointer"
             >
               <option value="Semua Kategori">Semua Kategori</option>
-              <option value="PPDB">PPDB</option>
-              <option value="Pembelajaran">Pembelajaran</option>
-              <option value="Ujian">Ujian</option>
-              <option value="Beasiswa">Beasiswa</option>
-              <option value="Infrastruktur">Infrastruktur</option>
-              <option value="Lainnya">Lainnya</option>
+              {programCategories.map(category => <option key={category}>{category}</option>)}
             </select>
 
             {/* Status Filter Dropdown */}
@@ -1363,7 +820,6 @@ export const TimelinePage: React.FC = () => {
               <tr>
                 <th className="py-2.5 px-3 w-10 text-center">#</th>
                 <th className="py-2.5 px-3">Nama Kegiatan</th>
-                <th className="py-2.5 px-3">Program Induk</th>
                 <th className="py-2.5 px-3">Kategori</th>
                 <th className="py-2.5 px-3 text-center">Mulai</th>
                 <th className="py-2.5 px-3 text-center">Selesai</th>
@@ -1375,6 +831,7 @@ export const TimelinePage: React.FC = () => {
             <tbody className="divide-y divide-[#F1F5F9] text-xs">
               {paginatedActivities.map((act, idx) => (
                 <tr
+                  data-testid="activity-row"
                   key={act.id}
                   className="hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                   onClick={() => handleOpenModal(act)}
@@ -1390,9 +847,6 @@ export const TimelinePage: React.FC = () => {
                       />
                       <span className="hover:text-[#0284C7] transition-colors">{act.name}</span>
                     </div>
-                  </td>
-                  <td className="py-2.5 px-3 text-gray-500 truncate max-w-[180px]">
-                    {act.programName}
                   </td>
                   <td className="py-2.5 px-3">
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#F1F5F9] text-[#0F2942]">
@@ -1421,7 +875,7 @@ export const TimelinePage: React.FC = () => {
 
               {paginatedActivities.length === 0 && (
                 <tr>
-                  <td colSpan={9} className="py-8 text-center text-gray-400 text-xs">
+                  <td colSpan={8} className="py-8 text-center text-gray-400 text-xs">
                     Tidak ada kegiatan yang sesuai dengan filter pencarian.
                   </td>
                 </tr>
@@ -1479,10 +933,10 @@ export const TimelinePage: React.FC = () => {
                 <div className="w-7 h-7 rounded-lg bg-red-50 text-[#EF4444] flex items-center justify-center font-bold">
                   <Flag className="w-4 h-4" />
                 </div>
-                <h4 className="text-sm font-bold text-[#172B4D]">Milestone Penting 2026</h4>
+                <h4 className="text-sm font-bold text-[#172B4D]">Milestone Penting {year}</h4>
               </div>
               <span className="text-[11px] font-bold text-[#EF4444] bg-red-50 px-2.5 py-0.5 rounded-lg">
-                7 Milestone
+                Belum tersedia
               </span>
             </div>
 
@@ -1490,48 +944,8 @@ export const TimelinePage: React.FC = () => {
               {/* Vertical connector line */}
               <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-[#E2E8F0]" />
 
-              {MILESTONES_2026.map((m) => (
-                <div
-                  key={m.id}
-                  onClick={() =>
-                    setModalItem({
-                      id: m.id,
-                      title: m.title,
-                      category: m.category,
-                      startDate: m.date,
-                      endDate: m.date,
-                      duration: 'Milestone Tanggal Kunci',
-                      status: 'Berjalan',
-                      progress: 75,
-                      color: m.color,
-                      description: m.description,
-                      organizer: m.organizer,
-                      target: 'Satuan Pendidikan Seluruh Indonesia',
-                    })
-                  }
-                  className="relative flex items-start gap-3 p-1.5 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer group"
-                >
-                  <div
-                    className="w-3 h-3 rounded-full ring-4 ring-white shrink-0 mt-1 shadow-2xs group-hover:scale-125 transition-transform"
-                    style={{ backgroundColor: m.color }}
-                  />
-                  <div>
-                    <span className="text-[10px] font-bold text-gray-400 block">{m.date}</span>
-                    <h5 className="text-xs font-bold text-[#172B4D] group-hover:text-[#0284C7] transition-colors leading-tight mt-0.5">
-                      {m.title}
-                    </h5>
-                    <p className="text-[11px] text-[#526579] line-clamp-1 mt-0.5">{m.description}</p>
-                  </div>
-                </div>
-              ))}
+              <p className="text-xs text-[#526579]">Belum ada milestone yang terhubung ke program.</p>
             </div>
-          </div>
-
-          <div className="pt-3 border-t border-[#F0F4F8] text-[11px] text-[#526579] flex items-center justify-between">
-            <span className="flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" /> Milestone Kalender Nasional
-            </span>
-            <span className="font-semibold text-[#0F2942]">Tahun Ajaran 2025/2026</span>
           </div>
         </div>
 
@@ -1553,13 +967,8 @@ export const TimelinePage: React.FC = () => {
                   onChange={(e) => setSelectedSummaryProgram(e.target.value)}
                   className="bg-[#F5F8FC] border border-[#DCE5EF] text-xs font-semibold rounded-xl px-2.5 py-1 outline-none text-[#172B4D] cursor-pointer hover:border-[#25A9A1] transition-colors max-w-[155px] truncate"
                 >
-                  <option value="Semua Program">Semua Program (18 Kegiatan)</option>
-                  <option value="PPDB">PPDB (5 Kegiatan)</option>
-                  <option value="Pembelajaran">Pembelajaran (4 Kegiatan)</option>
-                  <option value="Ujian">Ujian (3 Kegiatan)</option>
-                  <option value="Beasiswa">Beasiswa (3 Kegiatan)</option>
-                  <option value="Infrastruktur">Infrastruktur (2 Kegiatan)</option>
-                  <option value="Lainnya">Lainnya (1 Kegiatan)</option>
+                  <option value="Semua Program">Semua Program</option>
+                  {programCategories.map(category => <option key={category}>{category}</option>)}
                 </select>
               </div>
             </div>
@@ -1682,7 +1091,7 @@ export const TimelinePage: React.FC = () => {
                 <div className="flex items-center justify-between text-[11px] text-[#526579] px-1">
                   <span>Distribusi jumlah kegiatan aktif per bulan:</span>
                   <span className="font-bold text-[#0284C7] bg-[#E0F2FE] px-2 py-0.5 rounded-md">
-                    Puncak: Mar–Apr (11 Event)
+                    Puncak: {Math.max(...MONTHLY_WORKLOAD_DATA.map(row => row.count))} program
                   </span>
                 </div>
                 <div className="h-44">
@@ -1702,7 +1111,7 @@ export const TimelinePage: React.FC = () => {
                         {MONTHLY_WORKLOAD_DATA.map((entry, index) => (
                           <Cell
                             key={`cell-${index}`}
-                            fill={entry.highlight ? '#0284C7' : '#38BDF8'}
+                            fill={entry.color}
                           />
                         ))}
                       </Bar>
@@ -1714,45 +1123,7 @@ export const TimelinePage: React.FC = () => {
 
             {/* CHART VIEW 2: Kurva-S Progres (Cumulative S-Curve AreaChart) */}
             {chartMode === 'Kurva-S Progres' && (
-              <div className="mt-2 space-y-2">
-                <div className="flex items-center justify-between text-[11px] text-[#526579] px-1">
-                  <span>Akumulasi target capaian program tahun 2026:</span>
-                  <span className="font-bold text-[#10B981] bg-[#DEF7EC] px-2 py-0.5 rounded-md">
-                    Status: On Track (+3%)
-                  </span>
-                </div>
-                <div className="h-44">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={SCURVE_PROGRESS_DATA} margin={{ top: 10, right: 5, left: -25, bottom: 5 }}>
-                      <defs>
-                        <linearGradient id="colorTarget" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0284C7" stopOpacity={0.4} />
-                          <stop offset="95%" stopColor="#0284C7" stopOpacity={0.0} />
-                        </linearGradient>
-                      </defs>
-                      <XAxis dataKey="month" tick={{ fontSize: 9, fill: '#526579' }} />
-                      <YAxis unit="%" tick={{ fontSize: 9, fill: '#526579' }} />
-                      <Tooltip
-                        formatter={(val: any) => [`${val}%`, 'Target Progres']}
-                        contentStyle={{
-                          backgroundColor: '#FFFFFF',
-                          borderColor: '#DCE5EF',
-                          borderRadius: '8px',
-                          fontSize: '11px',
-                        }}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="target"
-                        stroke="#0284C7"
-                        strokeWidth={2.5}
-                        fillOpacity={1}
-                        fill="url(#colorTarget)"
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
+              <p className="text-sm text-[#526579]">Riwayat progres bulanan belum tersedia.</p>
             )}
 
             {/* CHART VIEW 3: Alokasi Durasi Hari per Kategori */}
@@ -1761,7 +1132,7 @@ export const TimelinePage: React.FC = () => {
                 <div className="flex items-center justify-between text-[11px] text-[#526579] px-1">
                   <span>Alokasi total hari operasional per program:</span>
                   <span className="font-bold text-[#0F2942] bg-[#F1F5F9] px-2 py-0.5 rounded-md">
-                    Total 348 Hari KBM
+                    Total {DURATION_BY_CATEGORY_DATA.reduce((sum, row) => sum + row.days, 0)} hari
                   </span>
                 </div>
                 <div className="h-44">
@@ -1800,11 +1171,11 @@ export const TimelinePage: React.FC = () => {
           <div className="pt-2.5 border-t border-[#F0F4F8] grid grid-cols-2 gap-2 text-[10px]">
             <div className="bg-[#F8FAFC] p-2 rounded-xl border border-[#EDF2F7]">
               <span className="text-gray-400 block font-medium">Beban Rata-Rata</span>
-              <span className="font-bold text-[#0F2942] text-xs">7,1 Kegiatan / Bln</span>
+              <span className="font-bold text-[#0F2942] text-xs">{(MONTHLY_WORKLOAD_DATA.reduce((sum, row) => sum + row.count, 0) / 12).toFixed(1)} program / bulan</span>
             </div>
             <div className="bg-[#F8FAFC] p-2 rounded-xl border border-[#EDF2F7]">
-              <span className="text-gray-400 block font-medium">Fase Kritis Utama</span>
-              <span className="font-bold text-[#0284C7] text-xs">Maret - Mei 2026</span>
+              <span className="text-gray-400 block font-medium">Program selesai</span>
+              <span className="font-bold text-[#0284C7] text-xs">{statusCounts.Selesai} program</span>
             </div>
           </div>
         </div>
@@ -1916,4 +1287,4 @@ export const TimelinePage: React.FC = () => {
       )}
     </div>
   );
-};
+});

@@ -48,394 +48,10 @@ export interface CalendarEvent {
   location: string;
 }
 
-export const CALENDAR_EVENTS: CalendarEvent[] = [
-  {
-    id: 'evt-1',
-    title: 'Libur Tahun Baru 2026',
-    category: 'Libur',
-    color: '#EF4444',
-    year: 2026,
-    month: 0,
-    day: 1,
-    time: 'Sepanjang Hari',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Hari libur nasional memperingati Tahun Baru Masehi 2026 bagi seluruh satuan pendidikan.',
-    organizer: 'Pemerintah Republik Indonesia',
-    location: 'Seluruh Indonesia',
-  },
-  {
-    id: 'evt-2',
-    title: 'Awal Semester Genap TA 2025/2026',
-    category: 'Kegiatan Akademik',
-    color: '#3B82F6',
-    year: 2026,
-    month: 0,
-    day: 2,
-    time: '07:00 – 14:00 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Hari pertama masuk sekolah semester genap Tahun Ajaran 2025/2026 untuk jenjang PAUD, SD, SMP, SMA, dan SMK.',
-    organizer: 'Kemendikbudristek & Kemenag',
-    location: 'Seluruh Satuan Pendidikan',
-  },
-  {
-    id: 'evt-3',
-    title: 'MPLS SMA/SMK Semester Genap',
-    category: 'Kegiatan Akademik',
-    color: '#3B82F6',
-    year: 2026,
-    month: 0,
-    day: 6,
-    time: '07:30 – 12:00 WIB',
-    level: 'SMA',
-    provinsi: 'Jawa Barat',
-    institutionType: 'Sekolah Negeri',
-    description: 'Masa Pengenalan Lingkungan Sekolah orientasi lanjutan dan evaluasi pembelajaran siswa SMA/SMK.',
-    organizer: 'Dinas Pendidikan Jawa Barat',
-    location: 'SMA & SMK se-Jawa Barat',
-  },
-  {
-    id: 'evt-4',
-    title: 'MPLS Siswa Baru SMP',
-    category: 'Kegiatan Akademik',
-    color: '#3B82F6',
-    year: 2026,
-    month: 0,
-    day: 7,
-    time: '08:00 – 12:00 WIB',
-    level: 'SMP',
-    provinsi: 'DKI Jakarta',
-    institutionType: 'Sekolah Negeri',
-    description: 'Pengenalan tata tertib, program OSIS, dan sosialisasi kurikulum berbasis karakter bagi peserta didik SMP.',
-    organizer: 'Dinas Pendidikan DKI Jakarta',
-    location: 'SMP se-DKI Jakarta',
-  },
-  {
-    id: 'evt-5',
-    title: 'Pengenalan Siswa Baru SD',
-    category: 'Kegiatan Akademik',
-    color: '#3B82F6',
-    year: 2026,
-    month: 0,
-    day: 8,
-    time: '07:30 – 10:30 WIB',
-    level: 'SD',
-    provinsi: 'Jawa Timur',
-    institutionType: 'Sekolah Negeri',
-    description: 'Orientasi menyenangkan peserta didik baru Sekolah Dasar menyambut semester genap.',
-    organizer: 'Dinas Pendidikan Jawa Timur',
-    location: 'SD se-Jawa Timur',
-  },
-  {
-    id: 'evt-6',
-    title: 'Workshop Peningkatan Kompetensi Guru',
-    category: 'Kegiatan Khusus',
-    color: '#06B6D4',
-    year: 2026,
-    month: 0,
-    day: 9,
-    time: '09:00 – 15:30 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Jawa Tengah',
-    institutionType: 'Sekolah Negeri',
-    description: 'Pelatihan pemanfaatan kecerdasan buatan (AI) dan platform digital dalam evaluasi belajar Kurikulum Merdeka.',
-    organizer: 'Balai Guru Penggerak Jawa Tengah',
-    location: 'Auditorium LPMP Jawa Tengah & Daring',
-  },
-  {
-    id: 'evt-7',
-    title: 'Sosialisasi Pendaftaran SNPMB 2026',
-    category: 'Pendaftaran',
-    color: '#10B981',
-    year: 2026,
-    month: 0,
-    day: 10,
-    time: '13:00 – 16:00 WIB',
-    level: 'SMA',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Sosialisasi alur seleksi penerimaan mahasiswa baru jalur SNBP dan UTBK-SNBT tahun 2026 oleh panitia SNPMB Pusat.',
-    organizer: 'Panitia SNPMB PTN',
-    location: 'Siaran Langsung Nasional & YouTube SNPMB',
-  },
-  {
-    id: 'evt-8',
-    title: 'Pendaftaran Ulang Mahasiswa Baru PTN',
-    category: 'Pendaftaran',
-    color: '#10B981',
-    year: 2026,
-    month: 0,
-    day: 12,
-    time: '08:00 – 17:00 WIB',
-    level: 'Universitas',
-    provinsi: 'DKI Jakarta',
-    institutionType: 'Perguruan Tinggi',
-    description: 'Verifikasi dokumen administrasi dan pembayaran UKT mahasiswa baru program sarjana dan diploma.',
-    organizer: 'Kementerian Pendidikan Tinggi & Rektorat',
-    location: 'Kampus PTN se-Indonesia',
-  },
-  {
-    id: 'evt-9',
-    title: 'Batas Akhir Pengisian PDSS',
-    category: 'Pendaftaran',
-    color: '#10B981',
-    year: 2026,
-    month: 0,
-    day: 13,
-    time: 'Batas Waktu: 23:59 WIB',
-    level: 'SMA',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Batas finalisasi pengisian Pangkalan Data Sekolah dan Siswa (PDSS) oleh kepala sekolah untuk eligible SNBP.',
-    organizer: 'Panitia SNPMB',
-    location: 'Portal Resmi SNPMB Kemendikbud',
-  },
-  {
-    id: 'evt-10',
-    title: 'Try Out Akbar Nasional SNBT 2026',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 0,
-    day: 14,
-    time: '08:00 – 12:30 WIB',
-    level: 'SMA',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Simulasi ujian UTBK-SNBT serentak menguji Tes Potensi Skolastik (TPS) dan Literasi Bahasa Indonesia & Inggris.',
-    organizer: 'Forum Guru Indonesia & PTN Mitra',
-    location: 'Portal Ujian Online Terdistribusi',
-  },
-  {
-    id: 'evt-11',
-    title: 'Ujian Praktek Kejuruan SMK Tahap 1',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 0,
-    day: 15,
-    time: '08:00 – 15:00 WIB',
-    level: 'SMK',
-    provinsi: 'Jawa Barat',
-    institutionType: 'Sekolah Negeri',
-    description: 'Uji kompetensi keahlian dan standardisasi sertifikasi BNSP bagi siswa tingkat akhir SMK.',
-    organizer: 'Lembaga Sertifikasi Profesi (LSP) P1 SMK',
-    location: 'Bengkel & Laboratorium SMK se-Jawa Barat',
-  },
-  {
-    id: 'evt-12',
-    title: 'Peringatan Hari Guru & Mutu Pendidikan',
-    category: 'Hari Besar Nasional',
-    color: '#F59E0B',
-    year: 2026,
-    month: 0,
-    day: 17,
-    time: '08:00 – 11:00 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Upacara bendera dan penganugerahan tanda kehormatan guru inspiratif serta tenaga kependidikan berprestasi.',
-    organizer: 'Kementerian Pendidikan Dasar & Menengah',
-    location: 'Plaza Insan Berprestasi Jakarta & Tiap Satker',
-  },
-  {
-    id: 'evt-13',
-    title: 'Ujian Tengah Semester (Hari 1: Matematika)',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 0,
-    day: 19,
-    time: '07:30 – 11:30 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Pelaksanaan asesmen sumatif tengah semester genap hari pertama bidang studi Matematika dan Numerasi.',
-    organizer: 'Satuan Pendidikan & Musyawarah Guru Mapel',
-    location: 'Seluruh Ruang Kelas Sekolah',
-  },
-  {
-    id: 'evt-14',
-    title: 'Ujian Tengah Semester (Hari 2: Bahasa)',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 0,
-    day: 20,
-    time: '08:00 – 12:00 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Asesmen sumatif tengah semester bidang Bahasa Indonesia, Literasi Membaca, dan Bahasa Inggris.',
-    organizer: 'Satuan Pendidikan Nasional',
-    location: 'Seluruh Sekolah di Indonesia',
-  },
-  {
-    id: 'evt-15',
-    title: 'Ujian Tengah Semester (Hari 3: IPA / Sains)',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 0,
-    day: 21,
-    time: '08:00 – 11:30 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Asesmen sumatif tengah semester bidang Sains Terintegrasi, Fisika, Biologi, dan Kimia.',
-    organizer: 'Satuan Pendidikan Nasional',
-    location: 'Seluruh Sekolah di Indonesia',
-  },
-  {
-    id: 'evt-16',
-    title: 'Ujian Tengah Semester (Hari 4: IPS & Sosial)',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 0,
-    day: 22,
-    time: '08:00 – 11:30 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Asesmen sumatif tengah semester bidang IPS, Ekonomi, Geografi, dan Sosiologi.',
-    organizer: 'Satuan Pendidikan Nasional',
-    location: 'Seluruh Sekolah di Indonesia',
-  },
-  {
-    id: 'evt-17',
-    title: 'Seminar Pendidikan & Transformasi Digital',
-    category: 'Kegiatan Khusus',
-    color: '#06B6D4',
-    year: 2026,
-    month: 0,
-    day: 24,
-    time: '09:00 – 16:00 WIB',
-    level: 'Universitas',
-    provinsi: 'DKI Jakarta',
-    institutionType: 'Perguruan Tinggi',
-    description: 'Simposium internasional inovasi kurikulum abad 21 bersama praktisi EdTech dan pakar pedagogi.',
-    organizer: 'Universitas Indonesia & Ditjen Diktiristek',
-    location: 'Balai Sidang Jakarta Convention Center (JCC)',
-  },
-  {
-    id: 'evt-18',
-    title: 'Pembukaan Pendaftaran SNBP 2026',
-    category: 'Pendaftaran',
-    color: '#10B981',
-    year: 2026,
-    month: 0,
-    day: 26,
-    time: 'Mulai 15:00 WIB',
-    level: 'SMA',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Pembukaan portal resmi pendaftaran Seleksi Nasional Berdasarkan Prestasi bagi siswa yang dinyatakan eligible.',
-    organizer: 'Panitia Seleksi Nasional Penerimaan Mahasiswa Baru',
-    location: 'Portal Resmi SNPMB BPPP',
-  },
-  {
-    id: 'evt-19',
-    title: 'Verifikasi Berkas Prestasi & Portofolio Seni',
-    category: 'Pendaftaran',
-    color: '#10B981',
-    year: 2026,
-    month: 0,
-    day: 27,
-    time: '08:00 – 16:00 WIB',
-    level: 'SMA',
-    provinsi: 'Jawa Timur',
-    institutionType: 'Sekolah Negeri',
-    description: 'Verifikasi keaslian dokumen sertifikat lomba sains, seni, dan olahraga tingkat provinsi/nasional.',
-    organizer: 'Dinas Pendidikan & Panitia Penerimaan Kampus',
-    location: 'Pusat Layanan Siswa Prestasi Jawa Timur',
-  },
-  {
-    id: 'evt-20',
-    title: 'Pembagian Rapor Sisipan Semester Genap',
-    category: 'Kegiatan Akademik',
-    color: '#3B82F6',
-    year: 2026,
-    month: 0,
-    day: 29,
-    time: '08:00 – 13:00 WIB',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Pertemuan orang tua murid dan wali kelas dalam penyerahan evaluasi laporan kemajuan belajar sisipan.',
-    organizer: 'Komite Sekolah & Satuan Pendidikan',
-    location: 'Ruang Kelas Masing-masing Sekolah',
-  },
-  // February Events
-  {
-    id: 'evt-feb-1',
-    title: 'Try Out Tahap 2 SNBT 2026',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 1,
-    day: 14,
-    time: '08:00 – 12:00 WIB',
-    level: 'SMA',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Simulasi ujian berbasis komputer nasional gelombang 2.',
-    organizer: 'Panitia UTBK Bersama',
-    location: 'Lab Komputer Satuan Pendidikan',
-  },
-  {
-    id: 'evt-feb-2',
-    title: 'Hari Libur Nasional Isra Mi’raj',
-    category: 'Libur',
-    color: '#EF4444',
-    year: 2026,
-    month: 1,
-    day: 17,
-    time: 'Sepanjang Hari',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Libur resmi nasional peringatan Isra Mi’raj Nabi Muhammad SAW.',
-    organizer: 'Pemerintah Republik Indonesia',
-    location: 'Seluruh Indonesia',
-  },
-  // March Events
-  {
-    id: 'evt-mar-1',
-    title: 'Ujian Praktik Kejuruan Mandiri SMK',
-    category: 'Ujian',
-    color: '#8B5CF6',
-    year: 2026,
-    month: 2,
-    day: 1,
-    time: '08:00 – 16:00 WIB',
-    level: 'SMK',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Sekolah Negeri',
-    description: 'Ujian unjuk keahlian teknis dan produksi di hadapan asesor industri mitra.',
-    organizer: 'Direktorat SMK & Asosiasi Industri',
-    location: 'Workshop SMK di Seluruh Indonesia',
-  },
-  {
-    id: 'evt-mar-2',
-    title: 'Hari Suci Nyepi Tahun Baru Saka 1948',
-    category: 'Hari Besar Nasional',
-    color: '#F59E0B',
-    year: 2026,
-    month: 2,
-    day: 17,
-    time: 'Sepanjang Hari',
-    level: 'Semua Jenjang',
-    provinsi: 'Seluruh Indonesia',
-    institutionType: 'Semua Institusi',
-    description: 'Hari libur nasional dan cuti bersama perayaan Hari Suci Nyepi.',
-    organizer: 'Pemerintah Republik Indonesia',
-    location: 'Seluruh Indonesia',
-  },
-];
+import { withData, getCards } from '../../hooks/useDashboard';
+
+type EventRow = { id: string; title: string; startDate: string; endDate: string; description: string;
+  color: string; category: string; targetAudience: string };
 
 const MONTH_NAMES = [
   'Januari',
@@ -452,19 +68,35 @@ const MONTH_NAMES = [
   'Desember',
 ];
 
-export const CalendarPage: React.FC = () => {
+export const CalendarPage = withData('calendar', () =>
+  getCards<{ 'academic-calendar': EventRow[] }>('calendar'), ({ data }) => {
+  const today = new Date();
+  const dateKey = (date: Date) => date.toLocaleDateString('sv-SE');
+  const CALENDAR_EVENTS = useMemo(() => data['academic-calendar'].map(row => {
+    const start = new Date(row.startDate.slice(0, 10) + 'T00:00:00');
+    const category = row.category === 'Akademik' ? 'Kegiatan Akademik' : row.category === 'Milestone' ? 'Kegiatan Khusus' : row.category;
+    return {
+      id: row.id, title: row.title, category: category as CalendarEvent['category'],
+      color: row.color, year: start.getFullYear(), month: start.getMonth(), day: start.getDate(),
+      time: row.startDate === row.endDate ? row.startDate : `${row.startDate} – ${row.endDate}`,
+      level: row.targetAudience === 'Semua' ? 'Semua Jenjang' : row.targetAudience,
+      provinsi: 'Seluruh Indonesia', institutionType: row.targetAudience === 'Universitas' ? 'Perguruan Tinggi' : row.targetAudience === 'Sekolah' ? 'Sekolah' : 'Semua Institusi',
+      description: row.description ?? '', organizer: '–', location: '–',
+      start: row.startDate.slice(0, 10), end: row.endDate.slice(0, 10),
+    };
+  }), [data]);
   // Navigation Tabs at the very top
   const [activeTab, setActiveTab] = useState('Kalender Akademik');
 
-  // Month navigation: default to Jan 2026
-  const [currentYear, setCurrentYear] = useState(2026);
-  const [currentMonth, setCurrentMonth] = useState(0); // 0 = Jan
+  // Month navigation
+  const [currentYear, setCurrentYear] = useState(today.getFullYear());
+  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
 
   // View switch: 'Hari' | 'Minggu' | 'Bulan' | 'Tahun'
   const [calendarView, setCalendarView] = useState<'Hari' | 'Minggu' | 'Bulan' | 'Tahun'>('Bulan');
 
   // Level selector for bottom heatmap matrix
-  const [selectedLevelMatrix, setSelectedLevelMatrix] = useState('SMA');
+  const [selectedLevelMatrix, setSelectedLevelMatrix] = useState('Semua');
 
   // Modal state for viewing event detail
   const [selectedEventModal, setSelectedEventModal] = useState<CalendarEvent | null>(null);
@@ -520,7 +152,17 @@ export const CalendarPage: React.FC = () => {
 
   // Filtered Events based on all criteria
   const filteredEvents = useMemo(() => {
+    const tabCategories: Record<string, string[]> = {
+      'Jadwal Ujian': ['Ujian'], 'Jadwal Pendaftaran': ['Pendaftaran'],
+      'Libur & Hari Besar': ['Libur', 'Hari Besar Nasional'],
+      'Kegiatan Pendidikan': ['Kegiatan Akademik', 'Kegiatan Khusus'],
+    };
     return CALENDAR_EVENTS.filter((evt) => {
+      if (tabCategories[activeTab] && !tabCategories[activeTab].includes(evt.category)) return false;
+      const audience = institutions.filter(inst => evt.level === 'Semua Jenjang' ||
+        (evt.level === 'Sekolah' ? inst.label !== 'Universitas' : inst.label === evt.level));
+      if (!audience.some(inst => inst.checked &&
+        (selectedLevel === 'Semua Jenjang' || inst.label === selectedLevel))) return false;
       // Search query
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -533,13 +175,6 @@ export const CalendarPage: React.FC = () => {
       // Provinsi
       if (selectedProv !== 'Semua Provinsi') {
         if (evt.provinsi !== 'Seluruh Indonesia' && evt.provinsi !== selectedProv) {
-          return false;
-        }
-      }
-
-      // Jenjang
-      if (selectedLevel !== 'Semua Jenjang') {
-        if (evt.level !== 'Semua Jenjang' && evt.level !== selectedLevel) {
           return false;
         }
       }
@@ -575,7 +210,7 @@ export const CalendarPage: React.FC = () => {
     selectedLevel,
     selectedCategoryType,
     selectedInstitutionType,
-    categories,
+    categories, CALENDAR_EVENTS, activeTab, institutions,
   ]);
 
   // Month navigation handlers
@@ -598,8 +233,8 @@ export const CalendarPage: React.FC = () => {
   };
 
   const handleToday = () => {
-    setCurrentYear(2026);
-    setCurrentMonth(0); // January 2026
+    setCurrentYear(today.getFullYear());
+    setCurrentMonth(today.getMonth());
   };
 
   // Build calendar matrix for currentMonth & currentYear
@@ -627,7 +262,10 @@ export const CalendarPage: React.FC = () => {
       const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
       const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
       const dayEvts = filteredEvents.filter(
-        (e) => e.year === prevYear && e.month === prevMonth && e.day === prevDay
+        (e) => {
+          const date = dateKey(new Date(prevYear, prevMonth, prevDay));
+          return e.start <= date && e.end >= date;
+        }
       );
       cells.push({
         day: prevDay,
@@ -641,7 +279,10 @@ export const CalendarPage: React.FC = () => {
     // Current month days
     for (let d = 1; d <= daysInMonth; d++) {
       const dayEvts = filteredEvents.filter(
-        (e) => e.year === currentYear && e.month === currentMonth && e.day === d
+        (e) => {
+          const date = dateKey(new Date(currentYear, currentMonth, d));
+          return e.start <= date && e.end >= date;
+        }
       );
       cells.push({
         day: d,
@@ -659,7 +300,10 @@ export const CalendarPage: React.FC = () => {
       const nextMonth = currentMonth === 11 ? 0 : currentMonth + 1;
       const nextYear = currentMonth === 11 ? currentYear + 1 : currentYear;
       const dayEvts = filteredEvents.filter(
-        (e) => e.year === nextYear && e.month === nextMonth && e.day === nextDay
+        (e) => {
+          const date = dateKey(new Date(nextYear, nextMonth, nextDay));
+          return e.start <= date && e.end >= date;
+        }
       );
       cells.push({
         day: nextDay,
@@ -673,150 +317,20 @@ export const CalendarPage: React.FC = () => {
     return cells;
   }, [currentYear, currentMonth, filteredEvents]);
 
-  // Statistics Data
-  const statsData = useMemo(() => {
-    const counts: Record<string, number> = {
-      'Kegiatan Akademik': 42,
-      Ujian: 28,
-      Pendaftaran: 19,
-      Libur: 25,
-      'Hari Besar Nasional': 12,
-      'Kegiatan Khusus': 16,
-    };
-    return [
-      { name: 'Kegiatan Akademik', count: counts['Kegiatan Akademik'], color: '#3B82F6' },
-      { name: 'Ujian', count: counts['Ujian'], color: '#8B5CF6' },
-      { name: 'Pendaftaran', count: counts['Pendaftaran'], color: '#10B981' },
-      { name: 'Libur', count: counts['Libur'], color: '#EF4444' },
-      { name: 'Hari Besar Nasional', count: counts['Hari Besar Nasional'], color: '#F59E0B' },
-      { name: 'Kegiatan Khusus', count: counts['Kegiatan Khusus'], color: '#06B6D4' },
-    ];
-  }, []);
-
-  // Matrix months & levels
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
-  const levels = ['SD', 'SMP', 'SMA', 'SMK', 'Universitas'];
-
-  // Agenda Hari Ini items
-  const todayAgenda = useMemo(() => {
-    return [
-      {
-        id: 'agenda-1',
-        time: '08:00 – 10:00',
-        title: 'Ujian Tengah Semester SMA/SMK (Matematika)',
-        location: 'Seluruh Indonesia',
-        level: 'SMA/SMK',
-        category: 'Ujian',
-        color: '#8B5CF6',
-        description: 'Pelaksanaan ujian tengah semester mata pelajaran matematika serentak se-Indonesia.',
-        organizer: 'Satuan Pendidikan Nasional',
-      },
-      {
-        id: 'agenda-2',
-        time: '10:00 – 12:00',
-        title: 'Ujian Tengah Semester SMP (Matematika)',
-        location: 'Seluruh Indonesia',
-        level: 'SMP',
-        category: 'Ujian',
-        color: '#8B5CF6',
-        description: 'Asesmen tengah semester tingkat SMP se-Indonesia.',
-        organizer: 'Dinas Pendidikan Daerah',
-      },
-      {
-        id: 'agenda-3',
-        time: '13:00 – 15:00',
-        title: 'Ujian Tengah Semester SD (Bahasa Indonesia)',
-        location: 'Seluruh Indonesia',
-        level: 'SD',
-        category: 'Ujian',
-        color: '#8B5CF6',
-        description: 'Asesmen tengah semester tingkat SD bidang literasi Bahasa Indonesia.',
-        organizer: 'Sekolah Dasar se-Indonesia',
-      },
-      {
-        id: 'agenda-4',
-        time: '15:00 – 16:30',
-        title: 'Rapat Koordinasi Kepala Sekolah & Dinas',
-        location: 'Provinsi Jawa Barat',
-        level: 'Semua Jenjang',
-        category: 'Kegiatan Akademik',
-        color: '#3B82F6',
-        description: 'Sinkronisasi program sekolah ramah anak dan kurikulum merdeka semester genap.',
-        organizer: 'Dinas Pendidikan Jawa Barat',
-      },
-    ];
-  }, []);
-
-  // Upcoming events items
-  const upcomingEvents = useMemo(() => {
-    return [
-      {
-        id: 'upcoming-1',
-        date: '24',
-        month: 'Jan',
-        title: 'Seminar Pendidikan & Transformasi Digital',
-        category: 'Kegiatan Khusus',
-        location: 'Jakarta Convention Center',
-        color: '#06B6D4',
-        level: 'Universitas',
-        time: '09:00 – 16:00 WIB',
-        description: 'Simposium internasional inovasi kurikulum abad 21 bersama praktisi EdTech dan pakar pedagogi.',
-        organizer: 'Universitas Indonesia & Kemendikbudristek',
-      },
-      {
-        id: 'upcoming-2',
-        date: '26',
-        month: 'Jan',
-        title: 'Pembukaan Pendaftaran SNBP 2026',
-        category: 'Pendaftaran',
-        location: 'Portal SNPMB Pusat',
-        color: '#10B981',
-        level: 'SMA',
-        time: '15:00 WIB',
-        description: 'Pembukaan resmi pendaftaran Seleksi Nasional Berdasarkan Prestasi oleh BPPP.',
-        organizer: 'Panitia SNPMB PTN',
-      },
-      {
-        id: 'upcoming-3',
-        date: '14',
-        month: 'Feb',
-        title: 'Try Out Akbar SNBT 2026 Tahap 2',
-        category: 'Ujian',
-        location: 'Daring / Seluruh Indonesia',
-        color: '#8B5CF6',
-        level: 'SMA/SMK',
-        time: '08:00 – 12:00 WIB',
-        description: 'Simulasi ujian UTBK nasional berbasis komputer untuk persiapan tes PTN.',
-        organizer: 'Konsorsium Perguruan Tinggi Negeri',
-      },
-      {
-        id: 'upcoming-4',
-        date: '01',
-        month: 'Mar',
-        title: 'Ujian Praktik Kejuruan Mandiri SMK',
-        category: 'Ujian',
-        location: 'Workshop SMK Nasional',
-        color: '#8B5CF6',
-        level: 'SMK',
-        time: '08:00 – 16:00 WIB',
-        description: 'Uji kompetensi kejuruan SMK bersama asosiasi industri mitra.',
-        organizer: 'Direktorat Pembinaan SMK',
-      },
-      {
-        id: 'upcoming-5',
-        date: '17',
-        month: 'Mar',
-        title: 'Hari Raya Nyepi Tahun Baru Saka 1948',
-        category: 'Hari Besar Nasional',
-        location: 'Seluruh Indonesia',
-        color: '#F59E0B',
-        level: 'Semua Jenjang',
-        time: 'Sepanjang Hari',
-        description: 'Libur resmi nasional peringatan Hari Raya Nyepi Tahun Baru Saka 1948.',
-        organizer: 'Pemerintah Republik Indonesia',
-      },
-    ];
-  }, []);
+  const statsData = categories.map(c => ({
+    name: c.label, color: c.color, count: filteredEvents.filter(e => e.category === c.id && e.year === currentYear).length,
+  }));
+  const months = MONTH_NAMES;
+  const levels = ['Sekolah', 'Universitas', 'Semua Jenjang'];
+  const todayAgenda = filteredEvents.filter(e => e.start <= dateKey(today) && e.end >= dateKey(today));
+  const upcomingEvents = filteredEvents.filter(e => e.start > dateKey(today)).slice(0, 5);
+  const weekStart = new Date(currentYear, currentMonth, 1);
+  const week = Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(weekStart);
+    day.setDate(day.getDate() + index);
+    return { day: day.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' }),
+      events: filteredEvents.filter(e => e.start <= dateKey(day) && e.end >= dateKey(day)) };
+  });
 
   return (
     <div className="space-y-6">
@@ -992,8 +506,7 @@ export const CalendarPage: React.FC = () => {
                 className="w-full appearance-none bg-[#F5F8FC] border border-[#DCE5EF] text-xs font-medium rounded-xl px-3 py-2 text-[#172B4D] outline-none focus:border-[#25A9A1] focus:bg-white transition-colors cursor-pointer pr-8"
               >
                 <option>Semua Institusi</option>
-                <option>Sekolah Negeri</option>
-                <option>Sekolah Swasta</option>
+                <option>Sekolah</option>
                 <option>Perguruan Tinggi</option>
               </select>
               <ChevronDown className="w-3.5 h-3.5 text-gray-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1074,7 +587,7 @@ export const CalendarPage: React.FC = () => {
 
             <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1 bg-[#E6F8F6] text-[#25A9A1] rounded-lg text-xs font-bold">
               <CalendarDays className="w-3.5 h-3.5" />
-              Tahun Ajaran 2025/2026
+              Tahun Ajaran {currentYear - 1}/{currentYear}
             </span>
           </div>
 
@@ -1141,9 +654,9 @@ export const CalendarPage: React.FC = () => {
               {calendarCells.map((cell, idx) => {
                 const isToday =
                   cell.isCurrentMonth &&
-                  cell.day === 20 &&
-                  cell.month === 0 &&
-                  cell.year === 2026;
+                  cell.day === today.getDate() &&
+                  cell.month === today.getMonth() &&
+                  cell.year === today.getFullYear();
 
                 return (
                   <div
@@ -1214,7 +727,7 @@ export const CalendarPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="text-base font-bold text-[#172B4D]">
-                  Jadwal Kegiatan: Selasa, 20 Januari 2026
+                  Jadwal Kegiatan: {today.toLocaleDateString('id-ID', { dateStyle: 'full' })}
                 </h4>
                 <p className="text-xs text-[#526579]">
                   Rincian seluruh sesi pembelajaran, ujian, dan koordinasi pendidikan hari ini.
@@ -1256,22 +769,7 @@ export const CalendarPage: React.FC = () => {
                   </div>
                   <button
                     onClick={() =>
-                      setSelectedEventModal({
-                        id: item.id,
-                        title: item.title,
-                        category: item.category as any,
-                        color: item.color,
-                        year: 2026,
-                        month: 0,
-                        day: 20,
-                        time: item.time,
-                        level: item.level,
-                        provinsi: item.location,
-                        institutionType: 'Semua Institusi',
-                        description: item.description,
-                        organizer: item.organizer,
-                        location: item.location,
-                      })
+                      setSelectedEventModal(item)
                     }
                     className="px-3 py-1.5 text-xs font-bold text-[#25A9A1] border border-[#25A9A1]/30 hover:bg-[#E6F8F6] rounded-lg transition-colors cursor-pointer shrink-0"
                   >
@@ -1287,27 +785,19 @@ export const CalendarPage: React.FC = () => {
         {calendarView === 'Minggu' && (
           <div className="p-6 bg-[#F8FAFC] rounded-xl border border-[#EDF2F7]">
             <h4 className="text-sm font-bold text-[#172B4D] mb-3">
-              Jadwal Mingguan: 19 - 25 Januari 2026 (Pekan Asesmen Sumatif Tengah Semester)
+              Minggu pertama {MONTH_NAMES[currentMonth]} {currentYear}
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-7 gap-3 mt-2">
-              {[
-                { day: 'Senin, 19 Jan', title: 'UTS Matematika', color: '#8B5CF6' },
-                { day: 'Selasa, 20 Jan', title: 'UTS Bhs Indonesia', color: '#8B5CF6' },
-                { day: 'Rabu, 21 Jan', title: 'UTS IPA / Sains', color: '#8B5CF6' },
-                { day: 'Kamis, 22 Jan', title: 'UTS IPS & Agama', color: '#8B5CF6' },
-                { day: 'Jumat, 23 Jan', title: 'Remedial & Review', color: '#3B82F6' },
-                { day: 'Sabtu, 24 Jan', title: 'Seminar EdTech', color: '#06B6D4' },
-                { day: 'Minggu, 25 Jan', title: 'Libur Akhir Pekan', color: '#EF4444' },
-              ].map((w, i) => (
+              {week              .map((w, i) => (
                 <div key={i} className="bg-white border border-[#DCE5EF] rounded-xl p-3 shadow-2xs">
                   <div className="text-xs font-bold text-[#0F2942] pb-1 border-b border-[#F0F4F8]">
                     {w.day}
                   </div>
                   <div
                     className="mt-2 text-[11px] font-semibold text-white p-2 rounded-lg"
-                    style={{ backgroundColor: w.color }}
+                    style={{ backgroundColor: w.events[0]?.color ?? '#64748B' }}
                   >
-                    {w.title}
+                    {w.events.map(e => e.title).join(', ') || '–'}
                   </div>
                 </div>
               ))}
@@ -1319,7 +809,7 @@ export const CalendarPage: React.FC = () => {
         {calendarView === 'Tahun' && (
           <div className="p-6 bg-[#F8FAFC] rounded-xl border border-[#EDF2F7]">
             <h4 className="text-sm font-bold text-[#172B4D] mb-3">
-              Kalender Tahunan Akademik 2026 (12 Bulan)
+              Kalender Tahunan Akademik {currentYear} (12 Bulan)
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-2">
               {MONTH_NAMES.map((mName, mIdx) => (
@@ -1335,13 +825,10 @@ export const CalendarPage: React.FC = () => {
                 >
                   <div className="flex items-center justify-between pb-1.5 border-b border-[#F0F4F8]">
                     <span className="text-xs font-bold text-[#172B4D]">{mName}</span>
-                    <span className="text-[10px] text-[#25A9A1] font-semibold">2026</span>
+                    <span className="text-[10px] text-[#25A9A1] font-semibold">{currentYear}</span>
                   </div>
                   <div className="text-[11px] text-[#526579] mt-2">
-                    {mIdx === 0 && '20 Kegiatan Terjadwal (UTS, SNBP)'}
-                    {mIdx === 1 && '12 Kegiatan (SNBT TO 2, Isra Miraj)'}
-                    {mIdx === 2 && '15 Kegiatan (Ujian Praktik, Nyepi)'}
-                    {mIdx > 2 && `${8 + (mIdx % 5)} Kegiatan Terjadwal`}
+                    {filteredEvents.filter(e => e.year === currentYear && e.month === mIdx).length} kegiatan
                   </div>
                 </div>
               ))}
@@ -1362,7 +849,7 @@ export const CalendarPage: React.FC = () => {
                 </div>
                 <h4 className="text-sm font-bold text-[#172B4D]">Agenda Hari Ini</h4>
               </div>
-              <p className="text-[11px] text-[#526579] mt-1">Selasa, 20 Januari 2026</p>
+              <p className="text-[11px] text-[#526579] mt-1">{today.toLocaleDateString('id-ID', { dateStyle: 'full' })}</p>
             </div>
             <span className="text-xs font-bold text-[#0284C7] bg-[#E0F2FE] px-2.5 py-1 rounded-xl">
               4 Kegiatan
@@ -1370,6 +857,7 @@ export const CalendarPage: React.FC = () => {
           </div>
 
           <div className="space-y-3">
+            {!todayAgenda.length && <p className="text-xs">Tidak ada kegiatan hari ini.</p>}
             {todayAgenda.map((item, i) => (
               <div
                 key={i}
@@ -1401,22 +889,7 @@ export const CalendarPage: React.FC = () => {
                   </div>
                   <button
                     onClick={() =>
-                      setSelectedEventModal({
-                        id: item.id,
-                        title: item.title,
-                        category: item.category as any,
-                        color: item.color,
-                        year: 2026,
-                        month: 0,
-                        day: 20,
-                        time: item.time,
-                        level: item.level,
-                        provinsi: item.location,
-                        institutionType: 'Semua Institusi',
-                        description: item.description,
-                        organizer: item.organizer,
-                        location: item.location,
-                      })
+                      setSelectedEventModal(item)
                     }
                     className="text-[#0284C7] hover:underline font-bold text-[11px] cursor-pointer"
                   >
@@ -1437,7 +910,7 @@ export const CalendarPage: React.FC = () => {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#172B4D]">Upcoming Events</h4>
-                <p className="text-[11px] text-[#526579]">Agenda penting 30 hari ke depan</p>
+                <p className="text-[11px] text-[#526579]">Agenda berikutnya</p>
               </div>
             </div>
             <span className="text-xs font-bold text-[#25A9A1] bg-[#E6F8F6] px-2.5 py-1 rounded-xl">
@@ -1446,6 +919,7 @@ export const CalendarPage: React.FC = () => {
           </div>
 
           <div className="space-y-2.5">
+            {!upcomingEvents.length && <p className="text-xs">Belum ada agenda mendatang.</p>}
             {upcomingEvents.map((ev, i) => (
               <div
                 key={i}
@@ -1453,9 +927,9 @@ export const CalendarPage: React.FC = () => {
               >
                 {/* Date Square Badge */}
                 <div className="w-12 h-12 rounded-xl bg-[#0F2942] text-white flex flex-col items-center justify-center shrink-0 shadow-2xs">
-                  <span className="text-sm font-black leading-none">{ev.date}</span>
+                  <span className="text-sm font-black leading-none">{ev.day}</span>
                   <span className="text-[9px] font-bold uppercase tracking-wider text-teal-300 mt-0.5">
-                    {ev.month}
+                    {MONTH_NAMES[ev.month]}
                   </span>
                 </div>
 
@@ -1480,22 +954,7 @@ export const CalendarPage: React.FC = () => {
 
                 <button
                   onClick={() =>
-                    setSelectedEventModal({
-                      id: ev.id,
-                      title: ev.title,
-                      category: ev.category as any,
-                      color: ev.color,
-                      year: 2026,
-                      month: 0,
-                      day: parseInt(ev.date),
-                      time: ev.time,
-                      level: ev.level,
-                      provinsi: ev.location,
-                      institutionType: 'Semua Institusi',
-                      description: ev.description,
-                      organizer: ev.organizer,
-                      location: ev.location,
-                    })
+                    setSelectedEventModal(ev)
                   }
                   className="px-2.5 py-1 text-xs font-bold text-[#25A9A1] hover:bg-[#E6F8F6] rounded-lg transition-colors cursor-pointer shrink-0"
                 >
@@ -1509,16 +968,16 @@ export const CalendarPage: React.FC = () => {
 
       {/* 6. "SISANYA DI BAWAHNYA" - SECTION 2: Analytics, Roadmap Timeline, and Matrix (3 Columns) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Card 1: Statistik Kegiatan Tahun 2026 */}
+        {/* Card 1: Statistik Kegiatan Tahun {currentYear} */}
         <div className="bg-white border border-[#DCE5EF] rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-[#F0F4F8]">
               <div className="flex items-center gap-2">
                 <span className="text-base">📊</span>
-                <h4 className="text-xs font-bold text-[#172B4D]">Statistik Kegiatan Tahun 2026</h4>
+                <h4 className="text-xs font-bold text-[#172B4D]">Statistik Kegiatan Tahun {currentYear}</h4>
               </div>
               <span className="text-[11px] font-bold text-[#0F2942] bg-[#F1F5F9] px-2 py-0.5 rounded-lg">
-                Total 142 Event
+                Total {statsData.reduce((sum, item) => sum + item.count, 0)} kegiatan
               </span>
             </div>
 
@@ -1551,20 +1010,6 @@ export const CalendarPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#F0F4F8] grid grid-cols-3 gap-1.5 text-center text-[10px]">
-            <div className="bg-[#F8FAFC] p-1.5 rounded-lg">
-              <span className="font-bold text-[#3B82F6] block text-xs">42</span>
-              <span className="text-gray-500">Akademik</span>
-            </div>
-            <div className="bg-[#F8FAFC] p-1.5 rounded-lg">
-              <span className="font-bold text-[#8B5CF6] block text-xs">28</span>
-              <span className="text-gray-500">Ujian</span>
-            </div>
-            <div className="bg-[#F8FAFC] p-1.5 rounded-lg">
-              <span className="font-bold text-[#10B981] block text-xs">19</span>
-              <span className="text-gray-500">Pendaftaran</span>
-            </div>
-          </div>
         </div>
 
         {/* Card 2: Timeline Kegiatan Penting */}
@@ -1580,74 +1025,14 @@ export const CalendarPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="mt-6 px-3">
-              <div className="relative">
-                {/* Horizontal milestone bar */}
-                <div className="w-full h-1.5 bg-gray-200 rounded-full relative my-8">
-                  {/* Milestone 1 */}
-                  <div className="absolute -top-2 left-[5%] flex flex-col items-center">
-                    <div className="w-5 h-5 rounded-full bg-[#3B82F6] border-2 border-white shadow-xs flex items-center justify-center text-white text-[9px] font-bold">
-                      1
-                    </div>
-                    <span className="text-[9px] font-bold text-[#172B4D] mt-2 whitespace-nowrap">
-                      Awal Semester
-                    </span>
-                    <span className="text-[8px] text-gray-400">2 Jan 2026</span>
-                  </div>
-
-                  {/* Milestone 2 */}
-                  <div className="absolute -top-2 left-[28%] flex flex-col items-center">
-                    <div className="w-5 h-5 rounded-full bg-[#8B5CF6] border-2 border-white shadow-xs flex items-center justify-center text-white text-[9px] font-bold">
-                      2
-                    </div>
-                    <span className="text-[9px] font-bold text-[#172B4D] mt-2 whitespace-nowrap">
-                      UTS Nasional
-                    </span>
-                    <span className="text-[8px] text-gray-400">19-22 Jan</span>
-                  </div>
-
-                  {/* Milestone 3 */}
-                  <div className="absolute -top-2 left-[50%] flex flex-col items-center">
-                    <div className="w-5 h-5 rounded-full bg-[#10B981] border-2 border-white shadow-xs flex items-center justify-center text-white text-[9px] font-bold">
-                      3
-                    </div>
-                    <span className="text-[9px] font-bold text-[#172B4D] mt-2 whitespace-nowrap">
-                      SNBP 2026
-                    </span>
-                    <span className="text-[8px] text-gray-400">26 Jan</span>
-                  </div>
-
-                  {/* Milestone 4 */}
-                  <div className="absolute -top-2 left-[73%] flex flex-col items-center">
-                    <div className="w-5 h-5 rounded-full bg-[#8B5CF6] border-2 border-white shadow-xs flex items-center justify-center text-white text-[9px] font-bold">
-                      4
-                    </div>
-                    <span className="text-[9px] font-bold text-[#172B4D] mt-2 whitespace-nowrap">
-                      Ujian Akhir
-                    </span>
-                    <span className="text-[8px] text-gray-400">Mar-Apr</span>
-                  </div>
-
-                  {/* Milestone 5 */}
-                  <div className="absolute -top-2 left-[95%] flex flex-col items-center">
-                    <div className="w-5 h-5 rounded-full bg-[#F59E0B] border-2 border-white shadow-xs flex items-center justify-center text-white text-[9px] font-bold">
-                      5
-                    </div>
-                    <span className="text-[9px] font-bold text-[#172B4D] mt-2 whitespace-nowrap">
-                      Kelulusan
-                    </span>
-                    <span className="text-[8px] text-gray-400">Juni 2026</span>
-                  </div>
-                </div>
-              </div>
+            <div className="mt-3 space-y-2">
+              {filteredEvents.filter(event => event.year === currentYear).map(event => (
+                <button key={event.id} onClick={() => setSelectedEventModal(event)}
+                  className="block text-left text-xs text-[#172B4D]">
+                  {event.start} · {event.title}
+                </button>
+              ))}
             </div>
-          </div>
-
-          <div className="pt-3 border-t border-[#F0F4F8] text-[11px] text-[#526579] flex items-center justify-between">
-            <span className="flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" /> Milestone Terpadu
-            </span>
-            <span className="font-semibold text-[#0F2942]">Kurikulum Merdeka</span>
           </div>
         </div>
 
@@ -1661,14 +1046,11 @@ export const CalendarPage: React.FC = () => {
               </div>
               <select
                 value={selectedLevelMatrix}
-                onChange={(e) => setSelectedLevelMatrix(e.target.value)}
-                className="bg-[#F5F8FC] border border-[#DCE5EF] text-xs font-semibold rounded-lg px-2.5 py-1 outline-none text-[#172B4D] cursor-pointer"
+                onChange={e => setSelectedLevelMatrix(e.target.value)}
+                className="text-xs p-1 border rounded-lg"
               >
-                <option>SMA</option>
-                <option>SMP</option>
-                <option>SD</option>
-                <option>SMK</option>
-                <option>Universitas</option>
+                <option>Semua</option>
+                {levels.map(level => <option key={level}>{level}</option>)}
               </select>
             </div>
 
@@ -1683,29 +1065,21 @@ export const CalendarPage: React.FC = () => {
                 </div>
 
                 {/* Rows */}
-                {levels.map((lvl, lIdx) => (
+                {levels.filter(level => selectedLevelMatrix === 'Semua' || level === selectedLevelMatrix).map(lvl => (
                   <div key={lvl} className="grid grid-cols-13 gap-1 items-center mb-1.5">
                     <span className="text-[9px] font-bold text-[#526579] truncate">{lvl}</span>
                     {months.map((m, mIdx) => {
-                      const colorPalette = [
-                        '#E0F2FE',
-                        '#BAE6FD',
-                        '#A7F3D0',
-                        '#FEF3C7',
-                        '#FDE68A',
-                        '#FBCFE8',
-                        '#DDD6FE',
-                        '#CFFAFE',
-                      ];
-                      const colorIndex = (lIdx * 3 + mIdx) % colorPalette.length;
-                      const bg = colorPalette[colorIndex];
+                      const start = dateKey(new Date(currentYear, mIdx, 1));
+                      const end = dateKey(new Date(currentYear, mIdx + 1, 0));
+                      const count = filteredEvents.filter(e => e.start <= end && e.end >= start && e.level === lvl).length;
+                      const bg = count ? '#25A9A1' : '#E0F2FE';
 
                       return (
                         <div
                           key={m}
                           className="h-4.5 rounded-xs transition-transform hover:scale-115 cursor-pointer shadow-2xs"
                           style={{ backgroundColor: bg }}
-                          title={`${lvl} - ${m}: Jadwal Kegiatan Aktif`}
+                          title={`${lvl} - ${m}: ${count} kegiatan`}
                         />
                       );
                     })}
@@ -1831,4 +1205,4 @@ export const CalendarPage: React.FC = () => {
       )}
     </div>
   );
-};
+});

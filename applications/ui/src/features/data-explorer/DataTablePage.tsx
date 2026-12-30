@@ -34,580 +34,30 @@ export interface InstitutionItem {
   siswa: number;
   guru: number;
   rasio: number;
-  accred: 'A' | 'B' | 'C';
+  accred: string;
   address: string;
   curriculum?: string;
   headmaster?: string;
 }
 
-// Comprehensive realistic dataset with 34 items across regions and educational stages
-export const INSTITUTIONS_DATASET: InstitutionItem[] = [
-  {
-    id: 1,
-    name: 'SMA Negeri 1 Bandung',
-    npsn: '20234567',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Bandung',
-    siswa: 1245,
-    guru: 87,
-    rasio: 14.3,
-    accred: 'A',
-    address: 'Jl. Ir. H. Juanda No.93, Coblong',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. H. Hendrayana, M.M.Pd.',
-  },
-  {
-    id: 2,
-    name: 'SMP Negeri 3 Bekasi',
-    npsn: '20234568',
-    level: 'SMP',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Bekasi',
-    siswa: 892,
-    guru: 64,
-    rasio: 13.9,
-    accred: 'A',
-    address: 'Jl. K.H. Agus Salim No.12, Bekasi Timur',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Dra. Hj. Sri Wahyuni, M.Pd.',
-  },
-  {
-    id: 3,
-    name: 'SD Negeri Sukajadi 1',
-    npsn: '20234569',
-    level: 'SD',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Bandung',
-    siswa: 356,
-    guru: 28,
-    rasio: 12.7,
-    accred: 'A',
-    address: 'Jl. Sukajadi No.112, Sukajadi',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. Aep Saepudin',
-  },
-  {
-    id: 4,
-    name: 'SMK Teknologi Bandung',
-    npsn: '20234570',
-    level: 'SMK',
-    status: 'Swasta',
-    prov: 'Jawa Barat',
-    city: 'Kota Bandung',
-    siswa: 680,
-    guru: 52,
-    rasio: 13.1,
-    accred: 'B',
-    address: 'Jl. Soekarno Hatta No.478, Batununggal',
-    curriculum: 'Kurikulum Merdeka - Vokasi',
-    headmaster: 'Ir. Budi Santoso, M.T.',
-  },
-  {
-    id: 5,
-    name: 'Universitas Pendidikan Indonesia',
-    npsn: '20234571',
-    level: 'Universitas',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Bandung',
-    siswa: 24532,
-    guru: 1852,
-    rasio: 13.2,
-    accred: 'A',
-    address: 'Jl. Dr. Setiabudi No.229, Sukasari',
-    curriculum: 'Kampus Merdeka (OBE)',
-    headmaster: 'Prof. Dr. M. Solehuddin, M.Pd., M.A.',
-  },
-  {
-    id: 6,
-    name: 'SMA Negeri 2 Bogor',
-    npsn: '20234572',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Bogor',
-    siswa: 1102,
-    guru: 78,
-    rasio: 14.1,
-    accred: 'A',
-    address: 'Jl. Kranji No.1, Tanah Sareal',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. H. Dede Rohadi, M.Pd.',
-  },
-  {
-    id: 7,
-    name: 'SMP Islam Al-Falah',
-    npsn: '20234573',
-    level: 'SMP',
-    status: 'Swasta',
-    prov: 'Jawa Barat',
-    city: 'Kab. Bogor',
-    siswa: 742,
-    guru: 52,
-    rasio: 14.3,
-    accred: 'B',
-    address: 'Jl. Raya Cibinong No.45, Cibinong',
-    curriculum: 'Kurikulum Terpadu & Karakter',
-    headmaster: 'H. Ahmad Fauzi, S.Pd.I.',
-  },
-  {
-    id: 8,
-    name: 'SD Negeri Cibinong 01',
-    npsn: '20234574',
-    level: 'SD',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kab. Bogor',
-    siswa: 412,
-    guru: 32,
-    rasio: 12.9,
-    accred: 'A',
-    address: 'Jl. Mayor Oking No.8, Cibinong',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Hj. Neneng Surtini, S.Pd.',
-  },
-  {
-    id: 9,
-    name: 'SMK Negeri 1 Depok',
-    npsn: '20234575',
-    level: 'SMK',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Depok',
-    siswa: 980,
-    guru: 68,
-    rasio: 14.4,
-    accred: 'A',
-    address: 'Jl. Bhakti Suci No.100, Cimpaeun, Tapos',
-    curriculum: 'Kurikulum Merdeka - Industri',
-    headmaster: 'Drs. Tatang Komarudin, M.M.',
-  },
-  {
-    id: 10,
-    name: 'SMA Plus Bina Insani',
-    npsn: '20234576',
-    level: 'SMA',
-    status: 'Swasta',
-    prov: 'Jawa Barat',
-    city: 'Kota Bogor',
-    siswa: 754,
-    guru: 49,
-    rasio: 15.4,
-    accred: 'B',
-    address: 'Jl. KH. Sholeh Iskandar, Tanah Sareal',
-    curriculum: 'Kurikulum Nasional & Bilingual',
-    headmaster: 'Drs. H. Mulyadi, M.Pd.',
-  },
-  {
-    id: 11,
-    name: 'SMAN 8 Jakarta',
-    npsn: '20100107',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'DKI Jakarta',
-    city: 'Kota Adm. Jakarta Selatan',
-    siswa: 1060,
-    guru: 74,
-    rasio: 14.3,
-    accred: 'A',
-    address: 'Jl. Taman Bukit Duri No.2, Tebet',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Dra. Rita Hastuti, M.Pd.',
-  },
-  {
-    id: 12,
-    name: 'SMP Negeri 115 Jakarta',
-    npsn: '20100115',
-    level: 'SMP',
-    status: 'Negeri',
-    prov: 'DKI Jakarta',
-    city: 'Kota Adm. Jakarta Selatan',
-    siswa: 960,
-    guru: 68,
-    rasio: 14.1,
-    accred: 'A',
-    address: 'Jl. KH. Abdullah Syafei No.48, Tebet',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. H. Sukimin, M.Pd.',
-  },
-  {
-    id: 13,
-    name: 'SD Negeri Menteng 01',
-    npsn: '20100106',
-    level: 'SD',
-    status: 'Negeri',
-    prov: 'DKI Jakarta',
-    city: 'Kota Adm. Jakarta Pusat',
-    siswa: 540,
-    guru: 32,
-    rasio: 16.9,
-    accred: 'A',
-    address: 'Jl. Besuki No.4, Menteng',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. Sugiyanta, M.Pd.',
-  },
-  {
-    id: 14,
-    name: 'SMKN 26 Jakarta',
-    npsn: '20100126',
-    level: 'SMK',
-    status: 'Negeri',
-    prov: 'DKI Jakarta',
-    city: 'Kota Adm. Jakarta Timur',
-    siswa: 1450,
-    guru: 98,
-    rasio: 14.8,
-    accred: 'A',
-    address: 'Jl. Balai Pustaka Baru I, Rawamangun',
-    curriculum: 'Kurikulum Merdeka - Rekayasa',
-    headmaster: 'Purwosusilo, M.Pd.',
-  },
-  {
-    id: 15,
-    name: 'SMA Kanisius Jakarta',
-    npsn: '20100108',
-    level: 'SMA',
-    status: 'Swasta',
-    prov: 'DKI Jakarta',
-    city: 'Kota Adm. Jakarta Pusat',
-    siswa: 780,
-    guru: 58,
-    rasio: 13.4,
-    accred: 'A',
-    address: 'Jl. Menteng Raya No.64, Menteng',
-    curriculum: 'Kurikulum Merdeka & Kolese',
-    headmaster: 'P. Eduard C. Ratu Kdang, S.J.',
-  },
-  {
-    id: 16,
-    name: 'Universitas Indonesia',
-    npsn: '20100201',
-    level: 'Universitas',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Depok',
-    siswa: 47200,
-    guru: 2350,
-    rasio: 20.1,
-    accred: 'A',
-    address: 'Kampus UI Pondok Cina, Beji',
-    curriculum: 'Kampus Merdeka Terakreditasi Internasional',
-    headmaster: 'Prof. Ari Kuncoro, Ph.D.',
-  },
-  {
-    id: 17,
-    name: 'Institut Teknologi Bandung',
-    npsn: '20100202',
-    level: 'Universitas',
-    status: 'Negeri',
-    prov: 'Jawa Barat',
-    city: 'Kota Bandung',
-    siswa: 26800,
-    guru: 1420,
-    rasio: 18.9,
-    accred: 'A',
-    address: 'Jl. Ganesha No.10, Coblong',
-    curriculum: 'Kurikulum Terpadu Berbasis Riset & Inovasi',
-    headmaster: 'Prof. Reini Wirahadikusumah, Ph.D.',
-  },
-  {
-    id: 18,
-    name: 'SMAN 5 Surabaya',
-    npsn: '20100105',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'Jawa Timur',
-    city: 'Kota Surabaya',
-    siswa: 1080,
-    guru: 70,
-    rasio: 15.4,
-    accred: 'A',
-    address: 'Jl. Kusuma Bangsa No.21, Genteng',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Dra. Hj. Sukesi, M.Si.',
-  },
-  {
-    id: 19,
-    name: 'SMPN 1 Surabaya',
-    npsn: '20100104',
-    level: 'SMP',
-    status: 'Negeri',
-    prov: 'Jawa Timur',
-    city: 'Kota Surabaya',
-    siswa: 920,
-    guru: 54,
-    rasio: 17.0,
-    accred: 'A',
-    address: 'Jl. Pacar No.4, Ketabang, Genteng',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. H. Akhmat Suharto, M.Pd.',
-  },
-  {
-    id: 20,
-    name: 'SDN Percobaan 1 Malang',
-    npsn: '20100120',
-    level: 'SD',
-    status: 'Negeri',
-    prov: 'Jawa Timur',
-    city: 'Kota Malang',
-    siswa: 480,
-    guru: 34,
-    rasio: 14.1,
-    accred: 'A',
-    address: 'Jl. Jakarta No.38, Penanggungan, Klojen',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Dra. Siti Rahayu, M.Pd.',
-  },
-  {
-    id: 21,
-    name: 'SMK Telkom Malang',
-    npsn: '20100121',
-    level: 'SMK',
-    status: 'Swasta',
-    prov: 'Jawa Timur',
-    city: 'Kota Malang',
-    siswa: 1200,
-    guru: 82,
-    rasio: 14.6,
-    accred: 'A',
-    address: 'Jl. Danau Ranau, Sawojajar, Kedungkandang',
-    curriculum: 'Kurikulum Merdeka - Teknologi Informasi',
-    headmaster: 'Rahmat Dwi Djatmiko, S.Kom., M.T.',
-  },
-  {
-    id: 22,
-    name: 'Universitas Brawijaya',
-    npsn: '20100203',
-    level: 'Universitas',
-    status: 'Negeri',
-    prov: 'Jawa Timur',
-    city: 'Kota Malang',
-    siswa: 42500,
-    guru: 2100,
-    rasio: 20.2,
-    accred: 'A',
-    address: 'Jl. Veteran, Ketawanggede, Lowokwaru',
-    curriculum: 'Kampus Merdeka (OBE)',
-    headmaster: 'Prof. Widodo, S.Si., M.Si., Ph.D.',
-  },
-  {
-    id: 23,
-    name: 'SMAN 3 Semarang',
-    npsn: '20100109',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'Jawa Tengah',
-    city: 'Kota Semarang',
-    siswa: 1100,
-    guru: 71,
-    rasio: 15.5,
-    accred: 'A',
-    address: 'Jl. Pemuda No.149, Sekayu, Semarang Tengah',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. Yuwana, M.Kom.',
-  },
-  {
-    id: 24,
-    name: 'SMPN 1 Surakarta',
-    npsn: '20100124',
-    level: 'SMP',
-    status: 'Negeri',
-    prov: 'Jawa Tengah',
-    city: 'Kota Surakarta',
-    siswa: 840,
-    guru: 56,
-    rasio: 15.0,
-    accred: 'A',
-    address: 'Jl. Monginsidi No.40, Banjarsari',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Hj. Sri Wuryanti, M.Pd.',
-  },
-  {
-    id: 25,
-    name: 'SMK Negeri 2 Surakarta',
-    npsn: '20100125',
-    level: 'SMK',
-    status: 'Negeri',
-    prov: 'Jawa Tengah',
-    city: 'Kota Surakarta',
-    siswa: 1320,
-    guru: 88,
-    rasio: 15.0,
-    accred: 'B',
-    address: 'Jl. LU. Adisucipto No.33, Manahan, Banjarsari',
-    curriculum: 'Kurikulum Merdeka - Manufaktur',
-    headmaster: 'Drs. Sugiyarso, M.Eng.',
-  },
-  {
-    id: 26,
-    name: 'SD Kristen Kalam Kudus Surakarta',
-    npsn: '20100126',
-    level: 'SD',
-    status: 'Swasta',
-    prov: 'Jawa Tengah',
-    city: 'Kota Surakarta',
-    siswa: 380,
-    guru: 29,
-    rasio: 13.1,
-    accred: 'A',
-    address: 'Jl. Suharso No.15, Jajar, Laweyan',
-    curriculum: 'Kurikulum Karakter & Merdeka',
-    headmaster: 'Drs. Hendro Wibowo, M.Pd.',
-  },
-  {
-    id: 27,
-    name: 'SMAN 1 Yogyakarta',
-    npsn: '20100127',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'D.I. Yogyakarta',
-    city: 'Kota Yogyakarta',
-    siswa: 980,
-    guru: 69,
-    rasio: 14.2,
-    accred: 'A',
-    address: 'Jl. H.O.S. Cokroaminoto No.10, Pakuncen, Wirobrajan',
-    curriculum: 'Kurikulum Merdeka Teladan',
-    headmaster: 'Drs. M. Radji, M.Pd.',
-  },
-  {
-    id: 28,
-    name: 'Universitas Gadjah Mada',
-    npsn: '20100204',
-    level: 'Universitas',
-    status: 'Negeri',
-    prov: 'D.I. Yogyakarta',
-    city: 'Kab. Sleman',
-    siswa: 52400,
-    guru: 2610,
-    rasio: 20.1,
-    accred: 'A',
-    address: 'Bulaksumur, Caturtunggal, Depok',
-    curriculum: 'Kampus Merdeka Terakreditasi Global',
-    headmaster: 'Prof. dr. Ova Emilia, M.Med.Ed., Ph.D.',
-  },
-  {
-    id: 29,
-    name: 'SMPN 1 Medan',
-    npsn: '20100110',
-    level: 'SMP',
-    status: 'Negeri',
-    prov: 'Sumatera Utara',
-    city: 'Kota Medan',
-    siswa: 880,
-    guru: 50,
-    rasio: 17.6,
-    accred: 'A',
-    address: 'Jl. Bunga Asoka No.24, Asam Kumbang, Medan Selayang',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. H. Marasutan Rambe',
-  },
-  {
-    id: 30,
-    name: 'SMA Sutomo 1 Medan',
-    npsn: '20100130',
-    level: 'SMA',
-    status: 'Swasta',
-    prov: 'Sumatera Utara',
-    city: 'Kota Medan',
-    siswa: 1350,
-    guru: 92,
-    rasio: 14.7,
-    accred: 'A',
-    address: 'Jl. Letkol Martinus No.7, Pusat Pasar, Medan Kota',
-    curriculum: 'Kurikulum Merdeka Berbasis Sains',
-    headmaster: 'Kurniadi, S.E., M.M.',
-  },
-  {
-    id: 31,
-    name: 'SMAN 1 Denpasar',
-    npsn: '20100112',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'Bali',
-    city: 'Kota Denpasar',
-    siswa: 950,
-    guru: 62,
-    rasio: 15.3,
-    accred: 'A',
-    address: 'Jl. Kamboja No.4, Dangin Puri Kangin, Denpasar Utara',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'I Made Rida, M.Pd.',
-  },
-  {
-    id: 32,
-    name: 'SMAN 1 Makassar',
-    npsn: '20100111',
-    level: 'SMA',
-    status: 'Negeri',
-    prov: 'Sulawesi Selatan',
-    city: 'Kota Makassar',
-    siswa: 1020,
-    guru: 65,
-    rasio: 15.7,
-    accred: 'A',
-    address: 'Jl. Gunung Bawakaraeng No.53, Gaddong, Bontoala',
-    curriculum: 'Kurikulum Merdeka',
-    headmaster: 'Drs. H. Arifin, M.Pd.',
-  },
-  {
-    id: 33,
-    name: 'SD Cendikia Mandiri Bandung',
-    npsn: '20234580',
-    level: 'SD',
-    status: 'Swasta',
-    prov: 'Jawa Barat',
-    city: 'Kota Bandung',
-    siswa: 290,
-    guru: 22,
-    rasio: 13.2,
-    accred: 'C',
-    address: 'Jl. Cihampelas No.88, Cipaganti, Coblong',
-    curriculum: 'Kurikulum Merdeka Dasar',
-    headmaster: 'Dra. Endang Sulistyowati',
-  },
-  {
-    id: 34,
-    name: 'SMK Karya Bahari Bekasi',
-    npsn: '20234581',
-    level: 'SMK',
-    status: 'Swasta',
-    prov: 'Jawa Barat',
-    city: 'Kota Bekasi',
-    siswa: 410,
-    guru: 30,
-    rasio: 13.7,
-    accred: 'C',
-    address: 'Jl. Cut Mutia No.55, Margahayu, Bekasi Timur',
-    curriculum: 'Kurikulum Vokasi Maritim',
-    headmaster: 'Kapten H. Suparman, M.Mar.',
-  },
-];
+import { getDirectory, withData, institutions, schoolLevels, totals } from '../../hooks/useDashboard';
 
 interface OutletContextType {
   period?: string;
   setPeriod?: (p: string) => void;
 }
-
-type SortField =
-  | 'id'
-  | 'name'
-  | 'npsn'
-  | 'level'
-  | 'status'
-  | 'prov'
-  | 'city'
-  | 'siswa'
-  | 'guru'
-  | 'rasio'
-  | 'accred';
+type SortField = 'id' | 'name' | 'npsn' | 'level' | 'status' | 'prov' | 'city' | 'siswa' | 'guru' | 'rasio' | 'accred';
 type SortDirection = 'asc' | 'desc';
 
-export const DataTablePage: React.FC = () => {
+export const DataTablePage = withData('directory', getDirectory, ({ data }) => {
+  const INSTITUTIONS_DATASET: InstitutionItem[] = useMemo(() => institutions(data).map((row, index) => ({
+    id: index + 1, name: row.name, npsn: row.code, level: row.level, status: row.status,
+    prov: row.regionName, city: row.city, siswa: row.studentCount, guru: row.teachers,
+    rasio: row.teachers ? row.studentCount / row.teachers : 0,
+    accred: row.accreditation as InstitutionItem['accred'], address: row.city,
+  })), [data]);
+  const counts = totals(data.regions);
+  const levels = schoolLevels(data.schools);
   const outlet = useOutletContext<OutletContextType | null>();
   const period = outlet?.period || '2026';
   const setPeriod = outlet?.setPeriod || (() => {});
@@ -669,7 +119,7 @@ export const DataTablePage: React.FC = () => {
   const availableProvinces = useMemo(() => {
     const set = new Set(INSTITUTIONS_DATASET.map((i) => i.prov));
     return Array.from(set).sort();
-  }, []);
+  }, [INSTITUTIONS_DATASET]);
 
   // Dynamic Cities list based on selected province
   const availableCities = useMemo(() => {
@@ -679,7 +129,7 @@ export const DataTablePage: React.FC = () => {
         : INSTITUTIONS_DATASET.filter((i) => i.prov === selectedProv);
     const set = new Set(list.map((i) => i.city));
     return Array.from(set).sort();
-  }, [selectedProv]);
+  }, [selectedProv, INSTITUTIONS_DATASET]);
 
   // Handle province change with city reset
   const handleProvChange = (prov: string) => {
@@ -743,7 +193,7 @@ export const DataTablePage: React.FC = () => {
       return true;
     });
   }, [
-    search,
+    INSTITUTIONS_DATASET, search,
     selectedProv,
     selectedCity,
     selectedLevel,
@@ -905,7 +355,7 @@ export const DataTablePage: React.FC = () => {
 
     return list;
   }, [
-    search,
+    INSTITUTIONS_DATASET, search,
     selectedProv,
     selectedCity,
     selectedLevel,
@@ -965,72 +415,23 @@ export const DataTablePage: React.FC = () => {
 
       {/* Top 5 KPI Cards Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {/* Total Sekolah */}
-        <div className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Total Sekolah</p>
-          <h3 className="text-2xl font-extrabold text-[#0F2942] tracking-tight mt-0.5 font-heading">
-            125.482
-          </h3>
-          <p className="text-[11px] text-[#059669] font-bold mt-1">
-            ↑ 2,8% <span className="font-normal text-[#64748B]">dari 2025</span>
-          </p>
-        </div>
-
-        {/* Total Siswa */}
-        <div className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Total Siswa</p>
-          <h3 className="text-2xl font-extrabold text-[#0F2942] tracking-tight mt-0.5 font-heading">
-            42.560.321
-          </h3>
-          <p className="text-[11px] text-[#059669] font-bold mt-1">
-            ↑ 3,1% <span className="font-normal text-[#64748B]">dari 2025</span>
-          </p>
-        </div>
-
-        {/* Total Guru */}
-        <div className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Total Guru</p>
-          <h3 className="text-2xl font-extrabold text-[#0F2942] tracking-tight mt-0.5 font-heading">
-            2.843.921
-          </h3>
-          <p className="text-[11px] text-[#059669] font-bold mt-1">
-            ↑ 1,9% <span className="font-normal text-[#64748B]">dari 2025</span>
-          </p>
-        </div>
-
-        {/* Total Universitas */}
-        <div className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs">
-          <p className="text-xs font-semibold text-[#64748B]">Total Universitas</p>
-          <h3 className="text-2xl font-extrabold text-[#0F2942] tracking-tight mt-0.5 font-heading">
-            3.216
-          </h3>
-          <p className="text-[11px] text-[#059669] font-bold mt-1">
-            ↑ 4,5% <span className="font-normal text-[#64748B]">dari 2025</span>
-          </p>
-        </div>
-
-        {/* Distribusi Jenjang Mini Card */}
-        <div className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs flex flex-col justify-between">
-          <p className="text-xs font-bold text-[#0F2942]">Distribusi Jenjang</p>
-          <div className="flex h-3 rounded-full overflow-hidden my-2">
-            <div style={{ width: '45.2%' }} className="bg-[#1D4ED8]" title="SD: 45.2%" />
-            <div style={{ width: '28.1%' }} className="bg-[#00A896]" title="SMP: 28.1%" />
-            <div style={{ width: '20.4%' }} className="bg-[#F59E0B]" title="SMA: 20.4%" />
-            <div style={{ width: '6.3%' }} className="bg-[#9333EA]" title="SMK: 6.3%" />
+        {[
+          ['Total Sekolah', counts.schools], ['Total Siswa', counts.students],
+          ['Total Guru', counts.teachers], ['Total Universitas', counts.universities],
+        ].map(([title, value]) => (
+          <div key={title} className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs">
+            <p className="text-xs font-semibold text-[#64748B]">{title}</p>
+            <h3 className="text-2xl font-extrabold text-[#0F2942] mt-0.5">{value.toLocaleString('id-ID')}</h3>
           </div>
-          <div className="flex items-center justify-between text-[10px] text-[#64748B] font-semibold">
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]" /> 45,2%
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00A896]" /> 28,1%
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" /> 20,4%
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#9333EA]" /> 6,3%
-            </span>
+        ))}
+        <div className="bg-white border border-[#E5EAF2] rounded-2xl p-4 shadow-2xs">
+          <p className="text-xs font-bold text-[#0F2942]">Jenjang dalam direktori</p>
+          <div className="flex h-3 rounded-full overflow-hidden my-2">
+            {levels.map(item => <div key={item.name} style={{ flex: item.value, backgroundColor: item.color }}
+              title={`${item.name} ${item.percent}`} />)}
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            {levels.map(item => <span key={item.name}>{item.name} {item.percent}</span>)}
           </div>
         </div>
       </div>
@@ -1834,7 +1235,7 @@ export const DataTablePage: React.FC = () => {
               <div className="flex items-start gap-3 p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
                 <MapPin className="w-4 h-4 text-[#00A896] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#0F2942]">Alamat Lengkap</p>
+                  <p className="font-semibold text-[#0F2942]">Lokasi</p>
                   <p className="text-[#64748B] mt-0.5">{detailModalItem.address}</p>
                   <p className="text-[#64748B] font-medium mt-0.5">
                     {detailModalItem.city}, {detailModalItem.prov}
@@ -1872,7 +1273,7 @@ export const DataTablePage: React.FC = () => {
                     Kurikulum:
                   </span>
                   <span className="font-bold text-[#0F2942]">
-                    {detailModalItem.curriculum || 'Kurikulum Merdeka'}
+                    {detailModalItem.curriculum || '–'}
                   </span>
                 </div>
                 {detailModalItem.headmaster && (
@@ -1904,6 +1305,6 @@ export const DataTablePage: React.FC = () => {
       )}
     </div>
   );
-};
+});
 
 export default DataTablePage;
