@@ -12,6 +12,7 @@ import { ActivityLog } from '../models/activity-log.model';
 import { up, down } from '../migrations/001-domain-schemas';
 import { up as addCards, down as removeCards } from '../migrations/002-card-data';
 import { up as addUsers, down as removeUsers } from '../migrations/003-system-users';
+import { up as addSnapshots, down as removeSnapshots } from '../migrations/004-analytics-snapshots';
 import { CARD_MODELS } from '../models/card-models';
 import { QueryTypes } from 'sequelize';
 
@@ -72,6 +73,7 @@ export async function applyMigrations(sequelize: Sequelize, undo = false) {
       { name: '001-domain-schemas', up, down },
       { name: '002-card-data', up: addCards, down: removeCards },
       { name: '003-system-users', up: addUsers, down: removeUsers },
+      { name: '004-analytics-snapshots', up: addSnapshots, down: removeSnapshots },
     ];
     if (undo) {
       const latest = [...migrations]

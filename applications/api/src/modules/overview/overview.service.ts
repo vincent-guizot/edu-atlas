@@ -28,14 +28,6 @@ export class OverviewService {
     const totalUniversities = filteredRegions.reduce((sum, r) => sum + r.totalUniversities, 0);
     const studentTeacherRatio = totalTeachers > 0 ? Number((totalStudents / totalTeachers).toFixed(1)) : 0;
 
-    // Distribution by Education Level (Simulated representative proportion)
-    const levelDistribution = [
-      { level: 'SD (Sekolah Dasar)', count: Math.round(totalSchools * 0.58), students: Math.round(totalStudents * 0.48), color: '#153B66' },
-      { level: 'SMP (Menengah Pertama)', count: Math.round(totalSchools * 0.22), students: Math.round(totalStudents * 0.24), color: '#25A9A1' },
-      { level: 'SMA (Menengah Atas)', count: Math.round(totalSchools * 0.11), students: Math.round(totalStudents * 0.14), color: '#8ED8E4' },
-      { level: 'SMK (Kejuruan)', count: Math.round(totalSchools * 0.09), students: Math.round(totalStudents * 0.14), color: '#FFC857' },
-    ];
-
     // Enrollment trends from indicators table
     const indicators = await this.indicatorModel.findAll({
       where: { category: 'enrollment' },
@@ -53,6 +45,23 @@ export class OverviewService {
     });
     const enrollmentTrends = Array.from(trendMap.values());
 
+    const periodIndicators = indicators.filter(ind => String(ind.year) === period);
+    const levels = [
+      ['sd', 'SD (Sekolah Dasar)', '#153B66'],
+      ['smp', 'SMP (Menengah Pertama)', '#25A9A1'],
+      ['sma', 'SMA (Menengah Atas)', '#8ED8E4'],
+      ['smk', 'SMK (Kejuruan)', '#FFC857'],
+    ];
+    const levelDistribution = levels.flatMap(([key, level, color]) => {
+      const indicator = periodIndicators.find(ind => ind.metricName === `enrollment_${key}`);
+      return indicator ? [{ level, students: Number(indicator.value), color }] : [];
+    });
+
+    const graduation = await this.indicatorModel.findOne({
+      where: { category: 'graduation', metricName: 'national_graduation_rate', year: Number(period) },
+    });
+    const scores = filteredRegions.map(row => Number(row.avgPerformanceScore)).filter(Number.isFinite);
+
     // Top Regions summary
     const topRegions = regions
       .map(r => ({
@@ -65,7 +74,7 @@ export class OverviewService {
         universities: r.totalUniversities,
         performanceScore: r.avgPerformanceScore,
       }))
-      .sort((a, b) => b.performanceScore - a.performanceScore);
+      .sort((a, b) => b.students - a.students);
 
     return {
       kpi: {
@@ -74,18 +83,18 @@ export class OverviewService {
         totalTeachers,
         totalUniversities,
         studentTeacherRatio,
-        avgNationalScore: 80.5,
-        nationalGraduationRate: 98.9,
+        avgNationalScore: scores.length ? Number((scores.reduce((sum, score) => sum + score, 0) / scores.length).toFixed(1)) : null,
+        nationalGraduationRate: !regionId && graduation ? Number(graduation.value) : null,
       },
       levelDistribution,
       enrollmentTrends,
       topRegions,
       snapshotInfo: {
-        id: snapshot?.id || 'snp-2026-10-20',
-        date: snapshot?.snapshotDate || '2026-10-20',
-        period,
-        source: snapshot?.source || 'EduAtlas Demo Dataset',
-        isDemoData: true,
+        id: snapshot?.id ?? null,
+        date: snapshot?.snapshotDate ?? null,
+        period: snapshot?.period ?? period,
+        source: snapshot?.source ?? null,
+        isDemoData: snapshot?.isDemoData ?? null,
       },
     };
   }

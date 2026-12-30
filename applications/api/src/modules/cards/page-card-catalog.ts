@@ -45,6 +45,7 @@ export const pageCardCatalog: CardPage[] = [
     card('treemap', q.regionalSchools, 'Treemap'),
     unavailable('sankey', 'Sankey Diagram', 'Belum ada tabel transisi atau aliran siswa.'),
     unavailable('radar', 'Radar Chart', 'Dimensi mutu untuk radar belum tersedia sebagai indikator terverifikasi.'),
+    card('graduation-gauge', q.graduation, 'Kelulusan Nasional'),
     unavailable('gauge', 'Gauge Chart', 'Metrik partisipasi untuk gauge belum tersedia.'),
     card('scatter', q.scatter, 'Scatter / Bubble Chart'),
     unavailable('calendar-heatmap', 'Calendar Heatmap', 'Belum ada pengukuran aktivitas harian; agenda akademik bukan pengganti metrik aktivitas.'),

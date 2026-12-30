@@ -51,10 +51,11 @@ export const cardQueries = {
   universityTypes: series('Distribusi Jenis Perguruan Tinggi', ['directory.universities'], ['regionId'],
     `SELECT type, count(*)::int AS universities, bool_or("isDemoData") AS "__demo"
      FROM directory.universities WHERE ${institutionWhere} GROUP BY type ORDER BY type`, 'institution-directory-sample'),
-  universityOwnership: series('Universitas Negeri dan Swasta per Provinsi', ['directory.universities'], ['regionId'],
-    `SELECT "regionId", type, count(*)::int AS universities, bool_or("isDemoData") AS "__demo"
-     FROM directory.universities WHERE ${institutionWhere} AND type IN ('PTN', 'PTS')
-     GROUP BY "regionId", type ORDER BY "regionId", type`, 'institution-directory-sample-PTN-PTS-only'),
+  universityOwnership: series('Universitas Negeri dan Swasta per Provinsi', ['directory.universities', 'directory.regions'], ['regionId'],
+    `SELECT u."regionId", r.name, u.type, count(*)::int AS universities, bool_or(u."isDemoData") AS "__demo"
+     FROM directory.universities u JOIN directory.regions r ON r.id = u."regionId"
+     WHERE ($regionId::text IS NULL OR u."regionId" = $regionId) AND u.type IN ('PTN', 'PTS')
+     GROUP BY u."regionId", r.name, u.type ORDER BY r.name, u.type`, 'institution-directory-sample-PTN-PTS-only'),
   regionalStudents: list('Provinsi dengan Siswa Terbanyak', ['directory.regions'], ['regionId'],
     `SELECT id, name, "totalStudents", "totalSchools", count(*) OVER()::int AS "__total"
      FROM directory.regions WHERE ${regionWhere} ORDER BY "totalStudents" DESC, id LIMIT $limit`, 'regional-aggregates'),
@@ -73,7 +74,8 @@ export const cardQueries = {
     `SELECT s."regionId", r.name, s."educationLevel", sum(s."studentCount")::double precision AS students,
      bool_or(s."isDemoData") AS "__demo" FROM directory.schools s JOIN directory.regions r ON r.id = s."regionId"
      WHERE ($regionId::text IS NULL OR r.id = $regionId)
-     GROUP BY s."regionId", r.name, s."educationLevel" ORDER BY r.name, s."educationLevel"`, 'institution-directory-sample'),
+     GROUP BY s."regionId", r.name, s."educationLevel"
+     ORDER BY sum(sum(s."studentCount")) OVER (PARTITION BY s."regionId") DESC, r.name, s."educationLevel"`, 'institution-directory-sample'),
   islands: series('Sebaran per Pulau', ['directory.regions'], ['regionId'],
     `SELECT island, sum("totalSchools")::double precision AS schools,
      sum("totalStudents")::double precision AS students, sum("totalTeachers")::double precision AS teachers,
@@ -98,7 +100,7 @@ export const cardQueries = {
     `SELECT id, name, "studentCount", "teacherCount", "facilitiesScore", "isDemoData" AS "__demo",
      count(*) OVER()::int AS "__total" FROM directory.schools WHERE ${institutionWhere} ORDER BY id LIMIT $limit`, 'institution-directory-sample'),
   events: list('Kalender Akademik', ['academic.academic_events'], ['year'],
-    `SELECT id, title, "startDate", "endDate", category, status, "targetAudience", count(*) OVER()::int AS "__total"
+    `SELECT id, title, description, color, "startDate", "endDate", category, status, "targetAudience", count(*) OVER()::int AS "__total"
      FROM academic.academic_events WHERE ($year::int IS NULL OR ("startDate" <= $yearEnd AND "endDate" >= $yearStart))
      ORDER BY "startDate", id LIMIT $limit`),
   upcoming: list('Agenda Mendatang', ['academic.academic_events'], ['date'],
@@ -129,7 +131,7 @@ export const cardQueries = {
      FROM directory.institution_links l JOIN directory.universities u ON u.id = l."universityId"
      WHERE ($regionId::text IS NULL OR u."regionId" = $regionId) ORDER BY l.id LIMIT $limit`),
   snapshots: list('Metadata Snapshot', ['analytics.snapshots'], ['year'],
-    `SELECT id, "snapshotDate", period, source, version, "isDemoData" AS "__demo", count(*) OVER()::int AS "__total"
+    `SELECT id, "snapshotDate", period, source, version, "isDemoData", count(*) OVER()::int AS "__total"
      FROM analytics.snapshots WHERE ($year::int IS NULL OR period = $year::text)
      ORDER BY "snapshotDate" DESC, id LIMIT $limit`),
   sources: list('Sumber Data Terdaftar', ['system.data_sources'], [],

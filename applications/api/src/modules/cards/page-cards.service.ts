@@ -39,6 +39,16 @@ export class PageCardsService {
     };
   }
 
+  async getPageData(pageId: string) {
+    const supported = this.page(pageId).cards.filter(card => card.query);
+    const entries = await Promise.all(supported.map(async card => {
+      const params = card.query.filters.includes('limit') ? { limit: '100' } : {};
+      const { data } = await this.getCard(pageId, card.id, params);
+      return [card.id, data.result];
+    }));
+    return Object.fromEntries(entries);
+  }
+
   async getCard(pageId: string, cardId: string, raw: Record<string, unknown>) {
     const page = this.page(pageId);
     const card = page.cards.find(item => item.id === cardId);

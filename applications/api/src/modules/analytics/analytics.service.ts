@@ -1,11 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/sequelize';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel, InjectConnection } from '@nestjs/sequelize';
+import { QueryTypes } from 'sequelize';
+import { Sequelize } from 'sequelize-typescript';
 import { Region } from '../../database/models/region.model';
 import { EducationIndicator } from '../../database/models/education-indicator.model';
 
 @Injectable()
 export class AnalyticsService {
   constructor(
+    @InjectConnection() private readonly sequelize: Sequelize,
     @InjectModel(Region) private regionModel: typeof Region,
     @InjectModel(EducationIndicator) private indicatorModel: typeof EducationIndicator,
   ) {}
@@ -34,17 +37,9 @@ export class AnalyticsService {
       order: [['year', 'ASC']],
     });
 
-    const levelGraduationRates = [
-      { level: 'SD', rate: 99.4, dropoutRate: 0.6 },
-      { level: 'SMP', rate: 98.7, dropoutRate: 1.3 },
-      { level: 'SMA', rate: 98.2, dropoutRate: 1.8 },
-      { level: 'SMK', rate: 96.8, dropoutRate: 3.2 },
-      { level: 'Perguruan Tinggi (S1)', rate: 89.5, dropoutRate: 10.5 },
-    ];
-
     return {
       trends: graduationIndicators,
-      levelGraduationRates,
+      levelGraduationRates: [],
     };
   }
 
@@ -52,23 +47,6 @@ export class AnalyticsService {
     const regions = await this.regionModel.findAll({
       order: [['avgPerformanceScore', 'DESC']],
     });
-
-    const radarCategories = [
-      { metric: 'Kualitas Guru', max: 100 },
-      { metric: 'Kelayakan Fasilitas', max: 100 },
-      { metric: 'Rasio Akreditasi A', max: 100 },
-      { metric: 'Aksesibilitas Digital', max: 100 },
-      { metric: 'Angka Kelulusan', max: 100 },
-      { metric: 'Dukungan Riset', max: 100 },
-    ];
-
-    const radarData = [
-      { region: 'Jawa & Bali', KualitasGuru: 88, Fasilitas: 85, AkreditasiA: 82, Digital: 90, Kelulusan: 99, Riset: 86 },
-      { region: 'Sumatera', KualitasGuru: 78, Fasilitas: 74, AkreditasiA: 70, Digital: 76, Kelulusan: 97, Riset: 72 },
-      { region: 'Kalimantan', KualitasGuru: 76, Fasilitas: 75, AkreditasiA: 68, Digital: 74, Kelulusan: 96, Riset: 69 },
-      { region: 'Sulawesi', KualitasGuru: 75, Fasilitas: 72, AkreditasiA: 65, Digital: 72, Kelulusan: 96, Riset: 68 },
-      { region: 'Papua & Maluku', KualitasGuru: 70, Fasilitas: 64, AkreditasiA: 52, Digital: 61, Kelulusan: 94, Riset: 58 },
-    ];
 
     return {
       regionalScores: regions.map(r => ({
@@ -79,8 +57,8 @@ export class AnalyticsService {
         accreditationB: r.accreditationB,
         accreditationC: r.accreditationC,
       })),
-      radarCategories,
-      radarData,
+      radarCategories: [],
+      radarData: [],
     };
   }
 
@@ -111,51 +89,28 @@ export class AnalyticsService {
     };
   }
 
-  async getDisparity3tAnalytics() {
-    try {
-      const fs = require('fs');
-      const path = require('path');
-      const filePath = path.resolve(__dirname, '../../../data/disparity-3t-snapshot.json');
-      if (fs.existsSync(filePath)) {
-        return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      }
-    } catch {}
-    return { status: 'fallback', message: 'Disparity snapshot data unavailable' };
+  private async snapshot(id: string) {
+    const [row] = await this.sequelize.query<{ payload: unknown }>(
+      'SELECT payload FROM analytics.dashboard_snapshots WHERE id = $1',
+      { type: QueryTypes.SELECT, bind: [id] },
+    );
+    if (!row) throw new NotFoundException('Snapshot belum tersedia');
+    return row.payload;
   }
 
-  async getBudgetEfficiencyAnalytics() {
-    try {
-      const fs = require('fs');
-      const path = require('path');
-      const filePath = path.resolve(__dirname, '../../../data/budget-efficiency-snapshot.json');
-      if (fs.existsSync(filePath)) {
-        return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      }
-    } catch {}
-    return { status: 'fallback', message: 'Budget efficiency snapshot data unavailable' };
+  getDisparity3tAnalytics() {
+    return this.snapshot('disparity-3t');
   }
 
-  async getForecastingBaselineAnalytics() {
-    try {
-      const fs = require('fs');
-      const path = require('path');
-      const filePath = path.resolve(__dirname, '../../../data/forecasting-baseline-snapshot.json');
-      if (fs.existsSync(filePath)) {
-        return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      }
-    } catch {}
-    return { status: 'fallback', message: 'Forecasting snapshot data unavailable' };
+  getBudgetEfficiencyAnalytics() {
+    return this.snapshot('budget-efficiency');
   }
 
-  async getPolicyBriefsAnalytics() {
-    try {
-      const fs = require('fs');
-      const path = require('path');
-      const filePath = path.resolve(__dirname, '../../../data/policy-briefs-snapshot.json');
-      if (fs.existsSync(filePath)) {
-        return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      }
-    } catch {}
-    return [];
+  getForecastingBaselineAnalytics() {
+    return this.snapshot('forecasting-baseline');
+  }
+
+  getPolicyBriefsAnalytics() {
+    return this.snapshot('policy-briefs');
   }
 }

@@ -11,6 +11,10 @@ export class PageCardsController {
   @ApiOperation({ summary: 'QA catalog: sidebar pages, card IDs, source tables, filters and expected statuses' })
   catalog() { return this.cards.catalog(); }
 
+  @Get(':page/data')
+  @ApiOperation({ summary: 'Load supported dashboard cards together' })
+  pageData(@Param('page') page: string) { return this.cards.getPageData(page); }
+
   @Get(':page/cards')
   @ApiOperation({ summary: 'List cards for one sidebar page' })
   @ApiParam({ name: 'page', example: 'overview' })

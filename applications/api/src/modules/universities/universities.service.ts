@@ -43,6 +43,7 @@ export class UniversitiesService {
     }
 
     const { rows, count } = await this.universityModel.findAndCountAll({
+      distinct: true,
       where,
       limit,
       offset,
