@@ -1,7 +1,8 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { renderDashboard as render } from '../../test/renderDashboard';
+import { screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { CalendarPage } from './CalendarPage';
 
 // Mock react-router-dom useOutletContext
@@ -28,6 +29,8 @@ vi.mock('recharts', async () => {
 });
 
 describe('CalendarPage Component', () => {
+  beforeEach(() => vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date(2026, 0, 20)));
+  afterEach(() => vi.useRealTimers());
   it('should render header, category pills strip, horizontal filter bar, full-width calendar, and lower agenda cards', () => {
     render(
       <MemoryRouter>
@@ -64,7 +67,7 @@ describe('CalendarPage Component', () => {
     expect(screen.getByText('Agenda Hari Ini')).toBeInTheDocument();
     expect(screen.getByText('Selasa, 20 Januari 2026')).toBeInTheDocument();
     expect(screen.getByText('Upcoming Events')).toBeInTheDocument();
-    expect(screen.getByText('Agenda penting 30 hari ke depan')).toBeInTheDocument();
+    expect(screen.getByText('Agenda berikutnya')).toBeInTheDocument();
 
     // 6. "Sisanya di bawahnya" - Section 2: Stats, Timeline, Level Matrix
     expect(screen.getByText('Statistik Kegiatan Tahun 2026')).toBeInTheDocument();
@@ -127,7 +130,7 @@ describe('CalendarPage Component', () => {
     // Switch to Minggu
     const mingguBtn = screen.getByRole('button', { name: 'Minggu' });
     fireEvent.click(mingguBtn);
-    expect(screen.getByText(/Jadwal Mingguan: 19 - 25 Januari 2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/Minggu pertama Januari 2026/i)).toBeInTheDocument();
 
     // Switch to Tahun
     const tahunBtn = screen.getByRole('button', { name: 'Tahun' });
@@ -173,15 +176,15 @@ describe('CalendarPage Component', () => {
     );
 
     // Click on an event chip in the calendar (e.g. Libur Tahun Baru 2026)
-    const eventChip = screen.getByText('Libur Tahun Baru 2026');
+    const eventChip = screen.getByTitle(/Libur Tahun Baru 2026/);
     fireEvent.click(eventChip);
 
     // Modal opens
     expect(screen.getByText('Detail Kegiatan Kalender')).toBeInTheDocument();
     expect(
-      screen.getByText('Hari libur nasional memperingati Tahun Baru Masehi 2026 bagi seluruh satuan pendidikan.'),
+      screen.getByText('Hari libur nasional'),
     ).toBeInTheDocument();
-    expect(screen.getByText('Pemerintah Republik Indonesia')).toBeInTheDocument();
+    expect(screen.getByText('2026-01-01')).toBeInTheDocument();
 
     // Close modal
     const closeBtn = screen.getByRole('button', { name: 'Tutup' });

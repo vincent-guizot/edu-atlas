@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { renderDashboard as render } from '../../test/renderDashboard';
+import { screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import { InteractiveMapsPage } from './InteractiveMapsPage';
@@ -117,8 +118,8 @@ describe('InteractiveMapsPage Component', () => {
       </MemoryRouter>,
     );
 
-    // Total institutions is 16, page size is 5 -> 4 pages
-    expect(screen.getByTestId('pagination-info')).toHaveTextContent(/Menampilkan 1 – 5 dari 16 institusi/i);
+    // 31 institutions, 5 per page
+    expect(screen.getByTestId('pagination-info')).toHaveTextContent(/Menampilkan 1 – 5 dari 31 institusi/i);
 
     // Page 1 should contain SMA Negeri 1 Bandung
     expect(screen.getAllByText('SMA Negeri 1 Bandung').length).toBeGreaterThan(0);
@@ -127,16 +128,16 @@ describe('InteractiveMapsPage Component', () => {
     const nextBtn = screen.getByRole('button', { name: /Selanjutnya/i });
     fireEvent.click(nextBtn);
 
-    expect(screen.getByTestId('pagination-info')).toHaveTextContent(/Menampilkan 6 – 10 dari 16 institusi/i);
+    expect(screen.getByTestId('pagination-info')).toHaveTextContent(/Menampilkan 6 – 10 dari 31 institusi/i);
 
-    // Page 2 should contain Politeknik Manufaktur Bandung
-    expect(screen.getAllByText('Politeknik Manufaktur Bandung').length).toBeGreaterThan(0);
+    // Page 2 should contain SMA Kanisius Jakarta
+    expect(screen.getAllByText('SMA Kanisius Jakarta').length).toBeGreaterThan(0);
 
     // Click page 3 button directly
     const page3Btn = screen.getByRole('button', { name: '3' });
     fireEvent.click(page3Btn);
 
-    expect(screen.getByTestId('pagination-info')).toHaveTextContent(/Menampilkan 11 – 15 dari 16 institusi/i);
+    expect(screen.getByTestId('pagination-info')).toHaveTextContent(/Menampilkan 11 – 15 dari 31 institusi/i);
   });
 
   it('should switch Sebaran Sekolah Pie Chart scope between Provinsi and Pulau', () => {

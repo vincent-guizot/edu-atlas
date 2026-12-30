@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { renderDashboard as render } from '../../test/renderDashboard';
+import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ReportsPage } from './ReportsPage';
@@ -213,9 +214,8 @@ describe('ReportsPage Component', () => {
       </MemoryRouter>,
     );
 
-    // Initial state: 5 reports in history
-    expect(screen.getByText('Ringkasan Pendidikan Nasional 2026')).toBeInTheDocument();
-    expect(screen.getAllByText('Data Kualitas Pendidikan').length).toBeGreaterThanOrEqual(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Generate Laporan' }));
+    await screen.findByTitle('Opsi Laporan');
 
     // Click 3-dots button on first report row
     const actionButtons = screen.getAllByTitle('Opsi Laporan');
@@ -233,10 +233,10 @@ describe('ReportsPage Component', () => {
 
     // Edit Modal opens
     expect(screen.getByText('Edit Metadata Laporan')).toBeInTheDocument();
-    expect(screen.getByDisplayValue('Ringkasan Pendidikan Nasional 2026')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Laporan Kustom - Institusi Pendidikan (Nasional)')).toBeInTheDocument();
 
     // Change report name in modal
-    const nameInput = screen.getByDisplayValue('Ringkasan Pendidikan Nasional 2026');
+    const nameInput = screen.getByDisplayValue('Laporan Kustom - Institusi Pendidikan (Nasional)');
     fireEvent.change(nameInput, { target: { value: 'Ringkasan Nasional Edisi Khusus' } });
 
     // Save changes
@@ -286,7 +286,7 @@ describe('ReportsPage Component', () => {
 
     // KPI Cards
     expect(screen.getByText('Total Cakupan Sekolah')).toBeInTheDocument();
-    expect(screen.getByText('125.482')).toBeInTheDocument();
+    expect(screen.getByText('5.200')).toBeInTheDocument();
 
     // Multi-page document preview
     expect(screen.getByText('Dokumen Lengkap Template Laporan')).toBeInTheDocument();

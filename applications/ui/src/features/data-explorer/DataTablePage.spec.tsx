@@ -1,8 +1,10 @@
 import React from 'react';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { renderDashboard as render, directory } from '../../test/renderDashboard';
+import { screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
-import { DataTablePage, INSTITUTIONS_DATASET } from './DataTablePage';
+import { DataTablePage } from './DataTablePage';
+const total = directory.schools.length + directory.universities.length;
 
 // Mock react-router-dom useOutletContext
 vi.mock('react-router-dom', async () => {
@@ -35,7 +37,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
     expect(screen.getByText('Total Siswa')).toBeInTheDocument();
     expect(screen.getByText('Total Guru')).toBeInTheDocument();
     expect(screen.getByText('Total Universitas')).toBeInTheDocument();
-    expect(screen.getByText('Distribusi Jenjang')).toBeInTheDocument();
+    expect(screen.getByText('Jenjang dalam direktori')).toBeInTheDocument();
 
     // Verify Category Pills
     expect(screen.getByTestId('cat-tab-Semua Jenjang')).toBeInTheDocument();
@@ -50,7 +52,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
 
     // Verify Initial Page text (e.g., 1–10 of 34)
     expect(screen.getByTestId('table-info-top')).toHaveTextContent(
-      `Menampilkan 1–10 dari ${INSTITUTIONS_DATASET.length} data`,
+      `Menampilkan 1–10 dari ${total} data`,
     );
 
     // Verify initial pagination buttons
@@ -160,7 +162,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
     // All tags removed, all schools restored
     expect(screen.queryByTestId('tag-status')).not.toBeInTheDocument();
     expect(screen.getByTestId('table-info-top')).toHaveTextContent(
-      `Menampilkan 1–10 dari ${INSTITUTIONS_DATASET.length} data`,
+      `Menampilkan 1–10 dari ${total} data`,
     );
   });
 
@@ -199,7 +201,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
 
     // Page 1 initial
     expect(screen.getByTestId('table-info-top')).toHaveTextContent(
-      `Menampilkan 1–10 dari ${INSTITUTIONS_DATASET.length} data`,
+      `Menampilkan 1–10 dari ${total} data`,
     );
     const prevBtn = screen.getByTestId('btn-prev-page');
     expect(prevBtn).toBeDisabled();
@@ -209,7 +211,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
     fireEvent.click(page2Btn);
 
     expect(screen.getByTestId('table-info-top')).toHaveTextContent(
-      `Menampilkan 11–20 dari ${INSTITUTIONS_DATASET.length} data`,
+      `Menampilkan 11–20 dari ${total} data`,
     );
     expect(prevBtn).not.toBeDisabled();
 
@@ -217,7 +219,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
     const nextBtn = screen.getByTestId('btn-next-page');
     fireEvent.click(nextBtn);
     expect(screen.getByTestId('table-info-top')).toHaveTextContent(
-      `Menampilkan 21–30 dari ${INSTITUTIONS_DATASET.length} data`,
+      `Menampilkan 21–30 dari ${total} data`,
     );
 
     // Change Page Size to 25
@@ -226,7 +228,7 @@ describe('DataTablePage (Data Explorer) Component', () => {
 
     // Resets to Page 1 with 25 items
     expect(screen.getByTestId('table-info-top')).toHaveTextContent(
-      `Menampilkan 1–25 dari ${INSTITUTIONS_DATASET.length} data`,
+      `Menampilkan 1–25 dari ${total} data`,
     );
   });
 
@@ -241,8 +243,8 @@ describe('DataTablePage (Data Explorer) Component', () => {
     const modal = screen.getByTestId('institution-detail-modal');
     expect(modal).toBeInTheDocument();
     expect(within(modal).getByText('SMA Negeri 1 Bandung')).toBeInTheDocument();
-    expect(within(modal).getByText('Alamat Lengkap')).toBeInTheDocument();
-    expect(within(modal).getByText('Drs. H. Hendrayana, M.M.Pd.')).toBeInTheDocument();
+    expect(within(modal).getByText('Kota Bandung, Jawa Barat')).toBeInTheDocument();
+    expect(within(modal).getByText('800')).toBeInTheDocument();
 
     // Click close button
     const closeBtn = screen.getByTestId('btn-close-modal');

@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { apiClient } from './api';
 import { overviewService } from './overview.service';
 import { schoolsService } from './schools.service';
 import { universitiesService } from './universities.service';
@@ -7,14 +8,20 @@ import { reportsService } from './reports.service';
 import { statusService } from './status.service';
 
 describe('Services with Offline Constants Fallback', () => {
-  it('overviewService should return complete snapshot fallback data when offline', async () => {
-    const data = await overviewService.getOverviewData('2026');
-    expect(data).toBeDefined();
-    expect(data.kpi).toBeDefined();
-    expect(data.trendData.length).toBeGreaterThan(0);
-    expect(data.distributionData.length).toBe(4);
-    expect(data.topProvinces.length).toBe(10);
-    expect(data.snapshotInfo.id).toBe('snp-2026-10-20');
+  it('overviewService reads the API totals and propagates connectivity errors', async () => {
+    const request = vi.spyOn(apiClient, 'get');
+    try {
+      const kpi = { totalSchools: 12, totalStudents: 930, totalTeachers: 57, totalUniversities: 2 };
+      const snapshotInfo = { period: '2026', source: 'EduAtlas', date: '2026-01-01', isDemoData: true };
+      request.mockResolvedValueOnce({ data: { kpi, snapshotInfo } });
+      expect(await overviewService.getOverviewData('2026')).toEqual({
+        totals: { schools: 12, students: 930, teachers: 57, universities: 2 }, snapshotInfo,
+      });
+      request.mockRejectedValueOnce(new Error('Offline'));
+      await expect(overviewService.getOverviewData('2026')).rejects.toThrow('Offline');
+    } finally {
+      request.mockRestore();
+    }
   });
 
   it('schoolsService should return fallback schools data and support filtering', async () => {

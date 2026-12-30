@@ -1,9 +1,9 @@
 import React from 'react';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { renderDashboard as render, directory } from '../../test/renderDashboard';
+import { screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
-import { AdvancedDataGridPage, ADVANCED_TREE_DATASET } from './AdvancedDataGridPage';
-
+import { AdvancedDataGridPage } from './AdvancedDataGridPage';
 // Mock react-router-dom useOutletContext
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom');
@@ -46,7 +46,7 @@ describe('AdvancedDataGridPage Component', () => {
     expect(screen.getByTestId('kpi-total-siswa')).toBeInTheDocument();
     expect(screen.getByTestId('kpi-total-guru')).toBeInTheDocument();
     expect(screen.getByTestId('kpi-total-univ')).toBeInTheDocument();
-    expect(screen.getByText('Distribusi Jenjang')).toBeInTheDocument();
+    expect(screen.getByText('Jenjang di direktori')).toBeInTheDocument();
 
     // Verify View Tabs
     expect(screen.getByTestId('view-tab-data-grid')).toBeInTheDocument();
@@ -63,7 +63,7 @@ describe('AdvancedDataGridPage Component', () => {
 
     // Verify Pagination text
     expect(screen.getByTestId('grid-pagination-info')).toHaveTextContent(
-      `Menampilkan 1–5 dari ${ADVANCED_TREE_DATASET.length} data`,
+      `Menampilkan 1–5 dari ${directory.regions.length} data`,
     );
 
     // Verify Column Customization Drawer
@@ -97,30 +97,30 @@ describe('AdvancedDataGridPage Component', () => {
     renderComponent();
 
     // Jawa Barat is expanded by default in initial state -> Kota Bandung and Kota Bekasi exist
-    expect(screen.getByTestId('row-dist-kota-bandung')).toBeInTheDocument();
+    expect(screen.getByTestId('row-dist-jawa-barat-Kota Bandung')).toBeInTheDocument();
 
     // Click collapse button on Jawa Barat
     const btnExpandJabar = screen.getByTestId('btn-expand-prov-jawa-barat');
     fireEvent.click(btnExpandJabar);
 
     // After collapsing, district row should not be in DOM
-    expect(screen.queryByTestId('row-dist-kota-bandung')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('row-dist-jawa-barat-Kota Bandung')).not.toBeInTheDocument();
 
     // Click expand all button
     const btnExpandAll = screen.getByTestId('btn-expand-all');
     fireEvent.click(btnExpandAll);
 
     // Districts on page 1 should now be open
-    expect(screen.getByTestId('row-dist-kota-bandung')).toBeInTheDocument();
-    expect(screen.getByTestId('row-dist-kota-yogyakarta')).toBeInTheDocument();
+    expect(screen.getByTestId('row-dist-jawa-barat-Kota Bandung')).toBeInTheDocument();
+    expect(screen.getByTestId('row-dist-di-yogyakarta-Kota Yogyakarta')).toBeInTheDocument();
 
     // Click collapse all button
     const btnCollapseAll = screen.getByTestId('btn-collapse-all');
     fireEvent.click(btnCollapseAll);
 
     // All districts should now be closed
-    expect(screen.queryByTestId('row-dist-kota-bandung')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('row-dist-kota-yogyakarta')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('row-dist-jawa-barat-Kota Bandung')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('row-dist-di-yogyakarta-Kota Yogyakarta')).not.toBeInTheDocument();
   });
 
   it('should filter by dropdown selectors: Provinsi, Status, and Akreditasi', () => {
@@ -205,7 +205,7 @@ describe('AdvancedDataGridPage Component', () => {
 
     // Page 1 initial
     expect(screen.getByTestId('grid-pagination-info')).toHaveTextContent(
-      `Menampilkan 1–5 dari ${ADVANCED_TREE_DATASET.length} data`,
+      `Menampilkan 1–5 dari ${directory.regions.length} data`,
     );
     const prevBtn = screen.getByTestId('btn-grid-prev');
     expect(prevBtn).toBeDisabled();
@@ -215,7 +215,7 @@ describe('AdvancedDataGridPage Component', () => {
     fireEvent.click(page2Btn);
 
     expect(screen.getByTestId('grid-pagination-info')).toHaveTextContent(
-      `Menampilkan 6–8 dari ${ADVANCED_TREE_DATASET.length} data`,
+      `Menampilkan 6–8 dari ${directory.regions.length} data`,
     );
     expect(prevBtn).not.toBeDisabled();
 
@@ -225,7 +225,7 @@ describe('AdvancedDataGridPage Component', () => {
 
     // Should now show 1-8 of 8 on single page
     expect(screen.getByTestId('grid-pagination-info')).toHaveTextContent(
-      `Menampilkan 1–8 dari ${ADVANCED_TREE_DATASET.length} data`,
+      `Menampilkan 1–8 dari ${directory.regions.length} data`,
     );
   });
 

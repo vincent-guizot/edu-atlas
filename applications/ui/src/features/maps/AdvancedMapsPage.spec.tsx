@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { renderDashboard as render } from '../../test/renderDashboard';
+import { screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import { AdvancedMapsPage } from './AdvancedMapsPage';
@@ -41,7 +42,7 @@ describe('AdvancedMapsPage Component', () => {
     const ringkasanCard = screen.getByTestId('ringkasan-nasional-card');
     expect(within(ringkasanCard).getByText('Ringkasan Nasional')).toBeInTheDocument();
     expect(within(ringkasanCard).getByText('Total Sekolah')).toBeInTheDocument();
-    expect(within(ringkasanCard).getByText('125.482')).toBeInTheDocument();
+    expect(within(ringkasanCard).getByText('5.200')).toBeInTheDocument();
 
     const top5Card = screen.getByTestId('top-5-provinsi-card');
     expect(within(top5Card).getByText('Top 5 Provinsi (Jumlah Sekolah)')).toBeInTheDocument();
@@ -115,7 +116,7 @@ describe('AdvancedMapsPage Component', () => {
 
     // 1. Heatmap Card
     const heatmapCard = screen.getByTestId('heatmap-card');
-    expect(within(heatmapCard).getByText('Heatmap Kepadatan Sekolah')).toBeInTheDocument();
+    expect(within(heatmapCard).getByText('Sebaran Sekolah di Jawa')).toBeInTheDocument();
 
     // 2. Comparison Card
     const comparisonCard = screen.getByTestId('comparison-card');

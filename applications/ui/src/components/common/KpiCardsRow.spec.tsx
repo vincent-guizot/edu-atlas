@@ -1,11 +1,12 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
+import { directory } from '../../test/renderDashboard';
 import { KpiCardsRow } from './KpiCardsRow';
 
 describe('KpiCardsRow Component', () => {
-  it('should render all 4 KPI cards with default metrics', () => {
-    render(<KpiCardsRow />);
+  it('should render all 4 KPI cards with region totals', () => {
+    render(<KpiCardsRow directory={directory} schools={5200} students={720000} teachers={4000} universities={40} />);
 
     expect(screen.getByText('Total Sekolah')).toBeInTheDocument();
     expect(screen.getByText('Total Siswa')).toBeInTheDocument();
@@ -13,10 +14,10 @@ describe('KpiCardsRow Component', () => {
     expect(screen.getByText('Total Universitas')).toBeInTheDocument();
 
     // Default formatted numbers
-    expect(screen.getByText('125.482')).toBeInTheDocument();
-    expect(screen.getByText('42.560.321')).toBeInTheDocument();
-    expect(screen.getByText('2.843.921')).toBeInTheDocument();
-    expect(screen.getByText('3.216')).toBeInTheDocument();
+    expect(screen.getByText('5.200')).toBeInTheDocument();
+    expect(screen.getByText('720.000')).toBeInTheDocument();
+    expect(screen.getByText('4.000')).toBeInTheDocument();
+    expect(screen.getByText('40')).toBeInTheDocument();
   });
 
   it('should format custom metrics correctly with thousand dots', () => {
@@ -36,21 +37,21 @@ describe('KpiCardsRow Component', () => {
   });
 
   it('should open detail modal when a KPI card is clicked and close on close button', () => {
-    render(<KpiCardsRow />);
+    render(<KpiCardsRow directory={directory} schools={5200} students={720000} teachers={4000} universities={40} />);
 
     // Click Total Sekolah card
     const sekolahCard = screen.getByRole('button', { name: /Buka detail Total Sekolah/i });
     fireEvent.click(sekolahCard);
 
     // Modal dialog title should appear
-    expect(screen.getByText('Rincian Institusi Sekolah Nasional')).toBeInTheDocument();
-    expect(screen.getByText('Terakreditasi A (Unggul)')).toBeInTheDocument();
+    expect(screen.getByText('Rincian per wilayah')).toBeInTheDocument();
+    expect(screen.getByText('Jawa Barat')).toBeInTheDocument();
 
     // Close button
     const closeBtn = screen.getByRole('button', { name: /Tutup Dialog/i });
     fireEvent.click(closeBtn);
 
     // Modal should be closed
-    expect(screen.queryByText('Rincian Institusi Sekolah Nasional')).not.toBeInTheDocument();
+    expect(screen.queryByText('Rincian per wilayah')).not.toBeInTheDocument();
   });
 });

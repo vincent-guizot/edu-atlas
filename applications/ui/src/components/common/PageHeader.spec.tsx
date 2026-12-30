@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { renderDashboard as render } from '../../test/renderDashboard';
+import { screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { PageHeader } from './PageHeader';
 
@@ -33,7 +34,7 @@ describe('PageHeader Component', () => {
     expect(screen.getByText('Lord Percival Sterling')).toBeInTheDocument();
   });
 
-  it('should render custom period and children content when provided', () => {
+  it('should show the snapshot period and children', () => {
     render(
       <PageHeader
         title="Overview Dashboard"
@@ -44,7 +45,7 @@ describe('PageHeader Component', () => {
       </PageHeader>,
     );
 
-    expect(screen.getByText(/Periode:\s*2025/i)).toBeInTheDocument();
+    expect(screen.getByText(/Periode:\s*2026/i)).toBeInTheDocument();
     expect(screen.getByTestId('header-extra')).toBeInTheDocument();
   });
 });
